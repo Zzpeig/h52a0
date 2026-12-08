@@ -1,0 +1,232 @@
+=== START Fri Jun 12 23:50:24 2026 ===
+[Fri Jun 12 23:50:27 2026] ATE0
+[Fri Jun 12 23:50:38 2026] ATE0
+[Fri Jun 12 23:50:54 2026] 重启4G模块ATE0
+[Fri Jun 12 23:51:05 2026] ATE0
+[Fri Jun 12 23:51:16 2026] ATE0
+[Fri Jun 12 23:51:27 2026] ATE0
+[Fri Jun 12 23:51:36 2026] [USB] Speed Detected: Low Speed(1.5M)
+[Fri Jun 12 23:51:36 2026] [USB] Device Connected
+[Fri Jun 12 23:51:36 2026] [USB] Device Descriptor OK
+[Fri Jun 12 23:51:36 2026] [USB] Address Assigned
+[Fri Jun 12 23:51:37 2026] [USB] Config Descriptor OK
+[Fri Jun 12 23:51:37 2026] [USB] Manufacturer:  USB
+[Fri Jun 12 23:51:37 2026] [USB] Product:  SanDisk 3.2Gen1
+[Fri Jun 12 23:51:37 2026] [USB] Serial: 0101d49259fb015c0a40127ac5f3c7dfae90872108ac4c8b525cdf408192fd6986b1000000000000000000001052fc7700084a00ab5581075eac8d9d
+[Fri Jun 12 23:51:37 2026] [USB] Enumeration Finished
+[Fri Jun 12 23:51:37 2026] [USB] UserInput=1 (0:NoResp 1:OK)
+[Fri Jun 12 23:51:37 2026] [USB] Mounting FAT FS...
+[Fri Jun 12 23:51:37 2026] [USB] Mount OK
+[Fri Jun 12 23:51:37 2026] [USB] Reading root dir...
+[Fri Jun 12 23:51:37 2026] [USB] Dir scan done
+[Fri Jun 12 23:51:37 2026] [USB] Exporting alarm logs to 0:/alarm.txt...
+[Fri Jun 12 23:51:38 2026] [USB] Export OK, 822 records written
+[Fri Jun 12 23:51:38 2026] [USB] Done. U-disk ready.
+[Fri Jun 12 23:51:44 2026] 重启4G模块ATE0
+[Fri Jun 12 23:51:54 2026] ATE0
+=== START Fri Jun 12 23:58:29 2026 (COM15 9600bps) ===
+[Fri Jun 12 23:58:37 2026] ATE0
+[Fri Jun 12 23:58:48 2026] ATE0
+[Fri Jun 12 23:59:04 2026] 重启4G模块ATE0
+[Fri Jun 12 23:59:15 2026] ATE0
+[Fri Jun 12 23:59:26 2026] ATE0
+[Fri Jun 12 23:59:37 2026] ATE0
+[Fri Jun 12 23:59:53 2026] 重启4G模块ATE0
+[Sat Jun 13 00:00:04 2026] ATE0
+[Sat Jun 13 00:00:15 2026] ATE0
+[Sat Jun 13 00:00:26 2026] ATE0
+[Sat Jun 13 00:00:42 2026] 重启4G模块ATE0
+[Sat Jun 13 00:00:53 2026] ATE0
+[Sat Jun 13 00:01:04 2026] ATE0
+=== START Sat Jun 13 00:01:48 2026 (COM15 9600bps) ===
+[Sat Jun 13 00:01:53 2026] ATE0
+[Sat Jun 13 00:02:04 2026] ATE0
+=== START Sat Jun 13 00:03:29 2026 (COM15 9600bps) ===
+[Sat Jun 13 00:03:31 2026] ATE0
+[Sat Jun 13 00:03:42 2026] ATE0
+[Sat Jun 13 00:03:58 2026] 重启4G模块ATE0
+[Sat Jun 13 00:04:09 2026] ATE0
+[Sat Jun 13 00:04:20 2026] ATE0
+[Sat Jun 13 00:04:31 2026] ATE0
+[Sat Jun 13 00:04:47 2026] 重启4G模块ATE0
+=== START Sat Jun 13 00:06:43 2026 (COM15 9600bps) ===
+[Sat Jun 13 00:06:47 2026] ATE0
+[Sat Jun 13 00:06:58 2026] ATE0
+[Sat Jun 13 00:07:14 2026] 重启4G模块ATE0
+[Sat Jun 13 00:07:25 2026] ATE0
+[Sat Jun 13 00:07:36 2026] ATE0
+[Sat Jun 13 00:07:47 2026] ATE0
+[Sat Jun 13 00:08:03 2026] 重启4G模块ATE0
+[Sat Jun 13 00:08:14 2026] ATE0
+[Sat Jun 13 00:08:25 2026] ATE0
+[Sat Jun 13 00:08:36 2026] ATE0
+[Sat Jun 13 00:08:52 2026] 重启4G模块ATE0
+[Sat Jun 13 00:09:03 2026] ATE0
+[Sat Jun 13 00:09:14 2026] ATE0
+[Sat Jun 13 00:09:25 2026] ATE0
+[Sat Jun 13 00:09:41 2026] 重启4G模块ATE0
+=== START Sat Jun 13 00:10:56 2026 (COM15 9600bps) ===
+[Sat Jun 13 00:11:03 2026] ATE0
+[Sat Jun 13 00:11:19 2026] 重启4G模块ATE0
+[Sat Jun 13 00:11:25 2026] log:Loading parameter record at index 7
+[Sat Jun 13 00:11:25 2026] log:Loading parameter record at index 13
+[Sat Jun 13 00:11:26 2026] log:Loading parameter record at index 17
+[Sat Jun 13 00:11:26 2026] log:Loading parameter record at index 23
+[Sat Jun 13 00:11:26 2026] log:Loading parameter record at index 27
+[Sat Jun 13 00:11:26 2026] log:Loading parameter record at index 28
+[Sat Jun 13 00:11:26 2026] log:Reached the end of valid parameter records at index 29
+[Sat Jun 13 00:11:26 2026] [USB] Host Init OK
+[Sat Jun 13 00:11:26 2026] ATE0
+[Sat Jun 13 00:11:26 2026] [USB] Speed Detected: Low Speed(1.5M)
+[Sat Jun 13 00:11:26 2026] [USB] Device Connected
+[Sat Jun 13 00:11:26 2026] [USB] Device Descriptor OK
+[Sat Jun 13 00:11:26 2026] [USB] Address Assigned
+[Sat Jun 13 00:11:27 2026] [USB] Config Descriptor OK
+[Sat Jun 13 00:11:27 2026] [USB] Manufacturer:  USB
+[Sat Jun 13 00:11:27 2026] [USB] Product:  SanDisk 3.2Gen1
+[Sat Jun 13 00:11:27 2026] [USB] Serial: 0101d49259fb015c0a40127ac5f3c7dfae90872108ac4c8b525cdf408192fd6986b1000000000000000000001052fc7700084a00ab5581075eac8d9d
+[Sat Jun 13 00:11:27 2026] [USB] Enumeration Finished
+[Sat Jun 13 00:11:27 2026] [USB] UserInput=1 (0:NoResp 1:OK)
+[Sat Jun 13 00:11:27 2026] [USB] Mounting FAT FS...
+[Sat Jun 13 00:11:27 2026] [USB] Mount OK
+[Sat Jun 13 00:11:27 2026] [USB] Reading root dir...
+[Sat Jun 13 00:11:27 2026] [USB] Dir scan done
+[Sat Jun 13 00:11:27 2026] [USB] Exporting alarm logs to 0:/alarm.txt...
+[Sat Jun 13 00:11:28 2026] [USB] Export OK, 822 records written
+[Sat Jun 13 00:11:28 2026] [USB] Done. U-disk ready.
+[Sat Jun 13 00:11:37 2026] ATE0
+[Sat Jun 13 00:11:48 2026] ATE0
+[Sat Jun 13 00:11:59 2026] ATE0
+[Sat Jun 13 00:12:16 2026] 重启4G模块ATE0
+[Sat Jun 13 00:12:26 2026] ATE0
+[Sat Jun 13 00:12:37 2026] ATE0
+[Sat Jun 13 00:12:48 2026] ATE0
+[Sat Jun 13 00:13:05 2026] 重启4G模块ATE0
+[Sat Jun 13 00:13:15 2026] ATE0
+=== START Sat Jun 13 00:14:16 2026 (COM15 9600bps) ===
+[Sat Jun 13 00:14:24 2026] log:Loading parameter record at index 7
+[Sat Jun 13 00:14:24 2026] log:Loading parameter record at index 13
+[Sat Jun 13 00:14:25 2026] log:Loading parameter record at index 17
+[Sat Jun 13 00:14:25 2026] log:Loading parameter record at index 23
+[Sat Jun 13 00:14:25 2026] log:Loading parameter record at index 27
+[Sat Jun 13 00:14:25 2026] log:Loading parameter record at index 28
+[Sat Jun 13 00:14:25 2026] log:Reached the end of valid parameter records at index 29
+[Sat Jun 13 00:14:25 2026] [USB] Host Init OK
+[Sat Jun 13 00:14:25 2026] ATE0
+[Sat Jun 13 00:14:25 2026] [USB] Speed Detected: Low Speed(1.5M)
+[Sat Jun 13 00:14:25 2026] [USB] Device Connected
+[Sat Jun 13 00:14:25 2026] [USB] Device Descriptor OK
+[Sat Jun 13 00:14:25 2026] [USB] Address Assigned
+[Sat Jun 13 00:14:26 2026] [USB] Config Descriptor OK
+[Sat Jun 13 00:14:26 2026] [USB] Manufacturer:  USB
+[Sat Jun 13 00:14:26 2026] [USB] Product:  SanDisk 3.2Gen1
+[Sat Jun 13 00:14:26 2026] [USB] Serial: 0101d49259fb015c0a40127ac5f3c7dfae90872108ac4c8b525cdf408192fd6986b1000000000000000000001052fc7700084a00ab5581075eac8d9d
+[Sat Jun 13 00:14:26 2026] [USB] Enumeration Finished
+[Sat Jun 13 00:14:26 2026] [USB] UserInput=1 (0:NoResp 1:OK)
+[Sat Jun 13 00:14:26 2026] [USB] Mounting FAT FS...
+[Sat Jun 13 00:14:26 2026] [USB] Mount OK
+[Sat Jun 13 00:14:26 2026] [USB] Reading root dir...
+[Sat Jun 13 00:14:26 2026] [USB] Dir scan done
+[Sat Jun 13 00:14:26 2026] [USB] Exporting alarm logs to 0:/alarm.txt...
+[Sat Jun 13 00:14:27 2026] [USB] Export OK, 825 records written
+[Sat Jun 13 00:14:27 2026] [USB] Done. U-disk ready.
+[Sat Jun 13 00:14:36 2026] ATE0
+[Sat Jun 13 00:14:47 2026] ATE0
+[Sat Jun 13 00:14:58 2026] ATE0
+[Sat Jun 13 00:15:15 2026] 重启4G模块ATE0
+[Sat Jun 13 00:15:25 2026] ATE0
+[Sat Jun 13 00:15:36 2026] ATE0
+[Sat Jun 13 00:15:47 2026] ATE0
+=== START Sat Jun 13 00:17:33 2026 (COM15 9600bps) ===
+[Sat Jun 13 00:17:42 2026] log:Loading parameter record at index 7
+[Sat Jun 13 00:17:42 2026] log:Loading parameter record at index 13
+[Sat Jun 13 00:17:42 2026] log:Loading parameter record at index 17
+[Sat Jun 13 00:17:42 2026] log:Loading parameter record at index 23
+[Sat Jun 13 00:17:42 2026] log:Loading parameter record at index 27
+[Sat Jun 13 00:17:42 2026] log:Loading parameter record at index 28
+[Sat Jun 13 00:17:42 2026] log:Reached the end of valid parameter records at index 29
+[Sat Jun 13 00:17:43 2026] [USB] Host Init OK
+[Sat Jun 13 00:17:43 2026] ATE0
+[Sat Jun 13 00:17:43 2026] [USB] Speed Detected: Low Speed(1.5M)
+[Sat Jun 13 00:17:43 2026] [USB] Device Connected
+[Sat Jun 13 00:17:43 2026] [USB] Device Descriptor OK
+[Sat Jun 13 00:17:43 2026] [USB] Address Assigned
+[Sat Jun 13 00:17:43 2026] [USB] Config Descriptor OK
+[Sat Jun 13 00:17:43 2026] [USB] Manufacturer:  USB
+[Sat Jun 13 00:17:43 2026] [USB] Product:  SanDisk 3.2Gen1
+[Sat Jun 13 00:17:43 2026] [USB] Serial: 0101d49259fb015c0a40127ac5f3c7dfae90872108ac4c8b525cdf408192fd6986b1000000000000000000001052fc7700084a00ab5581075eac8d9d
+[Sat Jun 13 00:17:44 2026] [USB] Enumeration Finished
+[Sat Jun 13 00:17:44 2026] [USB] UserInput=1 (0:NoResp 1:OK)
+[Sat Jun 13 00:17:44 2026] [USB] Mounting FAT FS...
+[Sat Jun 13 00:17:44 2026] [USB] Mount OK
+[Sat Jun 13 00:17:44 2026] [USB] Reading root dir...
+[Sat Jun 13 00:17:44 2026] [USB] Dir scan done
+[Sat Jun 13 00:17:44 2026] [USB] Exporting alarm logs to 0:/alarm.txt...
+[Sat Jun 13 00:17:45 2026] [USB] Export OK, 828 records written
+[Sat Jun 13 00:17:45 2026] [USB] Done. U-disk ready.
+[Sat Jun 13 00:17:54 2026] ATE0
+[Sat Jun 13 00:18:05 2026] ATE0
+=== START Sat Jun 13 00:20:03 2026 (COM15 9600bps) ===
+[Sat Jun 13 00:20:10 2026] 重启4G模块ATE0
+[Sat Jun 13 00:20:12 2026] log:Loading parameter record at index 7
+[Sat Jun 13 00:20:12 2026] log:Loading parameter record at index 13
+[Sat Jun 13 00:20:12 2026] log:Loading parameter record at index 17
+[Sat Jun 13 00:20:12 2026] log:Loading parameter record at index 23
+[Sat Jun 13 00:20:12 2026] log:Loading parameter record at index 27
+[Sat Jun 13 00:20:12 2026] log:Loading parameter record at index 28
+[Sat Jun 13 00:20:12 2026] log:Reached the end of valid parameter records at index 29
+[Sat Jun 13 00:20:12 2026] [USB] Host Init OK
+[Sat Jun 13 00:20:12 2026] ATE0
+[Sat Jun 13 00:20:13 2026] [USB] Speed Detected: Low Speed(1.5M)
+[Sat Jun 13 00:20:13 2026] [USB] Device Connected
+[Sat Jun 13 00:20:13 2026] [USB] Device Descriptor OK
+[Sat Jun 13 00:20:13 2026] [USB] Address Assigned
+[Sat Jun 13 00:20:13 2026] [USB] Config Descriptor OK
+[Sat Jun 13 00:20:13 2026] [USB] Manufacturer:  USB
+[Sat Jun 13 00:20:13 2026] [USB] Product:  SanDisk 3.2Gen1
+[Sat Jun 13 00:20:13 2026] [USB] Serial: 0101d49259fb015c0a40127ac5f3c7dfae90872108ac4c8b525cdf408192fd6986b1000000000000000000001052fc7700084a00ab5581075eac8d9d
+[Sat Jun 13 00:20:13 2026] [USB] Enumeration Finished
+[Sat Jun 13 00:20:13 2026] [USB] UserInput=1 (0:NoResp 1:OK)
+[Sat Jun 13 00:20:13 2026] [USB] Mounting FAT FS...
+[Sat Jun 13 00:20:13 2026] [USB] Mount OK
+[Sat Jun 13 00:20:13 2026] [USB] Reading root dir...
+[Sat Jun 13 00:20:13 2026] [USB] Dir scan done
+[Sat Jun 13 00:20:13 2026] [USB] Exporting alarm logs to 0:/alarm.txt...
+[Sat Jun 13 00:20:14 2026] [USB] Export OK, 831 records written
+[Sat Jun 13 00:20:14 2026] [USB] Done. U-disk ready.
+[Sat Jun 13 00:20:23 2026] ATE0
+[Sat Jun 13 00:20:34 2026] ATE0
+[Sat Jun 13 00:20:45 2026] ATE0
+[Sat Jun 13 00:21:02 2026] 重启4G模块ATE0
+[Sat Jun 13 00:21:11 2026] log:Loading parameter record at index 7
+[Sat Jun 13 00:21:11 2026] log:Loading parameter record at index 13
+[Sat Jun 13 00:21:11 2026] log:Loading parameter record at index 17
+[Sat Jun 13 00:21:11 2026] log:Loading parameter record at index 23
+[Sat Jun 13 00:21:11 2026] log:Loading parameter record at index 27
+[Sat Jun 13 00:21:11 2026] log:Loading parameter record at index 28
+[Sat Jun 13 00:21:11 2026] log:Reached the end of valid parameter records at index 29
+[Sat Jun 13 00:21:12 2026] [USB] Host Init OK
+[Sat Jun 13 00:21:12 2026] ATE0
+[Sat Jun 13 00:21:12 2026] [USB] Speed Detected: Low Speed(1.5M)
+[Sat Jun 13 00:21:12 2026] [USB] Device Connected
+[Sat Jun 13 00:21:12 2026] [USB] Device Descriptor OK
+[Sat Jun 13 00:21:12 2026] [USB] Address Assigned
+[Sat Jun 13 00:21:12 2026] [USB] Config Descriptor OK
+[Sat Jun 13 00:21:12 2026] [USB] Manufacturer:  USB
+[Sat Jun 13 00:21:12 2026] [USB] Product:  SanDisk 3.2Gen1
+[Sat Jun 13 00:21:13 2026] [USB] Serial: 0101d49259fb015c0a40127ac5f3c7dfae90872108ac4c8b525cdf408192fd6986b1000000000000000000001052fc7700084a00ab5581075eac8d9d
+[Sat Jun 13 00:21:13 2026] [USB] Enumeration Finished
+[Sat Jun 13 00:21:13 2026] [USB] UserInput=1 (0:NoResp 1:OK)
+[Sat Jun 13 00:21:13 2026] [USB] Mounting FAT FS...
+[Sat Jun 13 00:21:13 2026] [USB] Mount OK
+[Sat Jun 13 00:21:13 2026] [USB] Reading root dir...
+[Sat Jun 13 00:21:13 2026] [USB] Dir scan done
+[Sat Jun 13 00:21:13 2026] [USB] Exporting alarm logs to 0:/alarm.txt...
+[Sat Jun 13 00:21:14 2026] [USB] Export OK, 834 records written
+[Sat Jun 13 00:21:14 2026] [USB] Done. U-disk ready.
+[Sat Jun 13 00:21:23 2026] ATE0
+[Sat Jun 13 00:21:34 2026] ATE0
+=== START Sat Jun 13 00:23:06 2026 (COM15 9600bps) ===
+[Sat Jun 13 00:23:12 2026] ATE0
+=== START Sat Jun 13 00:24:09 2026 (COM15 9600bps) ===
+[Sat Jun 13 00:24:11 2026] ATE0

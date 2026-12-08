@@ -1,0 +1,44 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+          {
+            "label": "✅ Keil 编译",
+            "type": "shell",
+            "command": "${workspaceFolder}/build_keil.bat",
+            "args": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "clear": true,
+                "reveal": "always",
+                "panel": "dedicated",
+                "showReuseMessage": false,
+                "focus": false
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "🔌 JLink 下载",
+            "type": "shell",
+            "command": "D:\\H52A0_KeilOutPut\\OutPut\\JLinkDownload.bat",
+            "presentation": {
+                "clear": true,
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "🚀 编译 + 自动下载",
+            "dependsOn": ["✅ Keil 编译"],
+            "type": "shell",
+            "command": "D:\\H52A0_KeilOutPut\\OutPut\\JLinkDownload.bat",
+            "presentation": {
+                "clear": true,
+                "reveal": "always",
+                "panel": "new"
+            }
+        }
+    ]
+}

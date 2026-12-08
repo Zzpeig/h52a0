@@ -1,0 +1,564 @@
+/////////////////////////////////h/////////////////////////////////////////////////////////////
+#ifndef __RN8209_H
+#define __RN8209_H
+
+#include "gd32f4xx.h"
+#include "systick.h"
+#include <stdint.h>
+
+// -------------------------- RN8209 寄存器地址定义 --------------------------
+#define RN8209_SYSCON       0x00    // 系统控制寄存器（2字节，写保护）
+#define RN8209_EMUCON       0x01    // 计量控制寄存器（2字节，写保护）
+#define RN8209_HFCONST      0x02    // 电表常数寄存器（2字节，写保护）
+#define RN8209_PSTART       0x03    // 有功启动阈值（2字节，写保护）
+#define RN8209_DSTART       0x04    // 自定义启动阈值（2字节，写保护）
+#define RN8209_GPQA         0x05    // A通道功率增益（2字节，写保护）
+#define RN8209_GPQB         0x06    // B通道功率增益（2字节，写保护）
+#define RN8209_PhSA         0x07    // A通道相位校正（1字节，写保护）
+#define RN8209_PhSB         0x08    // B通道相位校正（1字节，写保护）
+#define RN8209_QPhsCal      0x09    // 无功相位补偿（2字节，写保护）
+#define RN8209_APOSA        0x0A    // A通道有功Offset（2字节，写保护）
+#define RN8209_APOSB        0x0B    // B通道有功Offset（2字节，写保护）
+#define RN8209_RPOSA        0x0C    // A通道无功Offset（2字节，写保护）
+#define RN8209_RPOSB        0x0D    // B通道无功Offset（2字节，写保护）
+#define RN8209_IARMSOS      0x0E    // A通道电流有效值Offset（2字节，写保护）
+#define RN8209_IBRMSOS      0x0F    // B通道电流有效值Offset（2字节，写保护）
+#define RN8209_IBGain       0x10    // B通道电流增益（2字节，写保护）
+#define RN8209_D2FPL        0x11    // 自定义功率低16位（2字节，写保护）
+#define RN8209_D2FPH        0x12    // 自定义功率高16位（2字节，写保护）
+#define RN8209_EMUCON2      0x17    // 计量控制寄存器2（2字节，写保护）
+#define RN8209_PFCNT        0x20    // 有功快速脉冲计数（2字节，写保护）
+#define RN8209_DFCNT        0x21    // 自定义快速脉冲计数（2字节，写保护）
+#define RN8209_IARMS        0x22    // A通道电流有效值（3字节，只读）
+#define RN8209_IBRMS        0x23    // B通道电流有效值（3字节，只读）
+#define RN8209_URMS         0x24    // 电压有效值（3字节，只读）
+#define RN8209_UFREQ        0x25    // 电压频率（2字节，只读）
+#define RN8209_PowerPA      0x26    // A通道有功功率（4字节，只读）
+#define RN8209_PowerPB      0x27    // B通道有功功率（4字节，只读）
+#define RN8209_PowerQ       0x28    // 无功功率（4字节，只读）
+#define RN8209_EnergyP      0x29    // 有功能量（3字节，读写）
+#define RN8209_EnergyP2     0x2A    // 有功能量2（3字节，读写）
+#define RN8209_EnergyD      0x2B    // 自定义能量（3字节，读写）
+#define RN8209_EnergyD2     0x2C    // 自定义能量2（3字节，读写）
+#define RN8209_EMUStatus    0x2D    // 计量状态寄存器（3字节，只读）
+#define RN8209_UFREQ2       0x35    // 电压频率2（3字节，只读）
+#define RN8209_IE           0x40    // 中断允许寄存器（1字节，写保护）
+#define RN8209_IF           0x41    // 中断标志寄存器（1字节，只读）
+#define RN8209_RIF          0x42    // 复位中断状态（1字节，只读）
+#define RN8209_SysStatus    0x43    // 系统状态寄存器（1字节，只读）
+#define RN8209_DeviceID     0x7F    // RN8209 DeviceID （3字节，只读）
+
+
+// -------------------------- SPI1 引脚定义 --------------------------
+#define RN8209_SPI_PORT     GPIOA
+#define RN8209_SPI_SCK_PIN  GPIO_PIN_5    // SPI1_SCK (PA5)
+#define RN8209_SPI_MISO_PIN GPIO_PIN_6    // SPI1_MISO (PA6)
+#define RN8209_SPI_MOSI_PIN GPIO_PIN_7    // SPI1_MOSI (PA7)
+#define RN8209_CS_PORT      GPIOA
+#define RN8209_CS_PIN       GPIO_PIN_4    // 片选（PA4，低有效）
+
+// -------------------------- 函数声明 --------------------------
+// 1. 初始化函数
+void rn8209_spi_gpio_init(void);       // SPI1 GPIO初始化
+void rn8209_spi_init(void);            // SPI1 外设初始化
+void rn8209_init(void);                // RN8209整体初始化（含SPI+GPIO）
+
+// 2. SPI底层读写函数
+uint8_t rn8209_spi_send_recv_byte(uint8_t tx_data); // 单字节SPI读写
+
+// 3. RN8209特殊命令
+void rn8209_write_enable(void);        // 写使能（0xEA+0xE5）
+void rn8209_write_protect(void);       // 写保护（0xEA+0xDC）
+void rn8209_select_channel_a(void);    // 选择电流通道A（0xEA+0x5A）
+void rn8209_select_channel_b(void);    // 选择电流通道B（0xEA+0xA5）
+void rn8209_cmd_reset(void);           // 命令复位（0xEA+0xFA）
+
+// 4. RN8209寄存器读写（支持1/2/3/4字节）
+uint8_t rn8209_read_reg_8(uint8_t reg_addr);                  // 读8位寄存器
+void rn8209_write_reg_8(uint8_t reg_addr, uint8_t data);      // 写8位寄存器
+uint16_t rn8209_read_reg_16(uint8_t reg_addr);                // 读16位寄存器
+void rn8209_write_reg_16(uint8_t reg_addr, uint16_t data);    // 写16位寄存器
+uint32_t rn8209_read_reg_24(uint8_t reg_addr);                // 读24位寄存器
+uint32_t rn8209_read_reg_32(uint8_t reg_addr);                // 读32位寄存器
+
+// 5. 常用功能函数
+void rn8209_set_hfconst(uint16_t hfconst);  // 设置电表常数HFConst（0x02）
+uint32_t rn8209_read_iarms(void);            // 读A通道电流有效值（0x22，单位：LSB）
+uint32_t rn8209_read_urms(void);             // 读电压有效值（0x24，单位：LSB）
+uint32_t rn8209_read_energy_p(void);         // 读有功能量（0x29，单位：1/EC kWh）
+void rn8209_set_emucon(uint16_t emucon);     // 设置计量控制寄存器（0x01）
+
+#endif // __RN8209_H
+/////////////////c///////////////////////////////////////////////////////////////////////////////
+
+#include "rn8209.h"
+
+// -------------------------- 1. 初始化函数 --------------------------
+/**
+ * @brief  SPI1 GPIO初始化（PA5:SCK, PA6:MISO, PA7:MOSI, PA4:CS）
+ */
+void rn8209_spi_gpio_init(void) {
+    // 使能GPIOA时钟
+    rcu_periph_clock_enable(RCU_GPIOA);
+    
+    // 配置SCK/MISO/MOSI为SPI复用功能（推挽输出，高速）
+    gpio_init(RN8209_SPI_PORT, GPIO_MODE_AF_PP, GPIO_PUPD_PULLUP, 
+              RN8209_SPI_SCK_PIN | RN8209_SPI_MISO_PIN | RN8209_SPI_MOSI_PIN);
+    gpio_af_set(RN8209_SPI_PORT, GPIO_AF_5, 
+                RN8209_SPI_SCK_PIN | RN8209_SPI_MISO_PIN | RN8209_SPI_MOSI_PIN);
+    gpio_speed_set(RN8209_SPI_PORT, GPIO_SPEED_50MHZ, 
+                   RN8209_SPI_SCK_PIN | RN8209_SPI_MISO_PIN | RN8209_SPI_MOSI_PIN);
+    
+    // 配置CS为推挽输出（默认高电平，低有效）
+    gpio_init(RN8209_CS_PORT, GPIO_MODE_OUT_PP, GPIO_PUPD_PULLUP, RN8209_CS_PIN);
+    gpio_bit_set(RN8209_CS_PORT, RN8209_CS_PIN); // CS默认拉高
+}
+
+/**
+ * @brief  SPI1初始化（主机模式，速率1.31MHz，符合RN8209时序）
+ *         时序：CPOL=0（空闲低），CPHA=1（下降沿采样），高位优先，字节间隔>2.5us
+ */
+void rn8209_spi_init(void) {
+    // 使能SPI1时钟
+    rcu_periph_clock_enable(RCU_SPI1);
+    
+    // SPI初始化结构体
+    spi_parameter_struct spi_init_struct;
+    spi_struct_para_init(&spi_init_struct);
+    
+    // 配置SPI参数
+    spi_init_struct.trans_mode           = SPI_TRANSMODE_FULLDUPLEX; // 全双工
+    spi_init_struct.device_mode          = SPI_MASTER;               // 主机模式
+    spi_init_struct.frame_size           = SPI_FRAMESIZE_8BIT;       // 8位数据帧
+    spi_init_struct.clock_polarity_phase = SPI_CK_PL_LOW_PH_2EDGE;   // CPOL=0, CPHA=1
+    spi_init_struct.nss                  = SPI_NSS_SOFT;             // 软件NSS（CS手动控制）
+    spi_init_struct.prescale             = SPI_PSC_128;              // 分频128（APB2=168MHz → 1.31MHz < 1.7MHz）
+    spi_init_struct.endian               = SPI_ENDIAN_MSB;           // 高位优先
+    
+    // 初始化SPI1
+    spi_init(SPI1, &spi_init_struct);
+    
+    // 使能SPI1
+    spi_enable(SPI1);
+}
+
+/**
+ * @brief  RN8209整体初始化（SPI+GPIO+命令复位）
+ */
+void rn8209_init(void) {
+    rn8209_spi_gpio_init();  // GPIO初始化
+    rn8209_spi_init();       // SPI初始化
+    systick_delay_ms(10);    // 上电延时
+    rn8209_cmd_reset();      // 命令复位（确保寄存器初始化为默认值）
+    systick_delay_ms(10);    // 复位后延时
+}
+
+// -------------------------- 2. SPI底层读写函数 --------------------------
+/**
+ * @brief  单字节SPI读写（发送1字节，同时接收1字节）
+ * @param  tx_data：要发送的数据
+ * @return 接收的数据
+ */
+uint8_t rn8209_spi_send_recv_byte(uint8_t tx_data) {
+    // 等待发送缓冲区为空
+    while(RESET == spi_i2s_flag_get(SPI1, SPI_FLAG_TBE));
+    // 发送数据
+    spi_i2s_data_transmit(SPI1, tx_data);
+    
+    // 等待接收缓冲区非空
+    while(RESET == spi_i2s_flag_get(SPI1, SPI_FLAG_RBNE));
+    // 接收数据
+    return (uint8_t)spi_i2s_data_receive(SPI1);
+}
+
+// -------------------------- 3. RN8209特殊命令 --------------------------
+/**
+ * @brief  发送写使能命令（0xEA + 0xE5），允许写保护寄存器
+ */
+void rn8209_write_enable(void) {
+    gpio_bit_reset(RN8209_CS_PORT, RN8209_CS_PIN); // 拉低CS，选中芯片
+    systick_delay_us(3);                           // 确保CS稳定（>2.5us）
+    
+    rn8209_spi_send_recv_byte(0xEA);              // 发送命令字节0xEA
+    systick_delay_us(3);                           // 字节间隔>2.5us
+    rn8209_spi_send_recv_byte(0xE5);              // 发送数据字节0xE5
+    systick_delay_us(3);
+    
+    gpio_bit_set(RN8209_CS_PORT, RN8209_CS_PIN);   // 拉高CS，结束通信
+    systick_delay_us(3);
+}
+
+/**
+ * @brief  发送写保护命令（0xEA + 0xDC），禁止写保护寄存器
+ */
+void rn8209_write_protect(void) {
+    gpio_bit_reset(RN8209_CS_PORT, RN8209_CS_PIN); // 拉低CS
+    systick_delay_us(3);
+    
+    rn8209_spi_send_recv_byte(0xEA);              // 命令字节0xEA
+    systick_delay_us(3);
+    rn8209_spi_send_recv_byte(0xDC);              // 数据字节0xDC
+    systick_delay_us(3);
+    
+    gpio_bit_set(RN8209_CS_PORT, RN8209_CS_PIN);   // 拉高CS
+    systick_delay_us(3);
+}
+
+/**
+ * @brief  选择电流通道A（0xEA + 0x5A），用于电能计量
+ */
+void rn8209_select_channel_a(void) {
+    rn8209_write_enable();                         // 先写使能
+    systick_delay_us(10);
+    
+    gpio_bit_reset(RN8209_CS_PORT, RN8209_CS_PIN); // 拉低CS
+    systick_delay_us(3);
+    
+    rn8209_spi_send_recv_byte(0xEA);              // 命令字节0xEA
+    systick_delay_us(3);
+    rn8209_spi_send_recv_byte(0x5A);              // 数据字节0x5A
+    systick_delay_us(3);
+    
+    gpio_bit_set(RN8209_CS_PORT, RN8209_CS_PIN);   // 拉高CS
+    systick_delay_us(3);
+    
+    rn8209_write_protect();                        // 写保护
+}
+
+/**
+ * @brief  选择电流通道B（0xEA + 0xA5），用于电能计量
+ */
+void rn8209_select_channel_b(void) {
+    rn8209_write_enable();                         // 先写使能
+    systick_delay_us(10);
+    
+    gpio_bit_reset(RN8209_CS_PORT, RN8209_CS_PIN); // 拉低CS
+    systick_delay_us(3);
+    
+    rn8209_spi_send_recv_byte(0xEA);              // 命令字节0xEA
+    systick_delay_us(3);
+    rn8209_spi_send_recv_byte(0xA5);              // 数据字节0xA5
+    systick_delay_us(3);
+    
+    gpio_bit_set(RN8209_CS_PORT, RN8209_CS_PIN);   // 拉高CS
+    systick_delay_us(3);
+    
+    rn8209_write_protect();                        // 写保护
+}
+
+/**
+ * @brief  命令复位（0xEA + 0xFA），等效于外部引脚复位
+ */
+void rn8209_cmd_reset(void) {
+    rn8209_write_enable();                         // 先写使能
+    systick_delay_us(10);
+    
+    gpio_bit_reset(RN8209_CS_PORT, RN8209_CS_PIN); // 拉低CS
+    systick_delay_us(3);
+    
+    rn8209_spi_send_recv_byte(0xEA);              // 命令字节0xEA
+    systick_delay_us(3);
+    rn8209_spi_send_recv_byte(0xFA);              // 数据字节0xFA
+    systick_delay_us(3);
+    
+    gpio_bit_set(RN8209_CS_PORT, RN8209_CS_PIN);   // 拉高CS
+    systick_delay_us(20);                          // 复位后等待>15us
+}
+
+// -------------------------- 4. RN8209寄存器读写 --------------------------
+/**
+ * @brief  读8位寄存器
+ * @param  reg_addr：寄存器地址（0x00~0x7F）
+ * @return 寄存器值（8位）
+ */
+uint8_t rn8209_read_reg_8(uint8_t reg_addr) {
+    uint8_t rx_data = 0;
+    
+    gpio_bit_reset(RN8209_CS_PORT, RN8209_CS_PIN); // 拉低CS
+    systick_delay_us(3);
+    
+    // 发送读命令（bit7=0，bit6~0=地址）
+    rn8209_spi_send_recv_byte(reg_addr & 0x7F);
+    systick_delay_us(3);
+    
+    // 接收数据
+    rx_data = rn8209_spi_send_recv_byte(0x00); // 发送空数据，读取接收值
+    systick_delay_us(3);
+    
+    gpio_bit_set(RN8209_CS_PORT, RN8209_CS_PIN); // 拉高CS
+    systick_delay_us(3);
+    
+    return rx_data;
+}
+
+/**
+ * @brief  写8位寄存器（仅写非保护寄存器，保护寄存器需先使能）
+ * @param  reg_addr：寄存器地址（0x00~0x7F）
+ * @param  data：要写入的数据（8位）
+ */
+void rn8209_write_reg_8(uint8_t reg_addr, uint8_t data) {
+    rn8209_write_enable();                         // 写保护寄存器需先使能
+    systick_delay_us(10);
+    
+    gpio_bit_reset(RN8209_CS_PORT, RN8209_CS_PIN); // 拉低CS
+    systick_delay_us(3);
+    
+    // 发送写命令（bit7=1，bit6~0=地址）
+    rn8209_spi_send_recv_byte(reg_addr | 0x80);
+    systick_delay_us(3);
+    
+    // 发送数据
+    rn8209_spi_send_recv_byte(data);
+    systick_delay_us(3);
+    
+    gpio_bit_set(RN8209_CS_PORT, RN8209_CS_PIN);   // 拉高CS
+    systick_delay_us(3);
+    
+    rn8209_write_protect();                        // 写保护
+}
+
+/**
+ * @brief  读16位寄存器（先读高字节，再读低字节）
+ * @param  reg_addr：寄存器地址（0x00~0x7F）
+ * @return 寄存器值（16位，高字节在前）
+ */
+uint16_t rn8209_read_reg_16(uint8_t reg_addr) {
+    uint16_t rx_data = 0;
+    uint8_t rx_h = 0, rx_l = 0;
+    
+    gpio_bit_reset(RN8209_CS_PORT, RN8209_CS_PIN); // 拉低CS
+    systick_delay_us(3);
+    
+    // 发送读命令
+    rn8209_spi_send_recv_byte(reg_addr & 0x7F);
+    systick_delay_us(3);
+    
+    // 读高字节
+    rx_h = rn8209_spi_send_recv_byte(0x00);
+    systick_delay_us(3);
+    
+    // 读低字节
+    rx_l = rn8209_spi_send_recv_byte(0x00);
+    systick_delay_us(3);
+    
+    gpio_bit_set(RN8209_CS_PORT, RN8209_CS_PIN);   // 拉高CS
+    systick_delay_us(3);
+    
+    rx_data = (rx_h << 8) | rx_l;
+    return rx_data;
+}
+
+/**
+ * @brief  写16位寄存器（先写高字节，再写低字节，保护寄存器需先使能）
+ * @param  reg_addr：寄存器地址（0x00~0x7F）
+ * @param  data：要写入的数据（16位，高字节在前）
+ */
+void rn8209_write_reg_16(uint8_t reg_addr, uint16_t data) {
+    uint8_t tx_h = (data >> 8) & 0xFF;
+    uint8_t tx_l = data & 0xFF;
+    
+    rn8209_write_enable();                         // 写保护寄存器需先使能
+    systick_delay_us(10);
+    
+    gpio_bit_reset(RN8209_CS_PORT, RN8209_CS_PIN); // 拉低CS
+    systick_delay_us(3);
+    
+    // 发送写命令
+    rn8209_spi_send_recv_byte(reg_addr | 0x80);
+    systick_delay_us(3);
+    
+    // 写高字节
+    rn8209_spi_send_recv_byte(tx_h);
+    systick_delay_us(3);
+    
+    // 写低字节
+    rn8209_spi_send_recv_byte(tx_l);
+    systick_delay_us(3);
+    
+    gpio_bit_set(RN8209_CS_PORT, RN8209_CS_PIN);   // 拉高CS
+    systick_delay_us(3);
+    
+    rn8209_write_protect();                        // 写保护
+}
+
+/**
+ * @brief  读24位寄存器（先高字节→中字节→低字节）
+ * @param  reg_addr：寄存器地址（0x00~0x7F）
+ * @return 寄存器值（24位，高字节在前）
+ */
+uint32_t rn8209_read_reg_24(uint8_t reg_addr) {
+    uint32_t rx_data = 0;
+    uint8_t rx_h = 0, rx_m = 0, rx_l = 0;
+    
+    gpio_bit_reset(RN8209_CS_PORT, RN8209_CS_PIN); // 拉低CS
+    systick_delay_us(3);
+    
+    // 发送读命令
+    rn8209_spi_send_recv_byte(reg_addr & 0x7F);
+    systick_delay_us(3);
+    
+    // 读高字节（bit23~16）
+    rx_h = rn8209_spi_send_recv_byte(0x00);
+    systick_delay_us(3);
+    
+    // 读中字节（bit15~8）
+    rx_m = rn8209_spi_send_recv_byte(0x00);
+    systick_delay_us(3);
+    
+    // 读低字节（bit7~0）
+    rx_l = rn8209_spi_send_recv_byte(0x00);
+    systick_delay_us(3);
+    
+    gpio_bit_set(RN8209_CS_PORT, RN8209_CS_PIN);   // 拉高CS
+    systick_delay_us(3);
+    
+    rx_data = ((uint32_t)rx_h << 16) | ((uint32_t)rx_m << 8) | rx_l;
+    return rx_data;
+}
+
+/**
+ * @brief  读32位寄存器（先高字节→中高字节→中低字节→低字节）
+ * @param  reg_addr：寄存器地址（0x00~0x7F）
+ * @return 寄存器值（32位，高字节在前）
+ */
+uint32_t rn8209_read_reg_32(uint8_t reg_addr) {
+    uint32_t rx_data = 0;
+    uint8_t rx_hh = 0, rx_h = 0, rx_l = 0, rx_ll = 0;
+    
+    gpio_bit_reset(RN8209_CS_PORT, RN8209_CS_PIN); // 拉低CS
+    systick_delay_us(3);
+    
+    // 发送读命令
+    rn8209_spi_send_recv_byte(reg_addr & 0x7F);
+    systick_delay_us(3);
+    
+    // 读高2字节（bit31~24）
+    rx_hh = rn8209_spi_send_recv_byte(0x00);
+    systick_delay_us(3);
+    
+    // 读高1字节（bit23~16）
+    rx_h = rn8209_spi_send_recv_byte(0x00);
+    systick_delay_us(3);
+    
+    // 读低1字节（bit15~8）
+    rx_l = rn8209_spi_send_recv_byte(0x00);
+    systick_delay_us(3);
+    
+    // 读低2字节（bit7~0）
+    rx_ll = rn8209_spi_send_recv_byte(0x00);
+    systick_delay_us(3);
+    
+    gpio_bit_set(RN8209_CS_PORT, RN8209_CS_PIN);   // 拉高CS
+    systick_delay_us(3);
+    
+    rx_data = ((uint32_t)rx_hh << 24) | ((uint32_t)rx_h << 16) | ((uint32_t)rx_l << 8) | rx_ll;
+    return rx_data;
+}
+
+// -------------------------- 5. 常用功能函数 --------------------------
+/**
+ * @brief  设置电表常数HFConst（0x02寄存器，16位，写保护）
+ * @param  hfconst：电表常数计算值（公式见RN8209手册3.2.2）
+ */
+void rn8209_set_hfconst(uint16_t hfconst) {
+    rn8209_write_reg_16(RN8209_HFCONST, hfconst);
+}
+
+/**
+ * @brief  读A通道电流有效值（0x22寄存器，24位，只读）
+ * @return 电流有效值（LSB，需根据硬件参数转换为实际电流值）
+ *         转换公式：实际电流 = 寄存器值 × KiA（KiA=Ib/RMSIAreg，Ib为额定电流）
+ */
+uint32_t rn8209_read_iarms(void) {
+    return rn8209_read_reg_24(RN8209_IARMS);
+}
+
+/**
+ * @brief  读电压有效值（0x24寄存器，24位，只读）
+ * @return 电压有效值（LSB，转换公式：实际电压=寄存器值 × Ku，Ku=Un/RMSUreg）
+ */
+uint32_t rn8209_read_urms(void) {
+    return rn8209_read_reg_24(RN8209_URMS);
+}
+
+/**
+ * @brief  读有功能量（0x29寄存器，24位，默认读后不清零）
+ * @return 有功能量（单位：1/EC kWh，EC为电表常数）
+ */
+uint32_t rn8209_read_energy_p(void) {
+    return rn8209_read_reg_24(RN8209_EnergyP);
+}
+
+/**
+ * @brief  设置计量控制寄存器EMUCON（0x01寄存器，16位，写保护）
+ * @param  emucon：配置值（bit0=PRUN使能PF脉冲，bit1=DRUN使能QF脉冲等）
+ */
+void rn8209_set_emucon(uint16_t emucon) {
+    rn8209_write_reg_16(RN8209_EMUCON, emucon);
+}
+
+///////////////////////////////////////////main/////////////////////////////////////
+#include "gd32f4xx.h"
+#include "systick.h"
+#include "rn8209.h"
+#include <stdio.h>
+
+int main(void) {
+    uint32_t iarms, urms, energy_p;
+    uint16_t hfconst = 0xB02; // 示例：HFConst=2818（对应220V/5A/3200imp/kWh表计）
+    
+    // 初始化SysTick（1us延时）
+    systick_config();
+    
+    // 初始化RN8209
+    rn8209_init();
+    
+    // 配置RN8209：设置HFConst、选择通道A、使能PF/QF脉冲
+    rn8209_set_hfconst(hfconst);                  // 设置电表常数
+    rn8209_select_channel_a();                    // 选择电流通道A
+    rn8209_set_emucon(0x0003);                    // PRUN=1（使能PF）、DRUN=1（使能QF）
+    
+    while(1) {
+        // 读取A通道电流有效值
+        iarms = rn8209_read_iarms();
+        // 读取电压有效值
+        urms = rn8209_read_urms();
+        // 读取有功能量
+        energy_p = rn8209_read_energy_p();
+        
+        // 打印数据（需实现串口打印函数）
+        printf("IARMS: %lu LSB, URMS: %lu LSB, EnergyP: %lu /EC kWh\n", 
+               iarms, urms, energy_p);
+        
+        systick_delay_ms(1000); // 1秒刷新一次
+    }
+}
+///////////////////////////////////////////////
+3.3 注意事项
+  硬件接线：SPI1 引脚：PA5（SCK）、PA6（MISO）、PA7（MOSI）、PA4（CS），
+     需确保与 RN8209D 的 SPI 引脚（SCLK/B0、SDO/TX、SDI/RX、SCSN/B1）对应。
+  模拟电源（AVDD）和数字电源（DVDD）需单独供电并加 10μF+0.1μF 去耦电容，AGND 与 DGND 单点连接。
+  电表常数计算：
+     HFConst需根据实际表计参数计算，公式见 RN8209 手册 
+     3.2.2：\(HFConst = \text{INT}\left[\frac{16.1079 \times Vu \times Vi \times 10^{11}}{EC \times Un \times Ib}\right]\)
+     其中：Vu为电压通道采样电压（含增益），Vi为电流通道采样
+     电压（含增益），EC为电表常数（imp/kWh）。
+  数据转换：
+     寄存器读出的IARMS/URMS为 LSB 值，需根据硬件采样参数转换为实际值（如：实际电流=IARMS × (Ib / 额定电流下IARMS寄存器值)）。
+  复位处理：
+     上电后建议调用rn8209_cmd_reset()确保寄存器初始化，避免异常状态。
+
+///////////////////////////////////////////////////////////////
+在 RN8209 数据手册的SPI 接口时序图中明确提及了 “空闲低电平、下降沿采样” 的要求，具体位置如下：
+参考文档位置
+在 RN8209 数据手册的第 8 章 “Serial Interface (SPI)” 中的图 8-1 SPI Timing Diagram（SPI 时序图）及对应文字描述：
+时钟极性（CPOL=0）：
+时序图中明确标注：当 SPI 总线处于空闲状态（无数据传输时），SCK（串行时钟）线为低电平（0V）。
+时钟相位（CPHA=1）：
+时序图中显示：
+数据在 SCK 的上升沿（第一个边沿） 被从机（RN8209）输出到 SDO 线；
+主机（GD32）在 SCK 的下降沿（第二个边沿） 对 SDO 线上的数据进行采样。
+文字描述中通常会说明：“Data is sampled on the falling edge of SCK”（数据在 SCK 的下降沿被采样）。
+核心依据
+SPI 通信的关键是主从设备必须遵守相同的时序规则。RN8209 作为从机，其硬件电路设计决定了它只能工作在CPOL=0、CPHA=1模式，因此主机（GD32）必须匹配这一模式才能正确通信。若手册中未直接用文字写出 “空闲低电平、下降沿采样”，也可通过时序图的波形直接推导得出这一结论。
+

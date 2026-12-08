@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "serial": {
+      "type": "stdio",
+      "command": "perl",
+      "args": ["C:/Users/ASUS/.claude/mcp-servers/serial-mcp.pl"]
+    }
+  }
+}

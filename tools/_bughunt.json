@@ -1,0 +1,1615 @@
+{
+  "ok": true,
+  "project_root": "E:\\H52A0_FreeRtos",
+  "summary": {
+    "file_count_scanned": 251,
+    "source_file_count": 175,
+    "focus": [
+      "dma",
+      "flash",
+      "isr",
+      "memory",
+      "protocol",
+      "rtos",
+      "state",
+      "storage",
+      "timeout",
+      "watchdog"
+    ],
+    "include": [
+      "User",
+      "SNMP",
+      "Drivers/BSP",
+      "Projects"
+    ],
+    "exclude": [
+      "Middlewares",
+      "CMSIS",
+      "GD32F4xx",
+      "FreeRTOS"
+    ],
+    "danger_api": [],
+    "context_lines": 1,
+    "candidate_hit_count": 60
+  },
+  "build_systems": {
+    "keil": [
+      "Projects/MDK-ARM/GD32F470.uvoptx",
+      "Projects/MDK-ARM/GD32F470.uvprojx"
+    ]
+  },
+  "entry_points": {
+    "main_files": [
+      "User/main.cpp"
+    ],
+    "startup_files": [],
+    "linker_scripts": []
+  },
+  "hints": {
+    "isr_callback": [
+      "User/FunCallBacK.cpp",
+      "User/FunCallBacK.h",
+      "User/PowerDistribution/PowerDistributionUnit.cpp"
+    ],
+    "rtos": [],
+    "protocol": [
+      "Drivers/BSP/CANRULELN/canruleln.cpp",
+      "Drivers/BSP/CANRULELN/canruleln.h",
+      "Drivers/BSP/CRCmodbus.cpp",
+      "Drivers/BSP/NET/spi2.c",
+      "Drivers/BSP/NET/spi2.h",
+      "Drivers/BSP/NET/tcp.cpp",
+      "Drivers/BSP/NET/tcp.h",
+      "Drivers/BSP/SPI/spi.c",
+      "Drivers/BSP/SPI/spi.h",
+      "User/UsbUpgrade.cpp",
+      "User/UsbUpgrade.h",
+      "User/usb_conf.h",
+      "User/usbh_conf.h",
+      "User/usbh_usr.c",
+      "User/usbh_usr.h"
+    ],
+    "storage": [
+      "Drivers/BSP/NORFLASH/norflash.cpp",
+      "Drivers/BSP/NORFLASH/norflash.h",
+      "User/PeakFlashImport.h"
+    ],
+    "dma": [],
+    "tests": [
+      "User/BatTestLog.cpp",
+      "User/BatTestLog.h"
+    ]
+  },
+  "ai_boundary_files": {
+    ".ai/LLM_RULES.md": {
+      "exists": false
+    },
+    ".ai/LLM_BOUNDARY.md": {
+      "exists": false
+    },
+    ".ai/TEAM_RULES.md": {
+      "exists": false
+    },
+    ".ai/PROJECT_STATUS.md": {
+      "exists": false
+    }
+  },
+  "class_summary": {
+    "rtos": {
+      "count": 6,
+      "severity_hints": {
+        "medium": 6
+      },
+      "pattern_ids": {
+        "critical_section": 6
+      }
+    },
+    "isr": {
+      "count": 6,
+      "severity_hints": {
+        "high": 6
+      },
+      "pattern_ids": {
+        "isr_delay_or_blocking": 6
+      }
+    },
+    "memory": {
+      "count": 18,
+      "severity_hints": {
+        "medium": 18
+      },
+      "pattern_ids": {
+        "raw_memcpy": 18
+      }
+    },
+    "protocol": {
+      "count": 29,
+      "severity_hints": {
+        "medium": 29
+      },
+      "pattern_ids": {
+        "length_field": 29
+      }
+    },
+    "timeout": {
+      "count": 1,
+      "severity_hints": {
+        "high": 1
+      },
+      "pattern_ids": {
+        "infinite_wait_loop": 1
+      }
+    }
+  },
+  "hotspots": [
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "score": 64,
+      "hit_count": 31,
+      "classes": [
+        "memory",
+        "protocol",
+        "timeout"
+      ],
+      "top_patterns": [
+        "length_field:171",
+        "length_field:200",
+        "length_field:206",
+        "length_field:208",
+        "length_field:216"
+      ]
+    },
+    {
+      "path": "Drivers/BSP/alarmType.cpp",
+      "score": 26,
+      "hit_count": 12,
+      "classes": [
+        "isr",
+        "memory",
+        "rtos"
+      ],
+      "top_patterns": [
+        "critical_section:137",
+        "isr_delay_or_blocking:145",
+        "raw_memcpy:150",
+        "raw_memcpy:173",
+        "raw_memcpy:540"
+      ]
+    },
+    {
+      "path": "Drivers/BSP/GeneralData.h",
+      "score": 22,
+      "hit_count": 8,
+      "classes": [
+        "isr",
+        "protocol",
+        "rtos"
+      ],
+      "top_patterns": [
+        "length_field:217",
+        "isr_delay_or_blocking:240",
+        "isr_delay_or_blocking:249",
+        "critical_section:254",
+        "isr_delay_or_blocking:269"
+      ]
+    },
+    {
+      "path": "Drivers/BSP/alarmType.h",
+      "score": 14,
+      "hit_count": 5,
+      "classes": [
+        "isr",
+        "memory"
+      ],
+      "top_patterns": [
+        "raw_memcpy:411",
+        "raw_memcpy:466",
+        "raw_memcpy:495",
+        "isr_delay_or_blocking:508",
+        "isr_delay_or_blocking:514"
+      ]
+    },
+    {
+      "path": "Drivers/BSP/CRCmodbus.cpp",
+      "score": 4,
+      "hit_count": 2,
+      "classes": [
+        "protocol"
+      ],
+      "top_patterns": [
+        "length_field:4",
+        "length_field:41"
+      ]
+    },
+    {
+      "path": "Drivers/BSP/bitmap.cpp",
+      "score": 4,
+      "hit_count": 2,
+      "classes": [
+        "memory"
+      ],
+      "top_patterns": [
+        "raw_memcpy:77",
+        "raw_memcpy:94"
+      ]
+    }
+  ],
+  "candidate_hits": [
+    {
+      "path": "Drivers/BSP/alarmType.cpp",
+      "line": 137,
+      "bug_class": "rtos",
+      "pattern_id": "critical_section",
+      "severity_hint": "medium",
+      "code": "__disable_irq();",
+      "context": [
+        {
+          "line": 136,
+          "text": "// ģʽٽ-رȫжϣֹ"
+        },
+        {
+          "line": 137,
+          "text": "__disable_irq();"
+        },
+        {
+          "line": 138,
+          "text": "#endif"
+        }
+      ],
+      "note": "Concurrency primitive candidate; inspect ownership and release paths.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.cpp",
+      "line": 145,
+      "bug_class": "isr",
+      "pattern_id": "isr_delay_or_blocking",
+      "severity_hint": "high",
+      "code": "node = (AlarmRegNode*)malloc(sizeof(AlarmRegNode)); // ׼ڴ",
+      "context": [
+        {
+          "line": 144,
+          "text": "#else"
+        },
+        {
+          "line": 145,
+          "text": "node = (AlarmRegNode*)malloc(sizeof(AlarmRegNode)); // ׼ڴ"
+        },
+        {
+          "line": 146,
+          "text": "#endif"
+        }
+      ],
+      "note": "Potential blocking or unsafe operation; only a risk if inside ISR/callback.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.cpp",
+      "line": 150,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memset(node, 0, sizeof(AlarmRegNode));",
+      "context": [
+        {
+          "line": 149,
+          "text": "// ? Żڴ㣬ڴBUG"
+        },
+        {
+          "line": 150,
+          "text": "memset(node, 0, sizeof(AlarmRegNode));"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.cpp",
+      "line": 173,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "//memset(trigger_buf, 0, ALARM_BITMAP_BUF_LEN(alarmCnt));",
+      "context": [
+        {
+          "line": 172,
+          "text": "// ʼ״̬Ϊ0и澯Ĭδ"
+        },
+        {
+          "line": 173,
+          "text": "//memset(trigger_buf, 0, ALARM_BITMAP_BUF_LEN(alarmCnt));"
+        },
+        {
+          "line": 174,
+          "text": "triggerMap->ClearAll();"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.cpp",
+      "line": 540,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memcpy(dest, src, copyLen * sizeof(Alarm)); // ƽ",
+      "context": [
+        {
+          "line": 539,
+          "text": "Alarm *dest = &alarmSingleTable[targetPos]; // ĿʼλãĿԪأ"
+        },
+        {
+          "line": 540,
+          "text": "memcpy(dest, src, copyLen * sizeof(Alarm)); // ƽ"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.cpp",
+      "line": 543,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memset(&alarmSingleTable[lastPos], 0, sizeof(Alarm));",
+      "context": [
+        {
+          "line": 542,
+          "text": "// ԭlastPosλ"
+        },
+        {
+          "line": 543,
+          "text": "memset(&alarmSingleTable[lastPos], 0, sizeof(Alarm));"
+        },
+        {
+          "line": 544,
+          "text": "} else {"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.cpp",
+      "line": 553,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memcpy(destRight, srcRight, rightLen * sizeof(Alarm));",
+      "context": [
+        {
+          "line": 552,
+          "text": "Alarm *destRight = &alarmSingleTable[targetPos];"
+        },
+        {
+          "line": 553,
+          "text": "memcpy(destRight, srcRight, rightLen * sizeof(Alarm));"
+        },
+        {
+          "line": 554,
+          "text": "}"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.cpp",
+      "line": 561,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memcpy(destLeft, srcLeft, leftLen * sizeof(Alarm));",
+      "context": [
+        {
+          "line": 560,
+          "text": "Alarm *destLeft = &alarmSingleTable[0];"
+        },
+        {
+          "line": 561,
+          "text": "memcpy(destLeft, srcLeft, leftLen * sizeof(Alarm));"
+        },
+        {
+          "line": 562,
+          "text": "}"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.cpp",
+      "line": 568,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memset(&alarmSingleTable[lastPos], 0, sizeof(Alarm));",
+      "context": [
+        {
+          "line": 567,
+          "text": "// 5ԭlastPosλ"
+        },
+        {
+          "line": 568,
+          "text": "memset(&alarmSingleTable[lastPos], 0, sizeof(Alarm));"
+        },
+        {
+          "line": 569,
+          "text": "}"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.cpp",
+      "line": 572,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memset(&alarmSingleTable[lastPos], 0, sizeof(Alarm));",
+      "context": [
+        {
+          "line": 571,
+          "text": "// 3ĿlastPos ֱգƽ"
+        },
+        {
+          "line": 572,
+          "text": "memset(&alarmSingleTable[lastPos], 0, sizeof(Alarm));"
+        },
+        {
+          "line": 573,
+          "text": "}"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.cpp",
+      "line": 672,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memcpy(&s_extractAlarmBuf[bufIdx], currAlarm, sizeof(Alarm));",
+      "context": [
+        {
+          "line": 671,
+          "text": "// ¡ɡ侲̬"
+        },
+        {
+          "line": 672,
+          "text": "memcpy(&s_extractAlarmBuf[bufIdx], currAlarm, sizeof(Alarm));"
+        },
+        {
+          "line": 673,
+          "text": "bufIdx++;"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.cpp",
+      "line": 759,
+      "bug_class": "rtos",
+      "pattern_id": "critical_section",
+      "severity_hint": "medium",
+      "code": "__disable_irq();",
+      "context": [
+        {
+          "line": 758,
+          "text": "#else"
+        },
+        {
+          "line": 759,
+          "text": "__disable_irq();"
+        },
+        {
+          "line": 760,
+          "text": "#endif"
+        }
+      ],
+      "note": "Concurrency primitive candidate; inspect ownership and release paths.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.h",
+      "line": 411,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memcpy( &saveBuf[initPos],palarm,sizeof(Alarm));",
+      "context": [
+        {
+          "line": 411,
+          "text": "memcpy( &saveBuf[initPos],palarm,sizeof(Alarm));"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.h",
+      "line": 466,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memcpy(palarm, &readBuf[initPos], sizeof(Alarm));",
+      "context": [
+        {
+          "line": 465,
+          "text": "// 从缓冲区的第2字节（共12字节Alarm数据）拷贝到目标结构体"
+        },
+        {
+          "line": 466,
+          "text": "memcpy(palarm, &readBuf[initPos], sizeof(Alarm));"
+        },
+        {
+          "line": 467,
+          "text": "return true;"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.h",
+      "line": 495,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memset(alarmSingleTable, 0, sizeof(alarmSingleTable));",
+      "context": [
+        {
+          "line": 494,
+          "text": "// 3. 初始化队列存储为0（清除所有旧数据）"
+        },
+        {
+          "line": 495,
+          "text": "memset(alarmSingleTable, 0, sizeof(alarmSingleTable));"
+        },
+        {
+          "line": 496,
+          "text": "g_alarmQueueIdx = 0;"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.h",
+      "line": 508,
+      "bug_class": "isr",
+      "pattern_id": "isr_delay_or_blocking",
+      "severity_hint": "high",
+      "code": "printf(\"Error: 互斥锁创建失败，临界区保护失效！\\n\");",
+      "context": [
+        {
+          "line": 507,
+          "text": "if (alarmMutex == NULL) {"
+        },
+        {
+          "line": 508,
+          "text": "printf(\"Error: 互斥锁创建失败，临界区保护失效！\\n\");"
+        },
+        {
+          "line": 509,
+          "text": "}"
+        }
+      ],
+      "note": "Potential blocking or unsafe operation; only a risk if inside ISR/callback.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/alarmType.h",
+      "line": 514,
+      "bug_class": "isr",
+      "pattern_id": "isr_delay_or_blocking",
+      "severity_hint": "high",
+      "code": "printf(\"Error: 互斥锁创建失败，临界区保护失效！\\n\");",
+      "context": [
+        {
+          "line": 513,
+          "text": "if (xAlarmRegMutex == NULL) {"
+        },
+        {
+          "line": 514,
+          "text": "printf(\"Error: 互斥锁创建失败，临界区保护失效！\\n\");"
+        },
+        {
+          "line": 515,
+          "text": "}"
+        }
+      ],
+      "note": "Potential blocking or unsafe operation; only a risk if inside ISR/callback.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/bitmap.cpp",
+      "line": 77,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memset(m_bitmap_ptr, 0x00, m_byte_length); // 0",
+      "context": [
+        {
+          "line": 76,
+          "text": "// CRITICAL_ENTER();"
+        },
+        {
+          "line": 77,
+          "text": "memset(m_bitmap_ptr, 0x00, m_byte_length); // 0"
+        },
+        {
+          "line": 78,
+          "text": "// CRITICAL_EXIT();"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/bitmap.cpp",
+      "line": 94,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memset(m_bitmap_ptr, 0xFF, m_byte_length); // 1",
+      "context": [
+        {
+          "line": 93,
+          "text": "// CRITICAL_ENTER();"
+        },
+        {
+          "line": 94,
+          "text": "memset(m_bitmap_ptr, 0xFF, m_byte_length); // 1"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/CRCmodbus.cpp",
+      "line": 4,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "uint16_t ModbusCRC(uint8_t *data,uint32_t len){",
+      "context": [
+        {
+          "line": 4,
+          "text": "uint16_t ModbusCRC(uint8_t *data,uint32_t len){"
+        },
+        {
+          "line": 5,
+          "text": "uint16_t crc = 0xFFFF;"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/CRCmodbus.cpp",
+      "line": 41,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "for (uint32_t i = 0; i < len; i++) {",
+      "context": [
+        {
+          "line": 41,
+          "text": "for (uint32_t i = 0; i < len; i++) {"
+        },
+        {
+          "line": 42,
+          "text": "uint8_t index = (crc ^ data[i]) & 0xFF;"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/GeneralData.h",
+      "line": 217,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "void SnmpAlarmHistGet(uint8_t col, uint8_t row, void **val, int *len);",
+      "context": [
+        {
+          "line": 216,
+          "text": "void SnmpSetBattPara(SetParaId id,uint16_t Para);"
+        },
+        {
+          "line": 217,
+          "text": "void SnmpAlarmHistGet(uint8_t col, uint8_t row, void **val, int *len);"
+        },
+        {
+          "line": 218,
+          "text": "/* N7ȡ澯ʷĽṹֶΣC ļֱӵã"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/GeneralData.h",
+      "line": 240,
+      "bug_class": "isr",
+      "pattern_id": "isr_delay_or_blocking",
+      "severity_hint": "high",
+      "code": "printf(\"EnterCritical Error: ΪNULLܾٽ\\n\");",
+      "context": [
+        {
+          "line": 239,
+          "text": "if (alarmMutex == NULL) {"
+        },
+        {
+          "line": 240,
+          "text": "printf(\"EnterCritical Error: ΪNULLܾٽ\\n\");"
+        },
+        {
+          "line": 241,
+          "text": "return false;"
+        }
+      ],
+      "note": "Potential blocking or unsafe operation; only a risk if inside ISR/callback.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/GeneralData.h",
+      "line": 249,
+      "bug_class": "isr",
+      "pattern_id": "isr_delay_or_blocking",
+      "severity_hint": "high",
+      "code": "printf(\"EnterCritical Error: ȴʱ%dms޷ٽ\\n\", CRITICAL_SECTION_WAIT_MS);",
+      "context": [
+        {
+          "line": 248,
+          "text": "} else {"
+        },
+        {
+          "line": 249,
+          "text": "printf(\"EnterCritical Error: ȴʱ%dms޷ٽ\\n\", CRITICAL_SECTION_WAIT_MS);"
+        },
+        {
+          "line": 250,
+          "text": "return false; // ʱʧ"
+        }
+      ],
+      "note": "Potential blocking or unsafe operation; only a risk if inside ISR/callback.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/GeneralData.h",
+      "line": 254,
+      "bug_class": "rtos",
+      "pattern_id": "critical_section",
+      "severity_hint": "medium",
+      "code": "__disable_irq();",
+      "context": [
+        {
+          "line": 253,
+          "text": "// ģʽرȫжϣCortex-M ںָͨں"
+        },
+        {
+          "line": 254,
+          "text": "__disable_irq();"
+        },
+        {
+          "line": 255,
+          "text": "return true; // ʧܳ"
+        }
+      ],
+      "note": "Concurrency primitive candidate; inspect ownership and release paths.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/GeneralData.h",
+      "line": 269,
+      "bug_class": "isr",
+      "pattern_id": "isr_delay_or_blocking",
+      "severity_hint": "high",
+      "code": "printf(\"ExitCritical Warning: ͷŻʧܣδ\\n\");",
+      "context": [
+        {
+          "line": 268,
+          "text": "if (ret != pdPASS) {"
+        },
+        {
+          "line": 269,
+          "text": "printf(\"ExitCritical Warning: ͷŻʧܣδ\\n\");"
+        },
+        {
+          "line": 270,
+          "text": "}"
+        }
+      ],
+      "note": "Potential blocking or unsafe operation; only a risk if inside ISR/callback.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/GeneralData.h",
+      "line": 273,
+      "bug_class": "rtos",
+      "pattern_id": "critical_section",
+      "severity_hint": "medium",
+      "code": "// ģʽȫжϣ __disable_irq ɶԣ",
+      "context": [
+        {
+          "line": 272,
+          "text": "#else"
+        },
+        {
+          "line": 273,
+          "text": "// ģʽȫжϣ __disable_irq ɶԣ"
+        },
+        {
+          "line": 274,
+          "text": "__enable_irq();"
+        }
+      ],
+      "note": "Concurrency primitive candidate; inspect ownership and release paths.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/GeneralData.h",
+      "line": 279,
+      "bug_class": "rtos",
+      "pattern_id": "critical_section",
+      "severity_hint": "medium",
+      "code": "* @brief /˳ٽ taskENTER_CRITICAL װ޻汾",
+      "context": [
+        {
+          "line": 278,
+          "text": "/**"
+        },
+        {
+          "line": 279,
+          "text": "* @brief /˳ٽ taskENTER_CRITICAL װ޻汾"
+        },
+        {
+          "line": 280,
+          "text": "* @note 軥ļ򵥳澯б"
+        }
+      ],
+      "note": "Concurrency primitive candidate; inspect ownership and release paths.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/GeneralData.h",
+      "line": 282,
+      "bug_class": "rtos",
+      "pattern_id": "critical_section",
+      "severity_hint": "medium",
+      "code": "#define CRITICAL_ENTER() taskENTER_CRITICAL()",
+      "context": [
+        {
+          "line": 281,
+          "text": "*/"
+        },
+        {
+          "line": 282,
+          "text": "#define CRITICAL_ENTER() taskENTER_CRITICAL()"
+        },
+        {
+          "line": 283,
+          "text": "#define CRITICAL_EXIT() taskEXIT_CRITICAL()"
+        }
+      ],
+      "note": "Concurrency primitive candidate; inspect ownership and release paths.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 171,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "u8 * find_substring_cyclic(uint8_t *buf, u16 ptrread, const char* substr, u16 length)",
+      "context": [
+        {
+          "line": 170,
+          "text": "//ѭַַĩβ"
+        },
+        {
+          "line": 171,
+          "text": "u8 * find_substring_cyclic(uint8_t *buf, u16 ptrread, const char* substr, u16 length)"
+        },
+        {
+          "line": 172,
+          "text": "{"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 200,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "if ( substr_len>maxlen || substr_len > length)",
+      "context": [
+        {
+          "line": 199,
+          "text": "// ҵǰأЧʣ"
+        },
+        {
+          "line": 200,
+          "text": "if ( substr_len>maxlen || substr_len > length)"
+        },
+        {
+          "line": 201,
+          "text": "{"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 206,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "if (length > maxlen)",
+      "context": [
+        {
+          "line": 205,
+          "text": "// ȣܳȣ"
+        },
+        {
+          "line": 206,
+          "text": "if (length > maxlen)"
+        },
+        {
+          "line": 207,
+          "text": "{"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 208,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "length = maxlen;",
+      "context": [
+        {
+          "line": 207,
+          "text": "{"
+        },
+        {
+          "line": 208,
+          "text": "length = maxlen;"
+        },
+        {
+          "line": 209,
+          "text": "}"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 216,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "while (searched_len <= length - substr_len) {",
+      "context": [
+        {
+          "line": 215,
+          "text": "// ѭңֱ"
+        },
+        {
+          "line": 216,
+          "text": "while (searched_len <= length - substr_len) {"
+        },
+        {
+          "line": 217,
+          "text": "uint8_t match = 1;"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 265,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memset(queue, 0, sizeof(UartQueue));",
+      "context": [
+        {
+          "line": 264,
+          "text": "if (queue == NULL) return;"
+        },
+        {
+          "line": 265,
+          "text": "memset(queue, 0, sizeof(UartQueue));"
+        },
+        {
+          "line": 266,
+          "text": "}"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 269,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "bool queue_4Genqueue(Uart4GQueue *queue, u8* data, uint16_t len,u8 type,u8 id)",
+      "context": [
+        {
+          "line": 268,
+          "text": "//4G"
+        },
+        {
+          "line": 269,
+          "text": "bool queue_4Genqueue(Uart4GQueue *queue, u8* data, uint16_t len,u8 type,u8 id)"
+        },
+        {
+          "line": 270,
+          "text": "{"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 273,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "if (data == NULL || len == 0) return false;",
+      "context": [
+        {
+          "line": 272,
+          "text": "// 1. Ч"
+        },
+        {
+          "line": 273,
+          "text": "if (data == NULL || len == 0) return false;"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 282,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "if (len > USART_TX_SIZE)",
+      "context": [
+        {
+          "line": 281,
+          "text": "// 3. ݳǷ񳬳֡ƣضϣ"
+        },
+        {
+          "line": 282,
+          "text": "if (len > USART_TX_SIZE)"
+        },
+        {
+          "line": 283,
+          "text": "{"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 285,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "// len = USART_TX_SIZE;",
+      "context": [
+        {
+          "line": 284,
+          "text": "return false; //ʹݸʽᵼ¶ߣض"
+        },
+        {
+          "line": 285,
+          "text": "// len = USART_TX_SIZE;"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 290,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memset(queue->elem[queue->tail].buffer,0,sizeof(queue->elem[queue->tail].buffer));",
+      "context": [
+        {
+          "line": 289,
+          "text": "// 4. ݵβ"
+        },
+        {
+          "line": 290,
+          "text": "memset(queue->elem[queue->tail].buffer,0,sizeof(queue->elem[queue->tail].buffer));"
+        },
+        {
+          "line": 291,
+          "text": "memcpy(queue->elem[queue->tail].buffer, data, len);"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 291,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memcpy(queue->elem[queue->tail].buffer, data, len);",
+      "context": [
+        {
+          "line": 290,
+          "text": "memset(queue->elem[queue->tail].buffer,0,sizeof(queue->elem[queue->tail].buffer));"
+        },
+        {
+          "line": 291,
+          "text": "memcpy(queue->elem[queue->tail].buffer, data, len);"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 293,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "queue->elem[queue->tail].len = len;",
+      "context": [
+        {
+          "line": 293,
+          "text": "queue->elem[queue->tail].len = len;"
+        },
+        {
+          "line": 294,
+          "text": "queue->elem[queue->tail].type=type;"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 303,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "bool uart0queue_enqueue(Uart0Queue *queue, u8* data, uint16_t len,u8 type)",
+      "context": [
+        {
+          "line": 302,
+          "text": "//0Ӻ"
+        },
+        {
+          "line": 303,
+          "text": "bool uart0queue_enqueue(Uart0Queue *queue, u8* data, uint16_t len,u8 type)"
+        },
+        {
+          "line": 304,
+          "text": "{"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 308,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "if (data == NULL || len == 0) return false;",
+      "context": [
+        {
+          "line": 307,
+          "text": "// 1. Ч"
+        },
+        {
+          "line": 308,
+          "text": "if (data == NULL || len == 0) return false;"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 317,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "if (len > UART0_TX_SIZE)",
+      "context": [
+        {
+          "line": 316,
+          "text": "// 3. ݳǷ񳬳֡ƣضϣ"
+        },
+        {
+          "line": 317,
+          "text": "if (len > UART0_TX_SIZE)"
+        },
+        {
+          "line": 318,
+          "text": "{"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 320,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "// len = UART0_TX_SIZE;",
+      "context": [
+        {
+          "line": 319,
+          "text": "return false;"
+        },
+        {
+          "line": 320,
+          "text": "// len = UART0_TX_SIZE;"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 325,
+      "bug_class": "memory",
+      "pattern_id": "raw_memcpy",
+      "severity_hint": "medium",
+      "code": "memcpy(queue->elem[queue->tail].buffer, data, len);",
+      "context": [
+        {
+          "line": 324,
+          "text": "// 4. ݵβ"
+        },
+        {
+          "line": 325,
+          "text": "memcpy(queue->elem[queue->tail].buffer, data, len);"
+        }
+      ],
+      "note": "Check destination size and external length trust.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 328,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "queue->elem[queue->tail].len = len;",
+      "context": [
+        {
+          "line": 328,
+          "text": "queue->elem[queue->tail].len = len;"
+        },
+        {
+          "line": 329,
+          "text": "queue->elem[queue->tail].type=type;"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 341,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "void Printqueue(u8 StartBuf[],u8 Buf[],int len)",
+      "context": [
+        {
+          "line": 340,
+          "text": "//0Ӳ"
+        },
+        {
+          "line": 341,
+          "text": "void Printqueue(u8 StartBuf[],u8 Buf[],int len)"
+        },
+        {
+          "line": 342,
+          "text": "{"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 344,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "if (Buf == NULL || len == 0) return ;",
+      "context": [
+        {
+          "line": 343,
+          "text": "u16 newlen=0;"
+        },
+        {
+          "line": 344,
+          "text": "if (Buf == NULL || len == 0) return ;"
+        },
+        {
+          "line": 345,
+          "text": "if(StartBuf==NULL)"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 347,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "uart0queue_enqueue(&uartQueue.uart0que, Buf, len,0);",
+      "context": [
+        {
+          "line": 346,
+          "text": "{"
+        },
+        {
+          "line": 347,
+          "text": "uart0queue_enqueue(&uartQueue.uart0que, Buf, len,0);"
+        },
+        {
+          "line": 348,
+          "text": "}"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 351,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "if(posread+len>=USART_REC_SIZE)",
+      "context": [
+        {
+          "line": 350,
+          "text": "{"
+        },
+        {
+          "line": 351,
+          "text": "if(posread+len>=USART_REC_SIZE)"
+        },
+        {
+          "line": 352,
+          "text": "{"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 355,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "len=len-newlen;",
+      "context": [
+        {
+          "line": 354,
+          "text": "uart0queue_enqueue(&uartQueue.uart0que, Buf, newlen,0);"
+        },
+        {
+          "line": 355,
+          "text": "len=len-newlen;"
+        },
+        {
+          "line": 356,
+          "text": "uart0queue_enqueue(&uartQueue.uart0que, StartBuf, len,0);"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 356,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "uart0queue_enqueue(&uartQueue.uart0que, StartBuf, len,0);",
+      "context": [
+        {
+          "line": 355,
+          "text": "len=len-newlen;"
+        },
+        {
+          "line": 356,
+          "text": "uart0queue_enqueue(&uartQueue.uart0que, StartBuf, len,0);"
+        },
+        {
+          "line": 357,
+          "text": "}"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 360,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "uart0queue_enqueue(&uartQueue.uart0que, Buf, len,0);",
+      "context": [
+        {
+          "line": 359,
+          "text": "{"
+        },
+        {
+          "line": 360,
+          "text": "uart0queue_enqueue(&uartQueue.uart0que, Buf, len,0);"
+        },
+        {
+          "line": 361,
+          "text": "}"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 400,
+      "bug_class": "timeout",
+      "pattern_id": "infinite_wait_loop",
+      "severity_hint": "high",
+      "code": "while(UART4G.isSendComplete() == false) //֤ڷǰδУᶪ´",
+      "context": [
+        {
+          "line": 399,
+          "text": "Uart4Gtimeout=0;//ʼʱ"
+        },
+        {
+          "line": 400,
+          "text": "while(UART4G.isSendComplete() == false) //֤ڷǰδУᶪ´"
+        },
+        {
+          "line": 401,
+          "text": "{"
+        }
+      ],
+      "note": "Potential hardware wait loop; verify timeout and watchdog behavior.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 415,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "UART4G.send(queue->elem[queue->head].buffer,queue->elem[queue->head].len);",
+      "context": [
+        {
+          "line": 415,
+          "text": "UART4G.send(queue->elem[queue->head].buffer,queue->elem[queue->head].len);"
+        },
+        {
+          "line": 416,
+          "text": "Printqueue(NULL,queue->elem[queue->head].buffer, queue->elem[queue->head].len);"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 416,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "Printqueue(NULL,queue->elem[queue->head].buffer, queue->elem[queue->head].len);",
+      "context": [
+        {
+          "line": 415,
+          "text": "UART4G.send(queue->elem[queue->head].buffer,queue->elem[queue->head].len);"
+        },
+        {
+          "line": 416,
+          "text": "Printqueue(NULL,queue->elem[queue->head].buffer, queue->elem[queue->head].len);"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 445,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "if(queue->elem[queue->head].len>UART0_TX_SIZE)",
+      "context": [
+        {
+          "line": 444,
+          "text": "Uart4Gtimeout=(-1);"
+        },
+        {
+          "line": 445,
+          "text": "if(queue->elem[queue->head].len>UART0_TX_SIZE)"
+        },
+        {
+          "line": 446,
+          "text": "{"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    },
+    {
+      "path": "Drivers/BSP/4G/4gNetWork.cpp",
+      "line": 447,
+      "bug_class": "protocol",
+      "pattern_id": "length_field",
+      "severity_hint": "medium",
+      "code": "queue->elem[queue->head].len=UART0_TX_SIZE;",
+      "context": [
+        {
+          "line": 446,
+          "text": "{"
+        },
+        {
+          "line": 447,
+          "text": "queue->elem[queue->head].len=UART0_TX_SIZE;"
+        },
+        {
+          "line": 448,
+          "text": "}"
+        }
+      ],
+      "note": "Length handling candidate; inspect validation before copy/parse.",
+      "evidence_label": "candidate_impact"
+    }
+  ],
+  "evidence_note": "All scanner hits are candidate_impact. Deep-read surrounding source before reporting confirmed_issue.",
+  "warnings": [
+    "No .ai boundary/status files found."
+  ]
+}

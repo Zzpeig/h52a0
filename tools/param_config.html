@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H52A0 参数配置工具</title>
+<style>
+:root {
+  --bg: #1a1a2e;
+  --panel: #16213e;
+  --accent: #e94560;
+  --accent2: #0f3460;
+  --text: #eaeaea;
+  --text2: #a0a0b0;
+  --border: #2a2a4a;
+  --input-bg: #1e1e36;
+  --header-bg: #0f3460;
+  --success: #4caf50;
+  --warn: #ff9800;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.header {
+  background: var(--header-bg);
+  padding: 10px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 2px solid var(--accent);
+  position: sticky; top: 0; z-index: 200;
+}
+.header h1 { font-size: 1.1em; color: var(--accent); }
+.header .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.header button {
+  background: var(--accent); color: #fff; border: none;
+  padding: 6px 16px; border-radius: 4px; cursor: pointer; font-size: 0.85em;
+}
+.header button:hover { opacity: 0.85; }
+.header button.alt { background: var(--accent2); }
+.header .page-indicator { font-size: 0.8em; color: var(--text2); margin-right: 8px; }
+
+/* ── Top-level tabs (主参数 / 错峰参数) ── */
+.top-tabs {
+  display: flex;
+  background: #111;
+  border-bottom: 2px solid var(--accent);
+  padding: 0 24px; position: sticky; top: 48px; z-index: 199;
+}
+.top-tab {
+  padding: 10px 20px; cursor: pointer; font-size: 0.95em; font-weight: 600;
+  color: var(--text2); border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+}
+.top-tab:hover { color: var(--text); }
+.top-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── Sub tabs (parafat categories / peak schedule tables) ── */
+.sub-tabs {
+  display: flex; flex-wrap: wrap;
+  background: var(--panel); border-bottom: 1px solid var(--border);
+  padding: 0 16px; position: sticky; top: 88px; z-index: 98;
+}
+.sub-tab {
+  padding: 8px 14px; cursor: pointer; font-size: 0.85em;
+  color: var(--text2); border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.sub-tab:hover { color: var(--text); }
+.sub-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.content { padding: 16px; max-width: 1400px; margin: 0 auto; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.top-panel { display: none; }
+.top-panel.active { display: block; }
+
+/* ── Parafat: param rows ── */
+.param-group {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 6px; padding: 14px; margin-bottom: 16px;
+}
+.param-group h3 {
+  color: var(--accent); font-size: 0.95em; margin-bottom: 10px;
+  border-bottom: 1px solid var(--border); padding-bottom: 6px;
+}
+.param-row {
+  display: grid; grid-template-columns: 60px 1fr 150px auto;
+  align-items: center; gap: 8px;
+  padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.82em;
+}
+.param-row.hdr { font-weight: bold; color: var(--text2); border-bottom-color: var(--border); padding-bottom: 8px; }
+.param-id { color: var(--text2); font-family: monospace; }
+.param-name { font-weight: 500; text-align: left; }
+.param-subfields { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.subfield {
+  display: flex; align-items: center; gap: 2px;
+  background: var(--input-bg); border: 1px solid var(--border);
+  border-radius: 3px; padding: 2px 6px;
+}
+.subfield label { color: var(--text2); font-size: 0.75em; white-space: nowrap; }
+.subfield input {
+  background: transparent; border: none; color: var(--text);
+  padding: 2px 4px; width: 70px; font-size: 0.85em;
+  font-family: monospace; text-align: right;
+}
+.subfield input:focus { outline: none; background: rgba(233,69,96,0.1); }
+.subfield span.unit { color: var(--text2); font-size: 0.7em; width: 35px; }
+.param-hex {
+  color: var(--accent); font-family: monospace; font-size: 0.78em;
+  padding: 2px 8px; background: var(--accent2);
+  border-radius: 3px; text-align: center; min-width: 90px;
+}
+.param-row.packed .param-hex { animation: pulse 1.5s ease-in-out; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+/* ── Peak: Block table ── */
+.tbl { margin: 6px 0; border: 1px solid var(--border); padding: 10px; display: inline-block; vertical-align: top; margin-right: 10px; background: var(--panel); border-radius: 6px; }
+.tbl h3 { color: var(--accent); font-size: 0.9em; margin-bottom: 6px; }
+.tbl table { border-collapse: collapse; margin-top: 4px; width: 100%; }
+.tbl th, .tbl td { border: 1px solid var(--border); padding: 3px 6px; text-align: center; font-size: 12px; }
+.tbl th { color: var(--text2); }
+.tbl select { background: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: 3px; padding: 2px 4px; font-size: 12px; }
+.tbl input[type=number] { background: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: 3px; padding: 2px 4px; width: 56px; font-size: 12px; text-align: center; }
+.tbl button { background: var(--accent2); color: #fff; border: none; padding: 4px 10px; border-radius: 3px; cursor: pointer; font-size: 0.75em; margin: 4px 2px; }
+.tbl button:hover { background: var(--accent); }
+.chart-toolbar button { background: var(--accent2); }
+.chart-toolbar button:hover { background: var(--accent); }
+tr.conflict>td { background: #3a1010; }
+tr.conflict { outline: 2px solid #d00; }
+.gap { color: #e0a060; background: #2a2010; border: 1px solid #604020; padding: 4px 8px; margin: 4px 0; font-size: 12px; border-radius: 3px; }
+
+/* ── Bar chart ── */
+.chart-box {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 6px; padding: 14px; margin: 10px 0;
+}
+.chart-box h3 { color: var(--accent); font-size: 0.9em; margin-bottom: 6px; }
+.chart-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+.chart-toolbar label { color: var(--text2); font-size: 0.8em; }
+.chart-toolbar select { background: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: 3px; padding: 3px 8px; font-size: 0.8em; }
+.chart-toolbar .legend { display: flex; gap: 16px; font-size: 0.75em; margin-left: 12px; }
+.chart-toolbar .legend span { display: flex; align-items: center; gap: 4px; }
+.legend-dot { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+.chart-scroll {
+  overflow-x: auto; overflow-y: hidden;
+  padding: 10px 4px; border: 1px solid var(--border);
+  background: #0d0d1a; border-radius: 4px;
+}
+.chart-scroll::-webkit-scrollbar { height: 8px; }
+.chart-scroll::-webkit-scrollbar-track { background: #0d0d1a; }
+.chart-scroll::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 4px; }
+.chart-canvas { position: relative; height: 180px; min-width: 2200px; }
+.chart-baseline {
+  position: absolute; left: 0; right: 0; top: 50%;
+  border-top: 2px dashed var(--accent);
+  z-index: 1;
+}
+.chart-label { position: absolute; color: var(--text2); font-size: 10px; z-index: 2; white-space: nowrap; }
+.chart-bar {
+  position: absolute; width: 18px; border-radius: 2px 2px 0 0;
+  cursor: pointer; z-index: 3; transition: all 0.15s;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.chart-bar:hover { opacity: 0.85; filter: brightness(1.3); }
+.chart-bar.charge { bottom: 50%; }  /* 充电：基准线上方 */
+.chart-bar.discharge { top: 50%; border-radius: 0 0 2px 2px; } /* 放电：基准线下方 */
+.chart-bar.idle { top: 50%; height: 14px; margin-top: -7px; border-radius: 1px; opacity: 0.6; } /* 不充不放 */
+.chart-bar.sub0 { background: #27ae60; }  /* 低谷：绿色 */
+.chart-bar.sub1 { background: #f39c12; }  /* 平段：黄色 */
+.chart-bar.sub2 { background: #ff6090; }  /* 高峰：粉红 */
+.chart-bar.sub3 { background: #c0392b; }  /* 尖峰：深红 */
+.chart-hour-mark {
+  position: absolute; bottom: 0; color: var(--text2);
+  font-size: 9px; text-align: center; width: 72px;
+}
+
+/* ── Peak: Global params ── */
+.peak-global {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 6px; padding: 14px; margin-bottom: 16px;
+}
+.peak-global h3 { color: var(--accent); font-size: 0.9em; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.peak-global label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 12px 4px 0; font-size: 0.82em; }
+.peak-global label input { background: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: 3px; padding: 3px 6px; width: 80px; font-size: 0.85em; text-align: right; }
+.peak-global label span { color: var(--text2); }
+
+/* ── Toast ── */
+.toast {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+  background: var(--success); color: #fff; padding: 10px 28px;
+  border-radius: 6px; font-size: 0.9em; opacity: 0; transition: opacity 0.3s;
+  z-index: 999; pointer-events: none;
+}
+.toast.show { opacity: 1; }
+
+/* ── File info ── */
+.file-info {
+  background: var(--panel); border: 1px solid var(--accent);
+  border-radius: 4px; padding: 8px 14px; margin: 8px 0;
+  font-size: 0.8em; display: none;
+}
+.file-info.show { display: block; }
+.file-info b { color: var(--accent); }
+
+/* ── Date row ── */
+.date-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.85em; }
+.date-row label { color: var(--text2); }
+.date-row input { background: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: 3px; padding: 3px 6px; width: 56px; font-family: monospace; font-size: 0.9em; }
+
+/* ── 勾选条（决定导出时写入哪些 ID） ── */
+.id-chkbar {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  margin: 2px 0 8px; padding: 5px 8px;
+  background: rgba(233,69,96,0.07);
+  border: 1px dashed var(--border); border-radius: 4px;
+  font-size: 0.78em;
+}
+.id-chkbar label { display: flex; align-items: center; gap: 4px; cursor: pointer; color: var(--text2); white-space: nowrap; }
+.id-chkbar label.on { color: var(--text); }
+.id-chkbar input[type=checkbox] { accent-color: var(--accent); cursor: pointer; width: 14px; height: 14px; margin: 0; }
+.id-chkbar label.chk-all { color: var(--accent); font-weight: 600; }
+.page-chkbar {
+  display: flex; gap: 10px; align-items: center;
+  padding: 6px 10px; margin-bottom: 10px;
+  background: var(--accent2); border-radius: 4px; font-size: 0.8em;
+  position: sticky; top: 132px; z-index: 50;
+}
+.page-chkbar button {
+  background: var(--accent); color: #fff; border: none;
+  padding: 4px 12px; border-radius: 3px; cursor: pointer; font-size: 0.95em;
+}
+.page-chkbar button:hover { opacity: 0.85; }
+.page-chkbar button.alt2 { background: var(--panel); border: 1px solid var(--border); }
+.page-chkbar .cnt { color: var(--text2); margin-left: auto; }
+.warn-box {
+  background: #3a2a10; border: 1px solid var(--warn); color: #ffd9a0;
+  padding: 8px 12px; border-radius: 4px; font-size: 0.82em; margin-bottom: 10px;
+}
+
+/* ── 按 ID 分组显示（错峰 / 配电单元）── */
+.slot-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 6px 8px; margin-bottom: 4px;
+  background: rgba(15,52,96,0.35);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+}
+.slot-row:hover { background: rgba(15,52,96,0.65); }
+.slot-id {
+  flex: 0 0 108px; color: var(--accent); font-family: monospace;
+  font-size: 0.78em; font-weight: 600; padding-top: 4px; white-space: nowrap;
+}
+.slot-row .param-subfields { flex: 1 1 auto; }
+.id-tag {
+  display: inline-block; flex: 0 0 62px;
+  color: var(--accent); font-family: monospace; font-weight: 600; font-size: 0.95em;
+}
+.peak-id-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 6px; font-size: 0.85em;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.peak-id-row:hover { background: rgba(15,52,96,0.5); }
+.peak-id-row span.lbl { flex: 0 0 190px; color: var(--text2); }
+.peak-id-row input {
+  background: var(--input-bg); color: var(--text); border: 1px solid var(--border);
+  border-radius: 3px; padding: 3px 6px; width: 110px;
+  font-family: monospace; text-align: right; font-size: 0.9em;
+}
+.note-box {
+  background: rgba(15,52,96,0.5); border-left: 3px solid var(--accent2);
+  padding: 6px 10px; margin: 6px 0 10px; font-size: 0.78em; color: var(--text2);
+  border-radius: 3px; line-height: 1.55;
+}
+.note-box b { color: var(--text); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div><h1>H52A0 参数配置工具</h1></div>
+  <div class="toolbar">
+    <span class="page-indicator" id="pageLabel">当前: 主参数</span>
+    <button onclick="exportBIN()" title="Ctrl+S">⬇ 导出 BIN</button>
+    <button class="alt" onclick="loadBIN()">⬆ 打开 BIN 回填</button>
+    <button class="alt" onclick="resetAll()">↺ 恢复默认</button>
+  </div>
+</div>
+
+<div class="top-tabs" id="topTabs">
+  <div class="top-tab active" data-page="parafat">主参数 (parafat.bin)</div>
+  <div class="top-tab" data-page="peak">错峰参数 (peak.bin)</div>
+  <div class="top-tab" data-page="pdu">配电单元参数 (pdu.bin)</div>
+</div>
+
+<div class="sub-tabs" id="subTabs"></div>
+<div class="content" id="content"></div>
+
+<div class="toast" id="toast"></div>
+<div class="file-info" id="fileInfo"></div>
+
+<script>
+// ============================================================
+// ── 全局状态 ──
+// ============================================================
+let currentPage = 'parafat';  // 'parafat' | 'peak' | 'pdu'
+let currentSubTab = 0;
+let subTabIds = { parafat: [], peak: [] };
+
+// ============================================================
+// ── 勾选状态（决定"导出 BIN 时写入哪些 ID"） ──
+// 背景：设备端导入为「整页擦除(4KB) + 逐条烧写文件中的记录」，
+//       文件里没有的 ID ⇒ 设备上就没有 ⇒ loadParaFromFlash() 读不到 ⇒ 回落注册默认值。
+// 因此"只导出选中项"绝不能简单地把未勾选项从文件里删掉，否则会误伤设备现有配置。
+//   CHECKED[ns] : 被勾选的 ID（默认空 = 全部不勾选）
+//   BASE[ns]    : "打开 BIN"读入的原始值。导出时未勾选项优先用基线值回填，
+//                 这样导入后未勾选项在设备上保持原值不变 = 等价于"只改勾选项"。
+//   若从未加载过基线，未勾选项只能填工具默认值，导出前会给出明确警告。
+// ============================================================
+const CHECKED = { parafat: new Set(), peak: new Set(), pdu: new Set() };
+const BASE    = { parafat: new Map(), peak: new Map(), pdu: new Map() };
+
+// ============================================================
+// ── CRC8 ──
+// ============================================================
+function crc8(data) {
+  let crc = 0x00;
+  for (let i = 0; i < data.length; i++) {
+    crc ^= data[i];
+    for (let j = 0; j < 8; j++) {
+      if (crc & 0x80) crc = ((crc << 1) ^ 0x07) & 0xFF;
+      else crc = (crc << 1) & 0xFF;
+    }
+  }
+  return crc;
+}
+
+// ============================================================
+// ── Toast ──
+// ============================================================
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = type === 'warn' ? 'var(--warn)' : 'var(--success)';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ============================================================
+// ═══════════════ 主参数 (Parafat) ═══════════════
+// ============================================================
+const PARAMS = [];
+function P(id, name, fields, defRaw) {
+  fields.forEach((f,i) => { if (f.shift === undefined) f.shift = 0; if (f.bits === undefined) f.bits = 32; });
+  PARAMS.push({ id, name, fields, defRaw });
+}
+
+const CATEGORIES = [
+  { name:'校准参数', ids:[] }, { name:'电池参数', ids:[] },
+  { name:'告警优先级', ids:[] }, { name:'告警阈值', ids:[] },
+  { name:'下电CH1', ids:[] }, { name:'下电CH2', ids:[] },
+  { name:'下电CH3', ids:[] }, { name:'下电CH4', ids:[] },
+  { name:'下电CH5', ids:[] }, { name:'密码/监控', ids:[] },
+  { name:'4G网络参数', ids:[] }, { name:'休眠控制', ids:[] },
+  { name:'整流模块限流', ids:[] }, { name:'设备信息', ids:[] },
+  { name:'干接点设置', ids:[] },
+  { name:'本机网络', ids:[] }, { name:'SNMP账户', ids:[] },
+];
+function recallId(id) { CATEGORIES[CATEGORIES.length-1].ids.push(id); }
+
+// ── 校准参数 (ID 1~20) ──
+P(1,'电流采样1A通道正增益',[{label:'系数',unit:'',_conv:'float',defVal:'8.55010439e-5'}],951275270);
+P(2,'电流采样1A通道负增益',[{label:'系数',unit:'',_conv:'float',defVal:'8.22485235e-5'}],950828247);
+P(3,'电流采样1B通道正增益',[{label:'系数',unit:'',_conv:'float',defVal:'1'}],1065353216);
+P(4,'电流采样1B通道负增益',[{label:'系数',unit:'',_conv:'float',defVal:'1'}],1065353216);
+P(5,'电流采样1A通道正零点',[{label:'零点',unit:'',defVal:6712}],6712);
+P(6,'电流采样1A通道负零点',[{label:'零点',unit:'',defVal:-3736}],4294963560);
+P(7,'电流采样1B通道正零点',[{label:'零点',unit:'',defVal:0}],0);
+P(8,'电流采样1B通道负零点',[{label:'零点',unit:'',defVal:0}],0);
+P(9,'电压采样1通道增益',[{label:'系数',unit:'',_conv:'float',defVal:'8.76e-6'}],923989994);
+P(10,'电压采样1通道零点',[{label:'零点',unit:'',defVal:25186}],25186);
+P(11,'电流采样2A通道正增益',[{label:'系数',unit:'',_conv:'float',defVal:'8.20854184e-5'}],950805830);
+P(12,'电流采样2A通道负增益',[{label:'系数',unit:'',_conv:'float',defVal:'8.2170649e-5'}],950817544);
+P(13,'电流采样2B通道正增益',[{label:'系数',unit:'',_conv:'float',defVal:'1'}],1065353216);
+P(14,'电流采样2B通道负增益',[{label:'系数',unit:'',_conv:'float',defVal:'1'}],1065353216);
+P(15,'电流采样2A通道正零点',[{label:'零点',unit:'',defVal:2815}],2815);
+P(16,'电流采样2A通道负零点',[{label:'零点',unit:'',defVal:-157}],4294967139);
+P(17,'电流采样2B通道正零点',[{label:'零点',unit:'',defVal:0}],0);
+P(18,'电流采样2B通道负零点',[{label:'零点',unit:'',defVal:0}],0);
+P(19,'电压采样2通道增益',[{label:'系数',unit:'',_conv:'float',defVal:'8.76e-6'}],923989994);
+P(20,'电压采样2通道零点',[{label:'零点',unit:'',defVal:25186}],25186);
+CATEGORIES[0].ids=[1,2,5,6,9,10,11,12,15,16,19,20,121,122,123,124,125,126,127,128,129,130];
+
+// ── 电池参数 (ID 21~28) ──
+P(21,'铅酸电池设置使能',[
+  {label:'限流追踪模式',bits:8,shift:24,defVal:0,unit:'',dropdown:['全路追踪','单路追踪']},
+  {label:'限流系数',bits:8,shift:16,defVal:10,unit:'0.01C'},
+  {label:'电池类型',bits:8,shift:8,defVal:1,unit:'',dropdown:['锂电','铅酸']},
+  {label:'自动均充使能',bits:8,shift:0,defVal:1,unit:'',dropdown:['关','开']},
+],0x000A0101);
+P(22,'铅酸电池设置阈值',[
+  {label:'均充进入电流系数',bits:16,shift:16,defVal:0,unit:'0.01C',_conv:'pct_cur'},
+  {label:'均充退出电流系数',bits:16,shift:0,defVal:0,unit:'0.01C',_conv:'pct_cur'},
+],0);
+P(23,'铅酸电池设置延时值',[
+  {label:'均充退出延时',bits:8,shift:24,defVal:0,unit:'0.1h'},
+  {label:'均充最长退出',bits:8,shift:16,defVal:0,unit:'0.1h'},
+  {label:'浮充锁定时长',bits:8,shift:8,defVal:0,unit:'0.1h'},
+  {label:'测试持续时长',bits:8,shift:0,defVal:0,unit:'0.1h'},
+],0);
+P(24,'电池1~4额定容量',[
+  {label:'分路1',bits:8,shift:24,defVal:100,unit:'Ah',_conv:'cap'},{label:'分路2',bits:8,shift:16,defVal:100,unit:'Ah',_conv:'cap'},
+  {label:'分路3',bits:8,shift:8,defVal:100,unit:'Ah',_conv:'cap'},{label:'分路4',bits:8,shift:0,defVal:100,unit:'Ah',_conv:'cap'},
+],0x0A0A0A0A);
+P(25,'电池电流1~4通道显示',[
+  {label:'分路1',bits:8,shift:24,defVal:1,unit:'',dropdown:['关','开']},{label:'分路2',bits:8,shift:16,defVal:0,unit:'',dropdown:['关','开']},
+  {label:'分路3',bits:8,shift:8,defVal:0,unit:'',dropdown:['关','开']},{label:'分路4',bits:8,shift:0,defVal:0,unit:'',dropdown:['关','开']},
+],0x01000000);
+P(26,'电池分流器1~4设置',[
+  {label:'分路1量程A',bits:8,shift:24,defVal:200,unit:'A'},{label:'分路2量程A',bits:8,shift:16,defVal:200,unit:'A'},
+  {label:'分路3量程A',bits:8,shift:8,defVal:200,unit:'A'},{label:'分路4量程A',bits:8,shift:0,defVal:200,unit:'A'},
+],0x14141414);
+P(27,'浮均充参数',[
+  {label:'浮充电压',bits:16,shift:16,defVal:5350,unit:'0.01V'},{label:'均充电压',bits:16,shift:0,defVal:5640,unit:'0.01V'},
+],0x14E61608);
+P(28,'测试电压最低下限',[
+  {label:'测试电压',bits:16,shift:16,defVal:4800,unit:'0.01V'},{label:'安全下限电压',bits:16,shift:0,defVal:4800,unit:'0.01V'},
+],0x12C012C0);
+P(131,'周期均充周期',[
+  {label:'均充周期',bits:32,shift:0,defVal:1800,unit:'0.1天'},
+],1800);
+P(132,'周期均充使能',[
+  {label:'周期均充使能',bits:8,shift:0,defVal:1,unit:'',dropdown:['禁用','启用']},
+],1);
+CATEGORIES[1].ids=[21,22,23,24,25,26,27,28,131,132];
+
+// ── 告警优先级 (ID 29~34) ──
+const PRIO_LABELS=['禁用告警','一般告警','次要告警','重要告警'];
+const ALARM_PRIO_CATEGORIES=[
+  {id:29,name:'交流类告警优先级',types:['电压','输入电流','频率','防雷','交流开关','停电']},
+  {id:30,name:'直流类告警优先级',types:['电压','输出电流','负载熔丝','一次下电']},
+  {id:31,name:'电池类告警优先级',types:['电压','电芯温度','环境温度','充放电压差','充电电流','熔丝','放电','二次下电','故障']},
+  {id:32,name:'模块类告警优先级',types:['整流','光伏','DC/DC']},
+  {id:33,name:'监控类告警优先级',types:['门禁','水浸','烟雾','防雷','风扇','空调','油机','负载熔丝','电池熔丝','环境温度','环境湿度']},
+  {id:34,name:'开关类告警优先级',types:['电压','电流','下电','熔丝','故障','反接','温度']},
+];
+ALARM_PRIO_CATEGORIES.forEach(apc=>{
+  PARAMS.push({id:apc.id,name:apc.name,_type:'prio',types:apc.types,fields:apc.types.map((t,i)=>({label:t,defVal:3})),defRaw:0xFFFFFFFF});
+  CATEGORIES[2].ids.push(apc.id);
+});
+function combinePrio(p,pid){
+  let raw=0;
+  for(let i=0;i<p.types.length;i++){const el=document.getElementById('prio_'+pid+'_'+i);raw|=((el?parseInt(el.value)||0:3)&0x03)<<(i*2);}
+  return raw>>>0;
+}
+function extractPrio(raw,numTypes){const v={};for(let i=0;i<numTypes;i++)v[i]=(raw>>>(i*2))&0x03;return v;}
+
+// ── 告警阈值 (ID 35~44) ──
+P(35,'交流电压阈值',[{label:'过压',bits:16,shift:16,defVal:2800,unit:'0.1V'},{label:'欠压',bits:16,shift:0,defVal:1500,unit:'0.1V'}],0x0AF005DC);
+P(36,'交流频率阈值',[{label:'频率上限',bits:16,shift:16,defVal:520,unit:'0.1Hz'},{label:'频率下限',bits:16,shift:0,defVal:480,unit:'0.1Hz'}],0x020801E0);
+P(37,'温度阈值',[{label:'温度上限',bits:16,shift:16,defVal:6000,unit:'0.01℃'},{label:'温度下限',bits:16,shift:0,defVal:1000,unit:'0.01℃'}],0x177003E8);
+P(38,'湿度阈值',[{label:'湿度上限',bits:16,shift:16,defVal:9500,unit:'0.01%RH'},{label:'湿度下限',bits:16,shift:0,defVal:3500,unit:'0.01%RH'}],0x251C0DAC);
+P(39,'直流电压阈值',[{label:'过压',bits:16,shift:16,defVal:5800,unit:'0.01V'},{label:'欠压',bits:16,shift:0,defVal:4500,unit:'0.01V'}],0x16A81194);
+P(40,'告警使能',[{label:'使能位图',bits:32,defVal:0,unit:'hex'}],0);
+
+// DI配置
+const DI_ALARM_TYPES=['无','门禁','水浸','烟雾','防雷','风扇','空调','油机','负载熔丝','电池熔丝','环境温度','环境湿度'];
+const DI_TRIGGER_MODES=['有信号触发','无信号触发'];
+const DI_CHANNELS=['DI1','DI2','DI3','DI4','DI5','DI6','DI7','DI8','DI9','DI10'];
+const DI_DEF_TYPES=[1,2,3,4,5,6,7,8,9,10];
+const DI_DEF_TRIGGERS=[0,0,0,0,0,0,0,0,0,0];
+PARAMS.push({id:'diCfg',name:'DI告警配置',_type:'di_alarm_cfg',channels:DI_CHANNELS,typeOptions:DI_ALARM_TYPES,triggerOptions:DI_TRIGGER_MODES,defTypes:DI_DEF_TYPES,defTriggers:DI_DEF_TRIGGERS,realIds:[41,42,43,44]});
+function combineDiAlarmCfg(){
+  let raw41=0;
+  for(let i=0;i<DI_CHANNELS.length;i++){const el=document.getElementById('ditrigger_'+i);raw41|=((el?parseInt(el.value):DI_DEF_TRIGGERS[i])&1)<<(16+i);}
+  raw41=raw41>>>0;
+  let raw42=0,raw43=0,raw44=0;
+  for(let i=0;i<DI_CHANNELS.length;i++){
+    const el=document.getElementById('ditype_'+i);const v=el?parseInt(el.value):DI_DEF_TYPES[i];
+    if(i<4)raw42|=((v&0xFF)<<((3-i)*8));else if(i<8)raw43|=((v&0xFF)<<((7-i)*8));else raw44|=((v&0xFF)<<((11-i)*8));
+  }
+  return {41:raw41>>>0,42:raw42>>>0,43:raw43>>>0,44:raw44>>>0};
+}
+function extractDiAlarmCfg(rawMap){
+  const types=[],triggers=[];const n=DI_CHANNELS.length;
+  const r41=rawMap[41]||0,r42=rawMap[42]||0,r43=rawMap[43]||0,r44=rawMap[44]||0;
+  for(let i=0;i<n;i++){triggers[i]=(r41>>>(16+i))&1;if(i<4)types[i]=(r42>>>((3-i)*8))&0xFF;else if(i<8)types[i]=(r43>>>((7-i)*8))&0xFF;else types[i]=(r44>>>((11-i)*8))&0xFF;}
+  return {types,triggers};
+}
+function onDiCfgChange(){const rm=combineDiAlarmCfg();[41,42,43,44].forEach(id=>{const el=document.getElementById('hex_di_'+id);if(el)el.textContent='ID'+id+':0x'+(rm[id]>>>0).toString(16).toUpperCase().padStart(8,'0');});}
+function updateDiCfgHex(){onDiCfgChange();}
+function getDiCfgRawForId(pid){const rm=combineDiAlarmCfg();return rm[pid]!==undefined?rm[pid]:0;}
+CATEGORIES[3].ids=[35,36,37,38,39,'diCfg']; CATEGORIES[3].binIds=[35,36,37,38,39,41,42,43,44];
+
+// ── 下电参数 ──
+const DOWN_MODE_OPTIONS=['电压下电','时间下电','电量下电','容量下电','手动下电','手动上电','无'];
+function P_SCHED(id,name,en,sh,sm,dh,dm){
+  PARAMS.push({id,name,_type:'schedule',fields:[
+    {label:'使能',defVal:en,unit:'0/1',dropdown:['禁用','启用']},{label:'起点时',defVal:sh,unit:'h'},
+    {label:'起点分',defVal:sm,unit:'min'},{label:'持续时',defVal:dh,unit:'h'},{label:'持续分',defVal:dm,unit:'min'},
+  ],defRaw:((en<<24)|(((sh*60+sm)&0x7FF)<<11)|((dh*60+dm)&0x7FF))>>>0});
+}
+function combineSchedule(fields,pid){
+  const g=l=>{const el=document.getElementById('f'+l+'_'+pid);return el?parseInt(el.value)||0:0;};
+  return ((g('使能')<<24)|((g('起点时')*60+g('起点分'))&0x7FF)<<11|((g('持续时')*60+g('持续分'))&0x7FF))>>>0;
+}
+function extractSchedule(raw){
+  return {f使能:(raw>>>24)&0xFF,f起点时:Math.floor(((raw>>>11)&0x7FF)/60),f起点分:((raw>>>11)&0x7FF)%60,f持续时:Math.floor((raw&0x7FF)/60),f持续分:(raw&0x7FF)%60};
+}
+function combineDownMode(pid){
+  const me=document.getElementById('dmode_'+pid),de=document.getElementById('ddelay_'+pid);
+  return (((me?parseInt(me.value)||0:0)&0xFFFF)<<16|((de?parseInt(de.value)||0:0)&0xFFFF))>>>0;
+}
+function addDownCh(base,chName,chNum){
+  P(base,'下电电压/恢复',[{label:'下电电压',bits:16,shift:16,defVal:4700,unit:'0.01V'},{label:'恢复电压',bits:16,shift:0,defVal:5000,unit:'0.01V'}],0x125C1388);
+  P(base+1,'电量/容量',[{label:'电量阈值',bits:16,shift:16,defVal:50,unit:'0.1KWH'},{label:'容量阈值',bits:16,shift:0,defVal:10,unit:'0.1AH'}],0x0032000A);
+  P_SCHED(base+2,'定时1',0,0,0,0,0); P_SCHED(base+3,'定时2',0,0,0,0,0);
+  P_SCHED(base+4,'免责1',0,0,0,0,0); P_SCHED(base+5,'免责2',0,0,0,0,0);
+  PARAMS.push({id:base+6,name:'模式/延时',_type:'down_mode',defMode:0,defDelay:0,modeOptions:DOWN_MODE_OPTIONS,defRaw:0});
+  CATEGORIES[4+chNum-1].ids.push(base,base+1,base+2,base+3,base+4,base+5,base+6);
+}
+addDownCh(45,'下电CH1',1);addDownCh(52,'下电CH2',2);addDownCh(79,'下电CH3',3);addDownCh(86,'下电CH4',4);addDownCh(93,'下电CH5',5);
+
+// ── 密码/监控 (ID 59~62) ──
+P(59,'用户密码(Flash持久化)',[{label:'密码',bits:16,shift:0,defVal:0x2FBD,unit:'0~9999'}],0x2FBD);
+const MON_EN_CATEGORIES=[
+  {id:60,name:'周期监控使能',items:['系统电压','电池电流1','电池电流2','整流总电流','光伏总电流'],defBits:0x001F},
+  {id:61,name:'事件监控使能',items:['系统状态','整流模块开关机','光伏模块开关机','RS485通信状态','CAN通信状态','休眠防振荡跳过'],defBits:0x003F},
+];
+MON_EN_CATEGORIES.forEach(mec=>{PARAMS.push({id:mec.id,name:mec.name,_type:'mon_en',items:mec.items,fields:mec.items.map((t,i)=>({label:t,defVal:(mec.defBits>>i)&1})),defRaw:mec.defBits});});
+function combineMonEn(p,pid){let raw=0;for(let i=0;i<p.items.length;i++){const el=document.getElementById('monen_'+pid+'_'+i);raw|=((el?parseInt(el.value)||0:((p.defRaw>>i)&1))&0x01)<<i;}return raw>>>0;}
+function extractMonEn(raw,numItems){const v={};for(let i=0;i<numItems;i++)v[i]=(raw>>>i)&0x01;return v;}
+P(62,'采样间隔',[{label:'间隔',bits:32,defVal:60,unit:'秒'}],60);
+CATEGORIES[9].ids=[59,60,61,62];
+
+// ── 4G网络参数 (ID 64~66) ──
+P(64,'TCP连接使能',[{label:'使能',bits:8,shift:0,defVal:0,unit:'',dropdown:['关','开']}],0);
+P(65,'TCP IP地址',[{label:'IP:',bits:8,shift:0,defVal:192,unit:'.'},{label:'',bits:8,shift:8,defVal:168,unit:'.'},{label:'',bits:8,shift:16,defVal:1,unit:'.'},{label:'',bits:8,shift:24,defVal:100,unit:''}],((192|(168<<8)|(1<<16)|(100<<24))>>>0));
+P(66,'TCP端口号',[{label:'端口号',bits:16,shift:0,defVal:37079,unit:''}],37079);
+CATEGORIES[10].ids=[64,65,66];
+
+// ── 休眠控制（合并 ID 67~69，2026-09-20）──
+//   ID67 (2+2)   : 高16=休眠带载率 | 低16=唤醒带载率
+//   ID68 (2+2)   : 高16=轮换时间(分) | 低16=放电异常唤醒时间(分)
+//   ID69 (1+1)   : Byte3=休眠使能 | Byte2=最小保留模块数
+P(67,'休眠带载率 / 唤醒带载率',[
+  {label:'休眠阈值',bits:16,shift:16,defVal:700,unit:'‰(70.0%)'},
+  {label:'唤醒阈值',bits:16,shift:0,defVal:850,unit:'‰(85.0%)'},
+],(((700<<16)|850)>>>0));
+P(68,'轮换时间 / 放电异常唤醒时间',[
+  {label:'轮换时间',bits:16,shift:16,defVal:1440,unit:'分钟(24h)'},
+  {label:'放电唤醒',bits:16,shift:0,defVal:30,unit:'分钟'},
+],(((1440<<16)|30)>>>0));
+P(69,'休眠使能 / 最小保留模块数',[
+  {label:'使能',bits:8,shift:24,defVal:0,unit:'',dropdown:['关','开']},
+  {label:'最小模块数',bits:8,shift:16,defVal:2,unit:'个'},
+],((2<<16)>>>0));
+CATEGORIES[11].ids=[67,68,69];
+
+// ── 整流模块限流（合并 ID 70~71，2026-09-20）──
+//   ID70 (2+2)   : 高16=A相限功率 | 低16=B相限功率
+//   ID71 (2+1+1) : 高16=C相限功率 | Byte1=负载率 | Byte0=效率
+P(70,'A相限功率 / B相限功率',[
+  {label:'A相功率',bits:16,shift:16,defVal:421,unit:'0.1kW(42.1kW)'},
+  {label:'B相功率',bits:16,shift:0,defVal:421,unit:'0.1kW(42.1kW)'},
+],(((421<<16)|421)>>>0));
+P(71,'C相限功率 / 负载率 / 效率',[
+  {label:'C相功率',bits:16,shift:16,defVal:421,unit:'0.1kW(42.1kW)'},
+  {label:'负载率',bits:8,shift:8,defVal:100,unit:'%(1~150)'},
+  {label:'效率',bits:8,shift:0,defVal:96,unit:'%(1~100)'},
+],((((421<<16)|(100<<8)|96))>>>0));
+CATEGORIES[12].ids=[70,71];
+
+// ── 干接点设置 (ID 100~120) ──
+const NODE_OPTS=['AC','BASE','DI','DO','REC','PV'];
+const DO_CH_OPTS=['干接点1','干接点2','干接点3','干接点4','干接点5'];
+
+// ── 各节点告警下标名称（与固件一致） ──
+const AC_INDEX_NAMES=['过压A相','过压B相','过压C相','欠压A相','欠压B相','欠压C相','缺相A相','缺相B相','缺相C相'];
+const BASE_INDEX_NAMES=['直流过压','直流欠压','直流过流','交流过流','交流过频','交流欠频','环境过温','环境欠温','环境过湿','环境欠湿','交流停电'];
+// DI 告警下标：DI通道号，选中时在旁边显示该通道的告警类型
+function getDiIndexNames(){
+  const names=[];
+  for(let i=0;i<10;i++){names.push('DI'+(i+1));}
+  return names;
+}
+function updateDrIndexLabel(pid){
+  const node=parseInt(document.getElementById('drnode_'+pid).value)||0;
+  const span=document.getElementById('dritype_'+pid);
+  if(!span)return;
+  if(node===2){
+    const idx=parseInt(document.getElementById('drindex_'+pid).value)||0;
+    const typeSel=document.getElementById('ditype_'+idx);
+    const typeVal=typeSel?parseInt(typeSel.value):DI_DEF_TYPES[idx];
+    span.textContent='('+(DI_ALARM_TYPES[typeVal]||'未知')+')';
+    span.style.display='inline';
+  }else{
+    span.style.display='none';
+  }
+}
+const DO_INDEX_NAMES=['第1次下电','第2次下电','第3次下电','第4次下电','第5次下电'];
+function buildIndexOptions(node){
+  switch(node){
+    case 0: return AC_INDEX_NAMES.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('');
+    case 1: return BASE_INDEX_NAMES.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('');
+    case 2: return getDiIndexNames().map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('');
+    case 3: return DO_INDEX_NAMES.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('');
+    case 4: return Array.from({length:32},(_,i)=>'<option value="'+i+'">整流模块'+(i+1)+'</option>').join('');
+    case 5: return Array.from({length:32},(_,i)=>'<option value="'+i+'">光伏模块'+(i+1)+'</option>').join('');
+    default: return '<option value="0">-</option>';
+  }
+}
+function onDryNodeChange(pid){
+  const node=parseInt(document.getElementById('drnode_'+pid).value)||0;
+  const sel=document.getElementById('drindex_'+pid);
+  if(sel){sel.innerHTML=buildIndexOptions(node);sel.value=0;}
+  updateDrIndexLabel(pid);
+  onDryRuleChange(pid);
+}
+
+for(let i=0;i<16;i++){
+  const rid=100+i;
+  PARAMS.push({id:rid,name:'干接点规则'+(i+1),_type:'dry_rule',
+    defEnable:0,defNode:0,defIndex:0,defDoCh:5,defRaw:0});
+  recallId(rid);
+}
+P(116,'干接点1常态电平',[{label:'电平',bits:8,shift:0,defVal:0,unit:'',dropdown:['常态低(触发高)','常态高(触发低)']}],0);
+P(117,'干接点2常态电平',[{label:'电平',bits:8,shift:0,defVal:0,unit:'',dropdown:['常态低(触发高)','常态高(触发低)']}],0);
+P(118,'干接点3常态电平',[{label:'电平',bits:8,shift:0,defVal:0,unit:'',dropdown:['常态低(触发高)','常态高(触发低)']}],0);
+P(119,'干接点4常态电平',[{label:'电平',bits:8,shift:0,defVal:0,unit:'',dropdown:['常态低(触发高)','常态高(触发低)']}],0);
+P(120,'干接点5常态电平',[{label:'电平',bits:8,shift:0,defVal:0,unit:'',dropdown:['常态低(触发高)','常态高(触发低)']}],0);
+// 干接点设置分类显式赋值（100~115 规则 + 116~120 常态电平）。
+// 注：recallId() 推入的是"最后一个分类"（现在是 SNMP账户），不能再用，
+//     且 740 行对 CATEGORIES[16] 的整体覆盖会把误推入的干接点 ID 抹掉 —— 曾导致本页空白。
+CATEGORIES[14].ids=Array.from({length:21},(_,i)=>100+i);
+
+// ── RN8209 硬件校准参数 (ID 121~130) ──
+P(121,'RN8209_1 通道A DC偏置',[{label:'DCIA',unit:'LSB',signed:true}],0);
+P(122,'RN8209_1 通道B DC偏置',[{label:'DCIB',unit:'LSB',signed:true}],0);
+P(123,'RN8209_1 通道U DC偏置',[{label:'DCIU',unit:'LSB',signed:true}],0);
+P(124,'RN8209_2 通道A DC偏置',[{label:'DCIA',unit:'LSB',signed:true}],0);
+P(125,'RN8209_2 通道B DC偏置',[{label:'DCIB',unit:'LSB',signed:true}],0);
+P(126,'RN8209_2 通道U DC偏置',[{label:'DCIU',unit:'LSB',signed:true}],0);
+P(127,'RN8209_1 通道A 有效值Offset',[{label:'IARMSOS',unit:'LSB',bits:16,shift:0,defVal:0,signed:true}],0);
+P(128,'RN8209_1 通道B 有效值Offset',[{label:'IBRMSOS',unit:'LSB',bits:16,shift:0,defVal:0,signed:true}],0);
+P(129,'RN8209_2 通道A 有效值Offset',[{label:'IARMSOS',unit:'LSB',bits:16,shift:0,defVal:0,signed:true}],0);
+P(130,'RN8209_2 通道B 有效值Offset',[{label:'IBRMSOS',unit:'LSB',bits:16,shift:0,defVal:0,signed:true}],0);
+
+// ── 厂家名称 (ID 134~138，共 20 字节 ASCII，字符顺序高字节在前，不足补 0x00) ──
+//    与 MCU 侧 SysGetFactoryName() / ydtDevInfo() 的解析规则一一对应
+const SYS_NAME_IDS=[134,135,136,137,138];
+const SYS_NAME_DEF='Mentech-power';
+const SYS_NAME_LEN=20;
+// 字符串 → 5×uint32(每4字符一组，高字节在前)
+function packSysName(str){
+  str=str||'';const out=[0,0,0,0,0];
+  for(let g=0;g<5;g++){
+    let v=0;
+    for(let b=0;b<4;b++){
+      const i=g*4+b;
+      const c=(i<str.length)?(str.charCodeAt(i)&0xFF):0;   // 不足位补 0x00
+      v=((v<<8)|c)>>>0;
+    }
+    out[g]=v>>>0;
+  }
+  return out;
+}
+// 5×uint32 → 字符串（遇 0x00 视为结束）
+function unpackSysName(raws){
+  let s='';
+  for(let g=0;g<5;g++){
+    const v=(raws[g]>>>0);
+    for(let b=0;b<4;b++){
+      const c=(v>>>(24-b*8))&0xFF;
+      if(c===0)return s;
+      s+=String.fromCharCode(c);
+    }
+  }
+  return s;
+}
+function getSysNameEl(){return document.getElementById('sysname_input');}
+function getSysNameRaws(){const el=getSysNameEl();return packSysName(el?el.value:SYS_NAME_DEF);}
+function onSysNameChange(){
+  const el=getSysNameEl();if(!el)return;
+  let s=el.value||'';
+  let warn='';
+  const filtered=s.replace(/[^\x20-\x7E]/g,'');   // 协议规定为 ASCII 字符串：剔除不可打印/非ASCII字符
+  if(filtered!==s){s=filtered;el.value=s;warn='厂家名称仅支持 ASCII 可见字符，已过滤非法字符';}
+  if(s.length>SYS_NAME_LEN){          // 超过 20 字符：截断并提示
+    s=s.slice(0,SYS_NAME_LEN);el.value=s;
+    warn='厂家名称不能超过 '+SYS_NAME_LEN+' 个字符，已截断为前 '+SYS_NAME_LEN+' 个';
+  }
+  if(warn)showToast(warn,'warn');
+  const raws=packSysName(s);
+  for(let g=0;g<5;g++){
+    const he=document.getElementById('hex_'+SYS_NAME_IDS[g]);
+    if(he)he.textContent='0x'+raws[g].toString(16).toUpperCase().padStart(8,'0');
+  }
+  const cnt=document.getElementById('sysname_count');
+  if(cnt)cnt.textContent='已用 '+s.length+'/'+SYS_NAME_LEN+' 字符'+(s.length<SYS_NAME_LEN?'（不足位补 0x00）':'（已满）');
+}
+PARAMS.push({id:'sysName',name:'厂家名称(20字节ASCII)',_type:'sys_name',defVal:SYS_NAME_DEF,realIds:SYS_NAME_IDS,defRaw:packSysName(SYS_NAME_DEF)[0]});
+CATEGORIES[13].ids=['sysName'];   // 设备信息
+
+// ============================================================
+// ── 本机网络 + SNMP 账户 (ID 139~146，2026-09-21 新增) ──
+//   139~141 本机 IP/掩码/网关（需断电重启生效）
+//   142~145 4 个 SNMP 账户各自的 trap 上报目标 IP
+//   146     4 账户使能打包：Byte3=admin / Byte2=USER1 / Byte1=USER2 / Byte0=USER3
+//   存储约定与固件一致：raw = a | b<<8 | c<<16 | d<<24（IP4 宏），界面按 a.b.c.d 显示
+// ============================================================
+const IP4F=(a,b,c,d)=>[
+  {label:'IP:',bits:8,shift:0, defVal:a,unit:'.'},   // a 在最低字节（与固件 IP4 宏一致）
+  {label:'',  bits:8,shift:8, defVal:b,unit:'.'},
+  {label:'',  bits:8,shift:16,defVal:c,unit:'.'},
+  {label:'',  bits:8,shift:24,defVal:d,unit:''}      // d 在最高字节
+];
+const IP4R=(a,b,c,d)=>((a|(b<<8)|(c<<16)|(d<<24))>>>0);
+
+P(139,'本机IP',              IP4F(192,168,12,112), IP4R(192,168,12,112));
+P(140,'本机子网掩码',        IP4F(255,255,255,0),  IP4R(255,255,255,0));
+P(141,'本机默认网关',        IP4F(192,168,12,1),   IP4R(192,168,12,1));
+
+P(142,'SNMP-admin上报告警IP', IP4F(192,168,12,115), IP4R(192,168,12,115));
+P(143,'SNMP-USER1上报告警IP', IP4F(192,168,12,116), IP4R(192,168,12,116));
+P(144,'SNMP-USER2上报告警IP', IP4F(192,168,12,117), IP4R(192,168,12,117));
+P(145,'SNMP-USER3上报告警IP', IP4F(192,168,12,118), IP4R(192,168,12,118));
+
+const EN_DD=['禁用','启用'];
+P(146,'SNMP账户使能',[
+  {label:'admin',bits:8,shift:24,defVal:1,unit:'',dropdown:EN_DD},
+  {label:'USER1',bits:8,shift:16,defVal:1,unit:'',dropdown:EN_DD},
+  {label:'USER2',bits:8,shift:8, defVal:1,unit:'',dropdown:EN_DD},
+  {label:'USER3',bits:8,shift:0, defVal:1,unit:'',dropdown:EN_DD}
+],0x01010101);
+
+CATEGORIES[15].ids=[139,140,141];        // 本机网络
+CATEGORIES[16].ids=[142,143,144,145,146]; // SNMP账户
+
+// ============================================================
+// ── SNMP v1/v2c 共存开关与团体字 (ID 172~178，2026-09-28 新增) ──
+//   172      v1/v2c 使能：1=开启 v1/v2c 兼容通道 0=仅 v3（v3 主通道恒开）
+//   173~175  读团体字：3×4B 大端切片（每4字符一组高字节在前），'\0' 填充，默认 "public"
+//   176~178  写团体字：默认 "private"
+//   与固件一致：SnmpTask.cpp SnmpNetLoadFromParam() 读取 / MenuActive.cpp 菜单写入
+//   （SNMP_V1V2C_EN 按低字节 1B 写入；团体字 1~12 可见 ASCII 字符）
+// ============================================================
+const SNMP_COMM_RO_IDS=[173,174,175], SNMP_COMM_RW_IDS=[176,177,178];
+const SNMP_COMM_LEN=12;
+const SNMP_COMM_RO_DEF='public', SNMP_COMM_RW_DEF='private';
+// 字符串 → 3×uint32（每4字符一组，高字节在前，不足补 0x00）—— 与 packSysName 同规则
+function packComm(str){
+  str=str||'';const out=[0,0,0];
+  for(let g=0;g<3;g++){let v=0;
+    for(let b=0;b<4;b++){const i=g*4+b;const c=(i<str.length)?(str.charCodeAt(i)&0xFF):0;v=((v<<8)|c)>>>0;}
+    out[g]=v>>>0;}
+  return out;
+}
+// 3×uint32 → 字符串（遇 0x00 视为结束）
+function unpackComm(raws){
+  let s='';
+  for(let g=0;g<3;g++){const v=((raws&&raws[g]!==undefined)?raws[g]:0)>>>0;
+    for(let b=0;b<4;b++){const c=(v>>>(24-b*8))&0xFF;if(c===0)return s;s+=String.fromCharCode(c);}}
+  return s;
+}
+function getSnmpCommEls(){return{ro:document.getElementById('snmpcomm_ro'),rw:document.getElementById('snmpcomm_rw')};}
+function onSnmpCommChange(){
+  const ins=getSnmpCommEls();if(!ins.ro||!ins.rw)return;
+  let warn='';
+  [ins.ro,ins.rw].forEach(el=>{
+    let s=el.value||'';
+    const f=s.replace(/[^\x21-\x7E]/g,'');   // 团体字为可见 ASCII（不含空格）
+    if(f!==s){s=f;el.value=s;warn='团体字仅支持 ASCII 可见字符（不含空格），已过滤非法字符';}
+    if(s.length>SNMP_COMM_LEN){s=s.slice(0,SNMP_COMM_LEN);el.value=s;warn='团体字最长 '+SNMP_COMM_LEN+' 字符，已截断';}
+  });
+  if(warn)showToast(warn,'warn');
+  updateSnmpCommHex();
+  const rc=document.getElementById('snmpcomm_ro_count'),wc=document.getElementById('snmpcomm_rw_count');
+  if(rc)rc.textContent='已用 '+ins.ro.value.length+'/'+SNMP_COMM_LEN+' 字符'+(ins.ro.value.length<SNMP_COMM_LEN?'（不足位补 0x00）':'（已满）');
+  if(wc)wc.textContent='已用 '+ins.rw.value.length+'/'+SNMP_COMM_LEN+' 字符'+(ins.rw.value.length<SNMP_COMM_LEN?'（不足位补 0x00）':'（已满）');
+}
+function updateSnmpCommHex(){
+  const ins=getSnmpCommEls();if(!ins.ro||!ins.rw)return;
+  const roRaw=packComm(ins.ro.value),rwRaw=packComm(ins.rw.value);
+  for(let g=0;g<3;g++){const he=document.getElementById('hex_'+SNMP_COMM_RO_IDS[g]);if(he)he.textContent='0x'+roRaw[g].toString(16).toUpperCase().padStart(8,'0');}
+  for(let g=0;g<3;g++){const he=document.getElementById('hex_'+SNMP_COMM_RW_IDS[g]);if(he)he.textContent='0x'+rwRaw[g].toString(16).toUpperCase().padStart(8,'0');}
+}
+P(172,'SNMP v1/v2c 使能',[{label:'v1/v2c',bits:8,shift:0,defVal:0,unit:'',dropdown:['关闭(仅v3)','开启(v1/v2c兼容)']}],0);
+PARAMS.push({id:'snmpComm',name:'SNMP 团体字(读/写,各12字节ASCII)',_type:'snmp_comm',
+  roDef:SNMP_COMM_RO_DEF,rwDef:SNMP_COMM_RW_DEF,realIds:SNMP_COMM_RO_IDS.concat(SNMP_COMM_RW_IDS)});
+CATEGORIES[16].ids=[142,143,144,145,146,172,'snmpComm']; // SNMP账户 + v1/v2c + 团体字
+
+// ============================================================
+// ── SNMP v3 账户密码 (ID 147~170，2026-09-28 新增，明文显示) ──
+//   4 账户 × (认证 auth + 加密 priv) × 3×4B 大端切片，'\0' 填充，1~12 可见 ASCII
+//   147~149 admin认证 150~152 admin加密
+//   153~155 USER1认证 156~158 USER1加密
+//   159~161 USER2认证 162~164 USER2加密
+//   165~167 USER3认证 168~170 USER3加密
+//   （SNMP_PW_CHANGED(171) 为固件菜单维护的审计位图，不在本工具中暴露）
+// ============================================================
+const SNMP_PW_USERS=[
+  {key:'adm',label:'admin',authIds:[147,148,149],privIds:[150,151,152],authDef:'Admin@123456',privDef:'Admin@123456'},
+  {key:'u1', label:'USER1',authIds:[153,154,155],privIds:[156,157,158],authDef:'Usern@123456',privDef:'Usern@123456'},
+  {key:'u2', label:'USER2',authIds:[159,160,161],privIds:[162,163,164],authDef:'Usern@123456',privDef:'Usern@123456'},
+  {key:'u3', label:'USER3',authIds:[165,166,167],privIds:[168,169,170],authDef:'Usern@123456',privDef:'Usern@123456'}
+];
+function getSnmpPwEl(uKey,k){return document.getElementById('snmppw_'+uKey+'_'+k);}
+function updateSnmpPwHex(){
+  SNMP_PW_USERS.forEach(u=>{
+    [['auth',u.authIds],['priv',u.privIds]].forEach(([k,ids])=>{
+      const el=getSnmpPwEl(u.key,k);const raws=packComm(el?(el.value||''):u[k+'Def']);
+      ids.forEach((rid,g)=>{const he=document.getElementById('hex_'+rid);if(he)he.textContent='0x'+raws[g].toString(16).toUpperCase().padStart(8,'0');});
+    });
+  });
+}
+function onSnmpPwChange(uKey,k){
+  const el=getSnmpPwEl(uKey,k);if(!el)return;
+  let s=el.value||'';let warn='';
+  const f=s.replace(/[^\x21-\x7E]/g,'');   // 密码为可见 ASCII（不含空格）
+  if(f!==s){s=f;el.value=s;warn='密码仅支持 ASCII 可见字符（不含空格），已过滤非法字符';}
+  if(s.length>SNMP_COMM_LEN){s=s.slice(0,SNMP_COMM_LEN);el.value=s;warn='密码最长 '+SNMP_COMM_LEN+' 字符，已截断';}
+  if(warn)showToast(warn,'warn');
+  updateSnmpPwHex();
+  const c=document.getElementById('snmppw_'+uKey+'_'+k+'_count');
+  if(c)c.textContent='已用 '+s.length+'/'+SNMP_COMM_LEN+' 字符'+(s.length<SNMP_COMM_LEN?'（不足位补 0x00）':'（已满）');
+}
+PARAMS.push({id:'snmpPw',name:'SNMP v3 账户密码(明文,各12字节ASCII)',_type:'snmp_pw',users:SNMP_PW_USERS});
+CATEGORIES[16].ids=[142,143,144,145,146,172,'snmpComm','snmpPw']; // SNMP账户 + v1/v2c + 团体字 + v3密码
+
+// ============================================================
+// ═══════════════ 配电单元参数 (PDU → pdu.bin) ═══════════════
+// ============================================================
+// Flash 区 FLASH_PARA_PDU(0x08082000)：12 路 × 15 槽 = 180 项
+// 参数 ID：id = 1 + unit*15 + slot   (PDU_PARA_BASE=1, PDU_PARA_PER_UNIT=15)
+// 槽位(PduSlot)与位域(PduParamDef.h)：
+//   A       : 一次下电时间(min,低16) + 一次下电电压(0.01V,高16)
+//   B       : 使能(<<0) + 名称协议值1~52(<<8) + 上电授权(<<16) + 下电类型(<<24)
+//   C       : 供电截止日期(十进制 YYYYMMDD)
+//   D       : 恢复电压(0.01V,低16) + 过流阈值(0.01A,高16)
+//   G       : 用途(低8) + 一次下电备电电量(0.1kWh,高24)
+//   T0~T4   : 定时时段×5        F0~F4 : 免责时段×5
+//   时段(PackSchedule)：en<<24 | (startMin & 0x7FF)<<11 | (durMin & 0x7FF)
+const PDU_UNITS=12;
+const PDU_SLOT_A=0,PDU_SLOT_B=1,PDU_SLOT_C=2,PDU_SLOT_D=3,PDU_SLOT_G=4,PDU_SLOT_T0=5,PDU_SLOT_F0=10;
+const PDU_SLOT_TAG=['A','B','C','D','G','T0','T1','T2','T3','T4','F0','F1','F2','F3','F4'];
+const PDU_NAME_OPTS=['移动5G','移动其他','联通5G','联通其它','电信5G','电信其它','广电5G','广电其它','铁塔','行业外','移动2G','移动3G','移动4G','移动微波','移动传输','移动专网','联通2G','联通3G','联通4G','联通微波','联通传输','联通专网','电信2G','电信3G','电信4G','电信微波','电信传输','电信专网','广电2G','广电3G','广电4G','广电微波','广电传输','广电专网','铁塔FSU','地震仪','IDU','公安厅','公安局','海事局','中海油','无人机仓库','应急局','海兰信','六分科技','军民融合办','有线电视','交警监控','千寻网络','航标处','光伏','自定义'];
+const PDU_USAGE_OPTS=['直流输出','扩展直流输入','铅酸电池','铁锂电池','整流扩展','扩展直流输出','其他(255)'],PDU_USAGE_VALS=[0,1,2,3,4,5,255];
+const PDU_DOWN_TYPE_OPTS=['禁止','电池电压','停电时间','备电电量'],PDU_EN_OPTS=['禁止','允许'],PDU_AUTH_OPTS=['未授权','授权'];
+function PduParaId(unit,slot){return 1+unit*15+slot;}
+// 默认值与固件 FlashParaInit() 的 parafatPdu.increatePara 一一对应
+function pduDefUnit(){
+  return {downTime:120,downVolt:4700,enable:1,name:1,auth:1,downType:1,cutoff:29991231,
+          recoverVolt:5000,ocThd:6300,usage:0,battKwh:100,
+          timing:Array.from({length:5},()=>({en:0,start:0,dur:0})),
+          disclaimer:Array.from({length:5},()=>({en:0,start:0,dur:0}))};
+}
+let pduUnits=Array.from({length:PDU_UNITS},()=>pduDefUnit());
+function packSched(s){return (((s.en&0xFF)<<24)|((s.start&0x7FF)<<11)|(s.dur&0x7FF))>>>0;}
+function unpackSched(v){return {en:(v>>>24)&0xFF,start:(v>>>11)&0x7FF,dur:v&0x7FF};}
+// 某单元 15 个槽的原始值（按槽序 0~14）
+function pduUnitSlots(u){
+  const p=pduUnits[u],o=new Array(15).fill(0);
+  o[PDU_SLOT_A]=(((p.downVolt&0xFFFF)<<16)|(p.downTime&0xFFFF))>>>0;
+  o[PDU_SLOT_B]=(((p.downType&0xFF)<<24)|((p.auth&0xFF)<<16)|((p.name&0xFF)<<8)|(p.enable&0xFF))>>>0;
+  o[PDU_SLOT_C]=p.cutoff>>>0;
+  o[PDU_SLOT_D]=(((p.ocThd&0xFFFF)<<16)|(p.recoverVolt&0xFFFF))>>>0;
+  o[PDU_SLOT_G]=(((p.battKwh&0xFFFFFF)<<8)|(p.usage&0xFF))>>>0;
+  for(let i=0;i<5;i++){o[PDU_SLOT_T0+i]=packSched(p.timing[i]);o[PDU_SLOT_F0+i]=packSched(p.disclaimer[i]);}
+  return o;
+}
+function pduSetField(u,f,v){
+  const p=pduUnits[u];if(!p)return;const n=parseInt(v,10)||0;
+  if(f==='downTime')p.downTime=n&0xFFFF;
+  else if(f==='downVolt')p.downVolt=n&0xFFFF;
+  else if(f==='enable')p.enable=n?1:0;
+  else if(f==='name')p.name=n&0xFF;
+  else if(f==='auth')p.auth=n?1:0;
+  else if(f==='downType')p.downType=n&0xFF;
+  else if(f==='recoverVolt')p.recoverVolt=n&0xFFFF;
+  else if(f==='ocThd')p.ocThd=n&0xFFFF;
+  else if(f==='usage')p.usage=n&0xFF;
+  else if(f==='battKwh')p.battKwh=n&0xFFFFFF;
+  refreshPduHex(u);
+}
+function pduSetCutoff(u,part,v){
+  const p=pduUnits[u];if(!p)return;const n=parseInt(v,10)||0;
+  let y=Math.floor(p.cutoff/10000),mo=Math.floor(p.cutoff/100)%100,d=p.cutoff%100;
+  if(part==='y')y=Math.min(9999,Math.max(1,n));
+  else if(part==='m')mo=Math.min(12,Math.max(1,n));
+  else d=Math.min(31,Math.max(1,n));
+  p.cutoff=(y*10000+mo*100+d)>>>0;
+  refreshPduHex(u);
+}
+function pduSetSched(u,kind,idx,key,v){
+  const p=pduUnits[u];if(!p)return;
+  const arr=(kind==='timing')?p.timing:p.disclaimer;const s=arr[idx];if(!s)return;
+  const n=parseInt(v,10)||0;
+  if(key==='en')s.en=n?1:0;
+  else if(key==='hh')s.start=Math.min(23,Math.max(0,n))*60+(s.start%60);
+  else if(key==='mm')s.start=Math.floor(s.start/60)*60+Math.min(59,Math.max(0,n));
+  else if(key==='dur')s.dur=Math.min(0x7FF,Math.max(0,n));
+  if(s.start>0x7FF)s.start=0x7FF;
+  refreshPduHex(u);
+}
+function refreshPduHex(u){
+  const slots=pduUnitSlots(u);
+  for(let s=0;s<15;s++){
+    const el=document.getElementById('pduhex_'+u+'_'+s);
+    if(el)el.textContent=PDU_SLOT_TAG[s]+' ID'+PduParaId(u,s)+': 0x'+slots[s].toString(16).toUpperCase().padStart(8,'0');
+  }
+}
+function buildPduBIN(){
+  const buf=new Uint8Array(4096).fill(0xFF);
+  buf[0]=0x5A;buf[1]=0x5A;buf[2]=0x5A;buf[3]=0x5A;
+  buf[4]=0;buf[5]=0;buf[6]=0;buf[7]=0;
+  let off=8;
+  for(let u=0;u<PDU_UNITS;u++){
+    const slots=pduUnitSlots(u);
+    for(let s=0;s<15;s++){
+      if(off+8>4096)break;
+      const id=PduParaId(u,s);const val0=rawForExport('pdu',id,()=>slots[s]);
+      if(val0===null)continue;
+      const val=val0>>>0;
+      const b=[(id>>8)&0xFF,id&0xFF,val&0xFF,(val>>8)&0xFF,(val>>16)&0xFF,(val>>24)&0xFF];
+      const c=crc8(b);
+      buf[off++]=b[0];buf[off++]=b[1];buf[off++]=b[2];buf[off++]=b[3];buf[off++]=b[4];buf[off++]=b[5];buf[off++]=c;buf[off++]=0xFF;
+    }
+  }
+  return buf;
+}
+function parsePduBIN(buf){
+  if(buf.length<8||!(buf[0]===0x5A&&buf[1]===0x5A&&buf[2]===0x5A&&buf[3]===0x5A)){showToast('无效的 pdu.bin（缺少 0x5A5A5A5A 头）','warn');return;}
+  const recs={};let off=8,skipped=0;
+  while(off+8<=buf.length){
+    if(buf[off]===0xFF)break;
+    const id=(buf[off]<<8)|buf[off+1];const flag=buf[off+7];
+    if(id===0||flag!==0xFF){off+=8;skipped++;continue;}
+    if(crc8(buf.slice(off,off+6))!==buf[off+6]){off+=8;skipped++;continue;}
+    recs[id]=(buf[off+2]|(buf[off+3]<<8)|(buf[off+4]<<16)|(buf[off+5]<<24))>>>0;off+=8;
+    BASE.pdu.set(id,recs[id]);CHECKED.pdu.add(id);   // 基线 + 自动勾选
+  }
+  for(let u=0;u<PDU_UNITS;u++){
+    const p=pduUnits[u];const g=s=>{const id=PduParaId(u,s);return (id in recs)?recs[id]:null;};
+    const A=g(PDU_SLOT_A);if(A!==null){p.downTime=A&0xFFFF;p.downVolt=(A>>>16)&0xFFFF;}
+    const B=g(PDU_SLOT_B);if(B!==null){p.enable=B&0xFF;p.name=(B>>>8)&0xFF;p.auth=(B>>>16)&0xFF;p.downType=(B>>>24)&0xFF;}
+    const C=g(PDU_SLOT_C);if(C!==null)p.cutoff=C>>>0;
+    const D=g(PDU_SLOT_D);if(D!==null){p.recoverVolt=D&0xFFFF;p.ocThd=(D>>>16)&0xFFFF;}
+    const G=g(PDU_SLOT_G);if(G!==null){p.usage=G&0xFF;p.battKwh=(G>>>8)&0xFFFFFF;}
+    for(let i=0;i<5;i++){
+      const T=g(PDU_SLOT_T0+i);if(T!==null)p.timing[i]=unpackSched(T);
+      const F=g(PDU_SLOT_F0+i);if(F!==null)p.disclaimer[i]=unpackSched(F);
+    }
+  }
+  const infoEl=document.getElementById('fileInfo');
+  infoEl.innerHTML='<b>pdu.bin 已加载</b> | 有效记录: '+Object.keys(recs).length+' | 跳过: '+skipped;
+  infoEl.classList.add('show');
+  showToast('加载完成: '+Object.keys(recs).length+' 条记录');
+  renderPdu();
+}
+function resetPduAll(){
+  pduUnits=Array.from({length:PDU_UNITS},()=>pduDefUnit());
+  CHECKED.pdu.clear();BASE.pdu.clear();
+  renderPdu();
+  syncAllChkFromState('pdu');
+  showToast('配电单元参数已恢复默认值（勾选与基线已清空）');
+}
+// ── PDU 界面 ──
+function buildPduUI(){
+  subTabIds.pdu=[];for(let u=0;u<PDU_UNITS;u++)subTabIds.pdu.push('u'+u);
+  renderSubTabs('pdu');
+  currentSubTab=0;
+  renderPdu();
+}
+function pduNumRow(label,u,f,val,unit){
+  return '<div class="subfield"><label>'+label+'</label><input type="number" min="0" max="65535" value="'+val+'" oninput="pduSetField('+u+',\''+f+'\',this.value)" style="width:80px;text-align:right;"><span class="unit">'+unit+'</span></div>';
+}
+function pduSelRow(label,u,f,val,opts,vals){
+  return '<div class="subfield"><label>'+label+'</label><select onchange="pduSetField('+u+',\''+f+'\',this.value)" style="background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 6px;font-size:0.8em;">'+
+    opts.map((t,i)=>'<option value="'+vals[i]+'"'+(vals[i]===val?' selected':'')+'>'+t+'</option>').join('')+'</select></div>';
+}
+function pduDateRow(u,cutoff){
+  const y=Math.floor(cutoff/10000),m=Math.floor(cutoff/100)%100,d=cutoff%100;
+  const si='background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 4px;font-family:monospace;text-align:right;';
+  return '<div class="subfield"><label>供电截止日期</label>'+
+    '<input type="number" min="1" max="9999" value="'+y+'" oninput="pduSetCutoff('+u+',\'y\',this.value)" style="'+si+'width:64px"><span class="unit">年</span>'+
+    '<input type="number" min="1" max="12" value="'+m+'" oninput="pduSetCutoff('+u+',\'m\',this.value)" style="'+si+'width:44px"><span class="unit">月</span>'+
+    '<input type="number" min="1" max="31" value="'+d+'" oninput="pduSetCutoff('+u+',\'d\',this.value)" style="'+si+'width:44px"><span class="unit">日</span></div>';
+}
+// 单条时段 = 1 个 ID（T0~T4 / F0~F4 各自独立）
+function pduSchedRow(u,kind,idx,tag){
+  const p=pduUnits[u];const arr=(kind==='timing')?p.timing:p.disclaimer;const s=arr[idx];
+  const id=PduParaId(u,(kind==='timing')?(PDU_SLOT_T0+idx):(PDU_SLOT_F0+idx));
+  const si='background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:2px 4px;';
+  const hh=Math.floor(s.start/60),mm=s.start%60;
+  const fields=
+      '<div class="subfield"><label>使能</label><select onchange="pduSetSched('+u+',\''+kind+'\','+idx+',\'en\',this.value)" style="'+si+'">'+
+        [0,1].map(v=>'<option value="'+v+'"'+(s.en===v?' selected':'')+'>'+(v?'启用':'禁用')+'</option>').join('')+'</select></div>'+
+      '<div class="subfield"><label>起始</label>'+
+        '<input type="number" min="0" max="23" value="'+hh+'" oninput="pduSetSched('+u+',\''+kind+'\','+idx+',\'hh\',this.value)" style="'+si+'width:52px;text-align:right">'+
+        '<span>:</span>'+
+        '<input type="number" min="0" max="59" value="'+mm+'" oninput="pduSetSched('+u+',\''+kind+'\','+idx+',\'mm\',this.value)" style="'+si+'width:52px;text-align:right">'+
+        '<span class="unit">时:分</span></div>'+
+      '<div class="subfield"><label>时长</label>'+
+        '<input type="number" min="0" max="2047" value="'+s.dur+'" oninput="pduSetSched('+u+',\''+kind+'\','+idx+',\'dur\',this.value)" style="'+si+'width:72px;text-align:right">'+
+        '<span class="unit">分钟</span></div>';
+  return slotRow(id,(kind==='timing'?'定时':'免责')+tag,fields);
+}
+function pduSlotPreview(u){
+  const slots=pduUnitSlots(u);
+  let h='<div style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap;">';
+  for(let s=0;s<15;s++)h+='<span class="param-hex" id="pduhex_'+u+'_'+s+'" style="min-width:150px;font-size:0.72em;">'+PDU_SLOT_TAG[s]+' ID'+PduParaId(u,s)+': 0x'+slots[s].toString(16).toUpperCase().padStart(8,'0')+'</span>';
+  return h+'</div>';
+}
+// 一个槽（= 1 个参数 ID）一行
+function slotRow(id,tag,fieldsHtml){
+  return '<div class="slot-row"><span class="slot-id">'+tag+' · ID '+id+'</span><div class="param-subfields">'+fieldsHtml+'</div></div>';
+}
+function renderPdu(){
+  if(document.activeElement)document.activeElement.blur();
+  const contentEl=document.getElementById('content');contentEl.innerHTML='';
+  for(let u=0;u<PDU_UNITS;u++){
+    const p=pduUnits[u];
+    const panel=document.createElement('div');
+    panel.className='tab-panel'+(currentSubTab===u?' active':'');panel.id='pduPanel'+u;
+    const idOf=s=>PduParaId(u,s);
+    let h='<div class="param-group"><h3>配电单元 '+(u+1)+'　（参数 ID '+idOf(0)+' ~ '+idOf(14)+'）</h3>';
+    h+='<div class="note-box">下面<b>每行 = 1 个参数 ID</b>（共 15 个）。同一行内的多个字段共享同一个 4 字节 ID（按位域或分字节存储）。</div>';
+
+    h+=slotRow(idOf(PDU_SLOT_A),'槽A',
+        pduNumRow('一次下电时间',u,'downTime',p.downTime,'分钟')+
+        pduNumRow('一次下电电压',u,'downVolt',p.downVolt,'0.01V'));
+    h+=slotRow(idOf(PDU_SLOT_B),'槽B',
+        pduSelRow('下电使能',u,'enable',p.enable,PDU_EN_OPTS,[0,1])+
+        pduSelRow('单元名称',u,'name',p.name,PDU_NAME_OPTS,PDU_NAME_OPTS.map((_,i)=>i+1))+
+        pduSelRow('上电授权',u,'auth',p.auth,PDU_AUTH_OPTS,[0,1])+
+        pduSelRow('下电类型',u,'downType',p.downType,PDU_DOWN_TYPE_OPTS,[0,1,2,3]));
+    h+=slotRow(idOf(PDU_SLOT_C),'槽C', pduDateRow(u,p.cutoff));
+    h+=slotRow(idOf(PDU_SLOT_D),'槽D',
+        pduNumRow('恢复电压',u,'recoverVolt',p.recoverVolt,'0.01V')+
+        pduNumRow('过流阈值',u,'ocThd',p.ocThd,'0.01A'));
+    h+=slotRow(idOf(PDU_SLOT_G),'槽G',
+        pduSelRow('单元用途',u,'usage',p.usage,PDU_USAGE_OPTS,PDU_USAGE_VALS)+
+        pduNumRow('备电电量',u,'battKwh',p.battKwh,'0.1kWh'));
+
+    h+='<div class="note-box" style="margin-top:12px;">定时时段 T0~T4 / 免责时段 F0~F4：<b>每段各自占 1 个 ID</b>，'
+      +'位域 = <b>en&lt;&lt;24 | startMin&lt;&lt;11 | durMin</b>（起始/时长按分钟，各 11 位）。</div>';
+    for(let i=0;i<5;i++)h+=pduSchedRow(u,'timing',i,String(i));
+    for(let i=0;i<5;i++)h+=pduSchedRow(u,'disclaimer',i,String(i));
+
+    h+=pduSlotPreview(u);
+    h+='</div>';
+    panel.innerHTML=h;contentEl.appendChild(panel);
+  }
+  attachIdChecks();
+}
+
+// Float32 ↔ uint32
+function u32ToFloat(s){const b=new ArrayBuffer(4);new Uint32Array(b)[0]=s;return new Float32Array(b)[0];}
+function floatToU32(v){const b=new ArrayBuffer(4);new Float32Array(b)[0]=v;return new Uint32Array(b)[0];}
+function fmtFloat(v){return Number(v.toPrecision(8)).toString();}
+
+// 总额定容量(1AH)：从 ID24 读各分路真实容量(AH)，仅累加 ID25 中充电使能(开)的分路
+// 与 MCU 侧 PbBatteryManager::CalculateTotalChargePara 的 chargeChEn 过滤对齐（单位 1AH）
+function getTotalRatedCap(){
+  let cap=0;
+  const lbls=['分路1','分路2','分路3','分路4'];
+  const shfts=[24,16,8,0];
+  for(let i=0;i<4;i++){
+    const enEl=document.getElementById('f'+lbls[i]+shfts[i]+'_25');
+    if(enEl && parseInt(enEl.value)===1){   // 仅充电使能(开)的分路计入总容量
+      const el=document.getElementById('f'+lbls[i]+shfts[i]+'_24');
+      cap+=(el?parseInt(el.value)||0:0);
+    }
+  }
+  return cap||1;  // 防除零
+}
+
+function combineFields(fields,inputs){
+  let raw=0;
+  for(let i=0;i<fields.length;i++){const f=fields[i];const key='f'+f.label+f.shift;let val;if(f._conv==='float'){val=floatToU32(parseFloat(inputs[key])||0);}else if(f._conv==='pct_cur'){let c=(parseInt(inputs[key])||0)*getTotalRatedCap();if(c>0xFFFF)c=0xFFFF;val=c;}else if(f._conv==='cap'){val=Math.round((parseInt(inputs[key])||0)/10);}else{val=parseInt(inputs[key])||0;}const mask=f.bits>=32?0xFFFFFFFF:((1<<f.bits)-1);raw|=(val&mask)<<f.shift;}
+  return raw>>>0;
+}
+function extractFields(raw,fields){
+  const vals={};
+  for(const f of fields){const mask=f.bits>=32?0xFFFFFFFF:((1<<f.bits)-1);const key='f'+f.label+f.shift;if(f._conv==='float'){vals[key]=fmtFloat(u32ToFloat((raw>>>f.shift)&mask));}else if(f._conv==='pct_cur'){let v=(raw>>>f.shift)&mask;vals[key]=Math.floor(v/getTotalRatedCap());}else if(f._conv==='cap'){vals[key]=((raw>>>f.shift)&mask)*10;}else{let v=(raw>>>f.shift)&mask;if(f.signed){if(f.bits>=32){if(v&0x80000000)v-=0x100000000;}else if(v&(1<<(f.bits-1)))v-=(1<<f.bits);}vals[key]=v;}}
+  return vals;
+}
+function onFieldChange(pid){
+  const p=PARAMS.find(x=>x.id===pid);if(!p)return;let c;
+  if(p._type==='mon_en')c=combineMonEn(p,pid);else if(p._type==='prio')c=combinePrio(p,pid);else if(p._type==='schedule')c=combineSchedule(p.fields,pid);
+  else{const v={};p.fields.forEach(f=>{const el=document.getElementById('f'+f.label+f.shift+'_'+pid);v['f'+f.label+f.shift]=el?el.value:0;});c=combineFields(p.fields,v);}
+  const he=document.getElementById('hex_'+pid);if(he)he.textContent='0x'+c.toString(16).toUpperCase().padStart(8,'0');
+}
+function getRawForId(pid){
+  if(pid==='diCfg')return undefined; if(pid>=41&&pid<=44)return getDiCfgRawForId(pid);
+  const p=PARAMS.find(x=>x.id===pid);if(!p)return 0;
+  if(p._type==='mon_en')return combineMonEn(p,pid);if(p._type==='prio')return combinePrio(p,pid);
+  if(p._type==='schedule')return combineSchedule(p.fields,pid);if(p._type==='down_mode')return combineDownMode(pid);
+  if(p._type==='dry_rule')return combineDryRule(pid);
+  const v={};p.fields.forEach(f=>{const el=document.getElementById('f'+f.label+f.shift+'_'+pid);v['f'+f.label+f.shift]=el?el.value:f.defVal;});
+  return combineFields(p.fields,v);
+}
+function refreshAllHex(){
+  for(const cat of CATEGORIES){for(const pid of cat.ids){if(pid==='diCfg'){updateDiCfgHex();continue;}if(pid==='sysName'){onSysNameChange();continue;}if(pid==='snmpComm'){updateSnmpCommHex();continue;}if(pid==='snmpPw'){updateSnmpPwHex();continue;}const raw=getRawForId(pid);const he=document.getElementById('hex_'+pid);if(he)he.textContent='0x'+raw.toString(16).toUpperCase().padStart(8,'0');}}
+}
+
+// ============================================================
+// ── 勾选（决定"导出 BIN 写入哪些 ID"）──
+// 设备端导入 = 整页擦除(4KB) + 只烧写文件里存在的记录；
+// 文件里没有的 ID 由设备端加载固件默认值（parafat 读不到记录 → 沿用编译期默认）。
+// 导出规则（2026-09-28 起）：只生成勾选项的记录（写当前编辑值）；
+//   未勾选的 ID 不写入 BIN，设备端该参数回落固件默认值。
+// ============================================================
+function chkSet(ns){return CHECKED[ns]||CHECKED.parafat;}
+function baseMap(ns){return BASE[ns]||BASE.parafat;}
+function selChkBoxes(ns,id){return document.querySelectorAll('.id-chkbar input[data-ns="'+ns+'"][data-pid="'+id+'"]');}
+function setChk(ns,id,on,syncDom){
+  if(on)chkSet(ns).add(+id);else chkSet(ns).delete(+id);
+  if(syncDom!==false)selChkBoxes(ns,id).forEach(el=>{el.checked=on;});
+  refreshChkCounters();
+}
+function onIdChkChange(ns,id,on){setChk(ns,id,on,false);syncGroupAll(ns,id);}
+function updateBarLabels(bar){
+  if(!bar)return;
+  bar.querySelectorAll('label').forEach(l=>{const b=l.querySelector('input[data-pid]');if(b)l.classList.toggle('on',b.checked);});
+}
+function syncGroupAll(ns,id){
+  const el=document.querySelector('.id-chkbar input[data-ns="'+ns+'"][data-pid="'+id+'"]');
+  const bar=el?el.closest('.id-chkbar'):null;if(!bar)return;
+  const boxes=[...bar.querySelectorAll('input[data-pid]')];
+  const all=boxes.length>0&&boxes.every(b=>b.checked),any=boxes.some(b=>b.checked);
+  const a=bar.querySelector('input.chk-all');
+  if(a){a.checked=all;a.indeterminate=!all&&any;}
+  updateBarLabels(bar);
+}
+function toggleGroupChk(cb){
+  const bar=cb.closest?cb.closest('.id-chkbar'):null;if(!bar)return;
+  const ns=bar.dataset.ns||currentPage;
+  bar.querySelectorAll('input[data-pid]').forEach(b=>{b.checked=cb.checked;setChk(ns,+b.dataset.pid,cb.checked,false);});
+  bar.querySelectorAll('input.grp-chk').forEach(b=>{b.checked=cb.checked;b.indeterminate=false;b.dataset.ids.split(',').forEach(id=>setChk(ns,+id,cb.checked,false));b.parentNode.classList.toggle('on',cb.checked);});
+  updateBarLabels(bar);refreshChkCounters();
+}
+function togglePageChk(panelId,on){
+  const p=document.getElementById(panelId);if(!p)return;
+  p.querySelectorAll('.id-chkbar').forEach(bar=>{
+    const ns=bar.dataset.ns||currentPage;
+    bar.querySelectorAll('input[data-pid]').forEach(b=>{b.checked=on;setChk(ns,+b.dataset.pid,on,false);});
+    bar.querySelectorAll('input.grp-chk').forEach(b=>{b.checked=on;b.indeterminate=false;b.dataset.ids.split(',').forEach(id=>setChk(ns,+id,on,false));b.parentNode.classList.toggle('on',on);});
+    const a=bar.querySelector('input.chk-all');if(a){a.checked=on;a.indeterminate=false;}
+    updateBarLabels(bar);
+  });
+  refreshChkCounters();
+}
+function refreshChkCounters(){
+  document.querySelectorAll('.page-chkbar').forEach(pb=>{
+    const p=pb.closest('.tab-panel')||pb.parentNode;
+    const boxes=[...p.querySelectorAll('.id-chkbar input[data-pid]')];
+    const n=boxes.filter(b=>b.checked).length;
+    const c=pb.querySelector('.cnt');
+    if(c)c.textContent='本页已选 '+n+' / '+boxes.length+' 个 ID';
+  });
+}
+function buildChkBar(ns,ids){
+  const bar=document.createElement('div');
+  bar.className='id-chkbar';bar.dataset.ns=ns;
+  bar.innerHTML='<label class="chk-all"><input type="checkbox" class="chk-all" onchange="toggleGroupChk(this)"> 本组全选</label>'
+    +ids.map(n=>'<label><input type="checkbox" data-ns="'+ns+'" data-pid="'+n+'" onchange="onIdChkChange(\''+ns+'\','+n+',this.checked)"> ID '+n+'</label>').join('');
+  ids.forEach(n=>{const b=bar.querySelector('input[data-pid="'+n+'"]');if(b)b.checked=chkSet(ns).has(+n);});
+  updateBarLabels(bar);
+  return bar;
+}
+// ── 分组勾选条：每个复选框联动一组 ID（如"一个密码 = 3 个参数 ID"）──
+function buildChkBarGroups(ns,groups){
+  const bar=document.createElement('div');
+  bar.className='id-chkbar';bar.dataset.ns=ns;
+  bar.innerHTML='<label class="chk-all"><input type="checkbox" class="chk-all" onchange="toggleGroupChk(this)"> 本组全选</label>'
+    +groups.map(g=>'<label><input type="checkbox" class="grp-chk" data-ns="'+ns+'" data-ids="'+g.ids.join(',')+'" onchange="onIdGrpChkChange(\''+ns+'\',\''+g.ids.join(',')+'\',this.checked)"> '+g.label+'</label>').join('');
+  bar.querySelectorAll('input.grp-chk').forEach(b=>syncGrpChk(b,ns));
+  return bar;
+}
+function syncGrpChk(box,nsOverride){
+  const ids=box.dataset.ids.split(',').map(Number);
+  const ns=nsOverride||box.dataset.ns||currentPage;
+  const all=ids.every(x=>chkSet(ns).has(x)),any=ids.some(x=>chkSet(ns).has(x));
+  box.checked=all;box.indeterminate=!all&&any;
+  box.parentNode.classList.toggle('on',any);
+}
+function onIdGrpChkChange(ns,idsStr,on){
+  idsStr.split(',').forEach(id=>setChk(ns,+id,on,false));
+  const box=document.querySelector('.id-chkbar input.grp-chk[data-ns="'+ns+'"][data-ids="'+idsStr+'"]');
+  if(box){syncGrpChk(box,ns);refreshChkCounters();}
+}
+function buildPageChkBar(panel){
+  if(!panel||panel.dataset.pageChkDone==='1'||!panel.id)return;
+  panel.dataset.pageChkDone='1';
+  const bar=document.createElement('div');bar.className='page-chkbar';
+  bar.innerHTML='<button type="button" onclick="togglePageChk(\''+panel.id+'\',true)">☑ 全选本页</button>'
+    +'<button type="button" class="alt2" onclick="togglePageChk(\''+panel.id+'\',false)">☐ 全不选本页</button>'
+    +'<span class="cnt">本页已选 0 个 ID</span>';
+  panel.insertBefore(bar,panel.firstChild);
+}
+// 主参数：从每个 .param-group 的 hex_<id> / hex_di_<id> 反推 ID 并注入复选框
+function idsOfGroup(g){
+  const out=[];
+  g.querySelectorAll('[id^="hex_"]').forEach(el=>{
+    const m=/^hex_(?:di_)?(\d+)$/.exec(el.id);
+    if(m){const n=parseInt(m[1],10);if(n>0&&!out.includes(n))out.push(n);}
+  });
+  return out.sort((a,b)=>a-b);
+}
+// 按 CHECKED 状态刷新所有复选框外观（重建 UI 后调用）
+function syncAllChkFromState(ns){
+  document.querySelectorAll('.id-chkbar').forEach(bar=>{
+    if(ns&&bar.dataset.ns&&bar.dataset.ns!==ns)return;
+    const bns=bar.dataset.ns||ns||currentPage;
+    bar.querySelectorAll('input[data-pid]').forEach(b=>{b.checked=chkSet(bns).has(+b.dataset.pid);});
+    bar.querySelectorAll('input.grp-chk').forEach(b=>syncGrpChk(b,bns));
+    const gboxes=[...bar.querySelectorAll('input.grp-chk')];
+    const boxes=[...bar.querySelectorAll('input[data-pid]')];
+    let all,any;
+    if(gboxes.length>0){all=gboxes.every(b=>b.checked&&!b.indeterminate);any=gboxes.some(b=>b.checked||b.indeterminate);}
+    else{all=boxes.length>0&&boxes.every(b=>b.checked);any=boxes.some(b=>b.checked);}
+    const a=bar.querySelector('input.chk-all');
+    if(a){a.checked=all;a.indeterminate=!all&&any;}
+    updateBarLabels(bar);
+  });
+  refreshChkCounters();
+}
+// 按当前页注入复选框：
+//  parafat → 每个 .param-group（用 hex_<id> / hex_di_<id> 反推）
+//  peak    → 全局页 1~8；表 s 页 100+s*25+0..23（时段）+ 100+s*25+24（日期）
+//  pdu     → 每单元 1+u*15 .. 15+u*15
+function attachIdChecks(){
+  if(currentPage==='parafat'){
+    document.querySelectorAll('#content .param-group').forEach(g=>{
+      if(g.dataset.chkDone==='1')return;
+      const ids=idsOfGroup(g);if(!ids.length)return;
+      g.dataset.chkDone='1';
+      let bar;
+      if(ids.includes(173)&&ids.includes(178)){
+        // 团体字：按 读/写 分组（各 3 个 ID 联动）
+        bar=buildChkBarGroups('parafat',[{label:'读团体字',ids:SNMP_COMM_RO_IDS},{label:'写团体字',ids:SNMP_COMM_RW_IDS}]);
+      }else if(ids.includes(147)&&ids.includes(170)){
+        // v3 密码：按"账户+密码类型"分组（每组 3 个 ID 联动）
+        bar=buildChkBarGroups('parafat',SNMP_PW_USERS.map(u=>[{label:u.label+'认证',ids:u.authIds},{label:u.label+'加密',ids:u.privIds}]).flat());
+      }else{
+        bar=buildChkBar('parafat',ids);
+      }
+      const h3=g.querySelector('h3');
+      if(h3)h3.parentNode.insertBefore(bar,h3.nextSibling);else g.insertBefore(bar,g.firstChild);
+    });
+  }else if(currentPage==='peak'){
+    for(let s=-1;s<N_SCHED;s++){
+      const p=document.getElementById(s<0?'peakPanel0':('peakPanel'+(s+1)));
+      if(!p||p.querySelector('.id-chkbar'))continue;
+      let ids;
+      if(s<0){ids=[1,2,3,4,5,6,7,8];}
+      else{ids=[];for(let h=0;h<24;h++)ids.push(100+s*25+h);ids.push(100+s*25+24);}
+      p.insertBefore(buildChkBar('peak',ids),p.firstChild);
+    }
+  }else if(currentPage==='pdu'){
+    for(let u=0;u<PDU_UNITS;u++){
+      const p=document.getElementById('pduPanel'+u);
+      if(!p||p.querySelector('.id-chkbar'))continue;
+      const ids=[];for(let sl=0;sl<15;sl++)ids.push(1+u*15+sl);
+      p.insertBefore(buildChkBar('pdu',ids),p.firstChild);
+    }
+  }
+  document.querySelectorAll('#content .tab-panel').forEach(buildPageChkBar);
+  refreshChkCounters();
+}
+// 内容重建后自动重挂（只监听 #content 直接子节点 + 去抖，避免自触发死循环）
+(function(){
+  let t=null;
+  const c=document.getElementById('content');
+  if(c)new MutationObserver(()=>{if(t)clearTimeout(t);t=setTimeout(attachIdChecks,0);}).observe(c,{childList:true});
+})();
+// 某 ID 的"工具默认值"（未勾选且无基线时回填，保证导出仍是完整 4KB）
+function defRawOf(ns,pid){
+  if(ns==='peak')return defPeakRawOf(pid)>>>0;
+  if(ns==='pdu')return defPduRawOf(pid)>>>0;
+  if(pid>=41&&pid<=44){
+    const T=DI_DEF_TYPES,Q=DI_DEF_TRIGGERS;
+    if(pid===41){let v=0;for(let i=0;i<DI_CHANNELS.length;i++)v|=((Q[i]&1)<<(16+i));return v>>>0;}
+    let v=0;
+    for(let i=0;i<DI_CHANNELS.length;i++){
+      if(pid===42&&i<4)v|=((T[i]&0xFF)<<((3-i)*8));
+      else if(pid===43&&i>=4&&i<8)v|=((T[i]&0xFF)<<((7-i)*8));
+      else if(pid===44&&i>=8)v|=((T[i]&0xFF)<<((11-i)*8));
+    }
+    return v>>>0;
+  }
+  if(pid>=134&&pid<=138)return packSysName(SYS_NAME_DEF)[pid-134]>>>0;
+  const p=PARAMS.find(x=>x.id===pid);
+  return p?((p.defRaw>>>0)):0;
+}
+// 错峰：默认值（与 resetPeakAll 的初始状态一致）
+let _defPeakSlots=null;
+function defPeakRawOf(id){
+  if(id>=1&&id<=8)return [1,50,4600,120,90,60,30,0][id-1]>>>0;
+  const s=Math.floor((id-100)/25),r=id-100-s*25;
+  if(s<0||s>4)return 0;
+  if(r===24)return (((0x0101<<16)|0x1231)>>>0);   // 默认 0101~1231
+  if(r<0||r>23)return 0;
+  if(!_defPeakSlots){
+    const DEF=[[{startH:0,endH:5,sub:0,act:1},{startH:6,endH:18,sub:1,act:0},{startH:19,endH:20,sub:2,act:2},{startH:21,endH:23,sub:1,act:0}],
+               [{startH:0,endH:23,sub:0,act:0}],[{startH:0,endH:23,sub:0,act:0}],
+               [{startH:0,endH:23,sub:0,act:0}],[{startH:0,endH:23,sub:0,act:0}]];
+    _defPeakSlots=DEF.map(bl=>{
+      const a=[];
+      for(let h=0;h<24;h++){
+        let base={sub:0,act:1};
+        for(const r2 of bl){if(h>=r2.startH&&h<=r2.endH)base={sub:r2.sub,act:r2.act};}
+        let v=0;
+        for(let q=0;q<4;q++){v|=(base.sub&0xF)<<(q*4);v|=(base.act&0xF)<<(16+q*4);}
+        a.push(v>>>0);
+      }
+      return a;
+    });
+  }
+  return _defPeakSlots[s][r]>>>0;
+}
+// 配电单元：默认值（与 pduDefUnit() 一致；各单元默认相同）
+let _defPduSlots=null;
+function defPduRawOf(id){
+  if(!_defPduSlots){
+    const p=pduDefUnit();
+    const o=new Array(15).fill(0);
+    o[PDU_SLOT_A]=(((p.downVolt&0xFFFF)<<16)|(p.downTime&0xFFFF))>>>0;
+    o[PDU_SLOT_B]=(((p.downType&0xFF)<<24)|((p.auth&0xFF)<<16)|((p.name&0xFF)<<8)|(p.enable&0xFF))>>>0;
+    o[PDU_SLOT_C]=p.cutoff>>>0;
+    o[PDU_SLOT_D]=(((p.ocThd&0xFFFF)<<16)|(p.recoverVolt&0xFFFF))>>>0;
+    o[PDU_SLOT_G]=(((p.battKwh&0xFFFFFF)<<8)|(p.usage&0xFF))>>>0;
+    for(let i=0;i<5;i++){o[PDU_SLOT_T0+i]=packSched(p.timing[i]);o[PDU_SLOT_F0+i]=packSched(p.disclaimer[i]);}
+    _defPduSlots=o;
+  }
+  const slot=(id-1)%15;
+  return (slot>=0&&slot<15)?(_defPduSlots[slot]>>>0):0;
+}
+// 导出取值：勾选 → 当前编辑值；未勾选 → 基线值；无基线 → 默认值
+function rawForExport(ns,pid,getEdited){
+  if(!chkSet(ns).has(+pid))return null;   // 未勾选：不生成记录（设备端回落固件默认值）
+  return (getEdited(pid)>>>0);
+}
+// 导出前把关：一个都没勾 ⇒ 导出的 BIN 不含任何记录，导入后参数区全部回落默认值
+function chkExportGuard(ns,label){
+  const n=chkSet(ns).size;
+  if(n===0)return confirm('⚠ 尚未勾选任何参数\n\n'
+    +'本次导出的 '+label+' 将不含任何记录，导入设备后该参数区全部回落固件默认值！\n\n'
+    +'确定仍要继续导出吗？');
+  return true;
+}
+function chkSummary(ns){
+  return '勾选 '+chkSet(ns).size+' 个 · 导出仅含勾选记录（未勾选由设备加载默认值）';
+}
+
+// ── Parafat BIN 构建（按勾选决定每个 ID 的取值）──
+function buildParafatBIN(){
+  const PAGE_SIZE=0x1000;const buf=new Uint8Array(PAGE_SIZE);buf.fill(0xFF);
+  buf[0]=0x5A;buf[1]=0x5A;buf[2]=0x5A;buf[3]=0x5A;
+  buf[4]=0x01;buf[5]=0x00;buf[6]=0x00;buf[7]=0x00;
+  const put=(id,v)=>{if(v==null)return true;if(off+8>PAGE_SIZE)return false;buf[off]=(id>>8)&0xFF;buf[off+1]=id&0xFF;buf[off+2]=v&0xFF;buf[off+3]=(v>>8)&0xFF;buf[off+4]=(v>>16)&0xFF;buf[off+5]=(v>>24)&0xFF;buf[off+6]=crc8(buf.slice(off,off+6));buf[off+7]=0xFF;off+=8;return true;};
+  let off=8;
+  for(const cat of CATEGORIES){
+    const eids=cat.binIds||cat.ids;
+    for(const pidx of eids){
+      if(off+8>PAGE_SIZE)break;
+      if(pidx==='diCfg'){
+        for(const rid of[41,42,43,44]){if(!put(rid,rawForExport('parafat',rid,id=>getDiCfgRawForId(id))))break;}
+        continue;
+      }
+      if(pidx==='sysName'){
+        const el=getSysNameEl();
+        const snRaw=packSysName(el?el.value:SYS_NAME_DEF);
+        for(let g=0;g<5;g++){const rid=SYS_NAME_IDS[g];if(!put(rid,rawForExport('parafat',rid,()=>snRaw[g])))break;}
+        continue;
+      }
+      if(pidx==='snmpComm'){
+        const ins=getSnmpCommEls();
+        const roRaw=packComm(ins.ro?ins.ro.value:SNMP_COMM_RO_DEF);
+        const rwRaw=packComm(ins.rw?ins.rw.value:SNMP_COMM_RW_DEF);
+        for(let g=0;g<3;g++){if(!put(SNMP_COMM_RO_IDS[g],rawForExport('parafat',SNMP_COMM_RO_IDS[g],()=>roRaw[g])))break;}
+        for(let g=0;g<3;g++){if(!put(SNMP_COMM_RW_IDS[g],rawForExport('parafat',SNMP_COMM_RW_IDS[g],()=>rwRaw[g])))break;}
+        continue;
+      }
+      if(pidx==='snmpPw'){
+        for(const u of SNMP_PW_USERS){
+          for(const pk of[['auth',u.authIds],['priv',u.privIds]]){
+            const el=getSnmpPwEl(u.key,pk[0]);const raws=packComm(el?(el.value||''):u[pk[0]+'Def']);
+            for(let g=0;g<3;g++){if(!put(pk[1][g],rawForExport('parafat',pk[1][g],()=>raws[g])))break;}
+          }
+        }
+        continue;
+      }
+      const pid=pidx;if(pid==null)continue;
+      put(pid,rawForExport('parafat',pid,id=>getRawForId(id)));
+    }
+  }
+  return buf;
+}
+
+// ── Parafat 回填 ──
+function parseParafatBIN(buf){
+  if(buf.length<8){showToast('文件太小','warn');return;}
+  const magic=buf[0]|(buf[1]<<8)|(buf[2]<<16)|(buf[3]<<24);
+  const eraseCount=buf[4]|(buf[5]<<8)|(buf[6]<<16)|(buf[7]<<24);
+  const infoEl=document.getElementById('fileInfo');
+  infoEl.innerHTML='<b>BIN 已加载</b> | Magic: 0x'+magic.toString(16).toUpperCase()+' | 擦除次数: '+eraseCount;
+  infoEl.classList.add('show');
+  let vc=0,ic=0,es=false;const diRawMap={},rawById={},sysNameRawMap={},commRawMap={},pwRawMap={};
+  for(let off=8;off+8<=buf.length;off+=8){
+    if(es)break;
+    if(buf[off]===0xFF&&buf[off+1]===0xFF){es=true;break;}
+    if(buf[off+7]!==0xFF){ic++;continue;}
+    const pid=(buf[off]<<8)|buf[off+1];
+    const raw=buf[off+2]|(buf[off+3]<<8)|(buf[off+4]<<16)|(buf[off+5]<<24);
+    if(crc8(buf.slice(off,off+6))!==buf[off+6]){ic++;continue;}
+    vc++;
+    // 记录基线（未勾选项导出时回填）并自动勾选"文件里存在"的 ID
+    BASE.parafat.set(pid,raw);CHECKED.parafat.add(pid);
+    if(pid>=41&&pid<=44){diRawMap[pid]=raw;continue;}
+    if(pid>=134&&pid<=138){sysNameRawMap[pid]=raw;continue;}   // 厂家名称：单独收集后整体回填
+    if(pid>=173&&pid<=178){commRawMap[pid]=raw;continue;}      // 团体字：单独收集后整体回填
+    if(pid>=147&&pid<=170){pwRawMap[pid]=raw;continue;}        // v3账户密码：单独收集后整体回填
+    const p=PARAMS.find(x=>x.id===pid);if(!p){ic++;continue;}rawById[pid]=raw;
+    if(p._type==='mon_en'){const mv=extractMonEn(raw,p.items.length);for(const[idx,val]of Object.entries(mv)){const el=document.getElementById('monen_'+pid+'_'+idx);if(el)el.value=val;}}
+    else if(p._type==='prio'){const pv=extractPrio(raw,p.types.length);for(const[idx,val]of Object.entries(pv)){const el=document.getElementById('prio_'+pid+'_'+idx);if(el)el.value=val;}}
+    else if(p._type==='schedule'){const sv=extractSchedule(raw);for(const[k,v]of Object.entries(sv)){const el=document.getElementById(k+'_'+pid);if(el)el.value=v;}}
+    else if(p._type==='down_mode'){const me=document.getElementById('dmode_'+pid);if(me)me.value=(raw>>>16)&0xFFFF;const de=document.getElementById('ddelay_'+pid);if(de)de.value=raw&0xFFFF;}
+    else if(p._type==='dry_rule'){const dv=extractDryRule(raw);const elEn=document.getElementById('dren_'+pid);if(elEn)elEn.value=dv.enable;const elN=document.getElementById('drnode_'+pid);if(elN)elN.value=dv.node;const elI=document.getElementById('drindex_'+pid);if(elI){elI.innerHTML=buildIndexOptions(dv.node);elI.value=dv.index;}const elD=document.getElementById('drdoch_'+pid);if(elD)elD.value=dv.doCh;updateDrIndexLabel(pid);}
+    else{const vls=extractFields(raw,p.fields);for(const[k,v]of Object.entries(vls)){const el=document.getElementById(k+'_'+pid);if(el)el.value=v;}}
+    const he=document.getElementById('hex_'+pid);if(he)he.textContent='0x'+raw.toString(16).toUpperCase().padStart(8,'0');
+  }
+  if(rawById[22]!==undefined){const p22=PARAMS.find(x=>x.id===22);const vls=extractFields(rawById[22],p22.fields);for(const[k,v]of Object.entries(vls)){const el=document.getElementById(k+'_22');if(el)el.value=v;}}
+  if(Object.keys(sysNameRawMap).length>0){   // 厂家名称：5 个 ID 还原成 20 字符
+    const defRaws=packSysName(SYS_NAME_DEF);
+    const raws=[0,1,2,3,4].map(g=>sysNameRawMap[134+g]!==undefined?sysNameRawMap[134+g]:defRaws[g]);
+    const el=getSysNameEl();if(el){el.value=unpackSysName(raws);onSysNameChange();}
+  }
+  {   // 团体字：6 个 ID 还原成读/写两个字符串（有任一记录即整体回填）
+    const roDef=packComm(SNMP_COMM_RO_DEF),rwDef=packComm(SNMP_COMM_RW_DEF);
+    const ro=[0,1,2].map(g=>commRawMap[173+g]!==undefined?commRawMap[173+g]:roDef[g]);
+    const rw=[0,1,2].map(g=>commRawMap[176+g]!==undefined?commRawMap[176+g]:rwDef[g]);
+    const ins=getSnmpCommEls();
+    if(ins.ro){ins.ro.value=unpackComm(ro);}
+    if(ins.rw){ins.rw.value=unpackComm(rw);}
+    updateSnmpCommHex();
+  }
+  {   // v3 账户密码：24 个 ID 还原成 8 个明文输入框
+    SNMP_PW_USERS.forEach(u=>{
+      [['auth',u.authIds,u.authDef],['priv',u.privIds,u.privDef]].forEach(([k,ids,def])=>{
+        const dr=packComm(def);
+        const raws=[0,1,2].map(g=>pwRawMap[ids[g]]!==undefined?pwRawMap[ids[g]]:dr[g]);
+        const el=getSnmpPwEl(u.key,k);if(el)el.value=unpackComm(raws);
+      });
+    });
+    updateSnmpPwHex();
+  }
+  if(Object.keys(diRawMap).length>0){const dv=extractDiAlarmCfg(diRawMap);for(let i=0;i<DI_CHANNELS.length;i++){const te=document.getElementById('ditype_'+i);if(te)te.value=dv.types[i];const re=document.getElementById('ditrigger_'+i);if(re)re.value=dv.triggers[i];}updateDiCfgHex();}
+  infoEl.innerHTML='<b>BIN 已加载</b> | Magic: 0x'+magic.toString(16).toUpperCase()+' | 擦除次数: '+eraseCount+' | <span style="color:var(--success)">有效: '+vc+'</span> | <span style="color:var(--warn)">无效: '+ic+'</span>'
+    +'<br><span style="color:var(--success)">已自动勾选 '+vc+' 个 ID（作为本次可修改项），并记录为基线值。</span>';
+  attachIdChecks();
+  syncAllChkFromState('parafat');
+  showToast('加载完成: '+vc+' 有效, '+ic+' 无效 · 已勾选 '+CHECKED.parafat.size+' 个 ID',ic?'warn':'ok');
+}
+
+// Parafat 重置
+function resetParafatAll(){
+  for(const cat of CATEGORIES){for(const pid of cat.ids){
+    if(pid==='diCfg'){const dp=PARAMS.find(x=>x.id==='diCfg');if(dp){for(let i=0;i<DI_CHANNELS.length;i++){const te=document.getElementById('ditype_'+i);if(te)te.value=dp.defTypes[i];const re=document.getElementById('ditrigger_'+i);if(re)re.value=dp.defTriggers[i];}updateDiCfgHex();}continue;}
+    if(pid==='sysName'){const el=getSysNameEl();if(el){el.value=SYS_NAME_DEF;onSysNameChange();}continue;}
+    if(pid==='snmpComm'){const ins=getSnmpCommEls();if(ins.ro)ins.ro.value=SNMP_COMM_RO_DEF;if(ins.rw)ins.rw.value=SNMP_COMM_RW_DEF;updateSnmpCommHex();continue;}
+    if(pid==='snmpPw'){SNMP_PW_USERS.forEach(u=>{const ea=getSnmpPwEl(u.key,'auth');if(ea)ea.value=u.authDef;const ep=getSnmpPwEl(u.key,'priv');if(ep)ep.value=u.privDef;});updateSnmpPwHex();continue;}
+    const p=PARAMS.find(x=>x.id===pid);if(!p)continue;
+    if(p._type==='mon_en'){for(let i=0;i<p.items.length;i++){const el=document.getElementById('monen_'+pid+'_'+i);if(el)el.value=(p.defRaw>>i)&1;}}
+    else if(p._type==='down_mode'){const me=document.getElementById('dmode_'+pid);if(me)me.value=p.defMode;const de=document.getElementById('ddelay_'+pid);if(de)de.value=p.defDelay;}
+    else if(p._type==='dry_rule'){const elEn=document.getElementById('dren_'+pid);if(elEn)elEn.value=p.defEnable;const elN=document.getElementById('drnode_'+pid);if(elN)elN.value=p.defNode;const elI=document.getElementById('drindex_'+pid);if(elI){elI.innerHTML=buildIndexOptions(p.defNode);elI.value=p.defIndex;}const elD=document.getElementById('drdoch_'+pid);if(elD)elD.value=p.defDoCh;updateDrIndexLabel(pid);}
+    else if(p._type==='prio'){for(let i=0;i<p.types.length;i++){const el=document.getElementById('prio_'+pid+'_'+i);if(el)el.value=3;}}
+    else{p.fields.forEach(f=>{const is=p._type==='schedule'?'f'+f.label+'_'+pid:'f'+f.label+f.shift+'_'+pid;const el=document.getElementById(is);if(el)el.value=f.defVal;});}
+    const he=document.getElementById('hex_'+pid);if(he)he.textContent='0x'+p.defRaw.toString(16).toUpperCase().padStart(8,'0');
+  }}
+  CHECKED.parafat.clear();BASE.parafat.clear();   // 恢复默认：清空勾选与基线
+  syncAllChkFromState('parafat');
+  showToast('主参数已恢复默认值（勾选与基线已清空）');
+}
+
+// ============================================================
+// ═══════════════ 错峰参数 (Peak) ═══════════════
+// ============================================================
+const SUB_CN=['低谷','平段','高峰','尖峰'];
+const ACT_CN=['不充不放','充电','放电'];
+const N_SCHED=5,N_HOUR=24,N_Q=4;
+
+let peakState = {
+  global: {enable:1,safe_soc:50,safe_volt:4600,price_peak:120,price_high:90,price_flat:60,price_valley:30,active_sched:0},
+  dates: [['0101','1231'],['0101','1231'],['0101','1231'],['0101','1231'],['0101','1231']],
+  blocks: [
+    [{startH:0,endH:5,sub:0,act:1},{startH:6,endH:18,sub:1,act:0},{startH:19,endH:20,sub:2,act:2},{startH:21,endH:23,sub:1,act:0}],
+    [{startH:0,endH:23,sub:0,act:0}],[{startH:0,endH:23,sub:0,act:0}],[{startH:0,endH:23,sub:0,act:0}],[{startH:0,endH:23,sub:0,act:0}],
+  ],
+  slots: Array.from({length:N_SCHED},()=>Array.from({length:N_HOUR},()=>Array.from({length:N_Q},()=>({sub:null,act:null}))))
+};
+
+function blockBaseFor(s,h){
+  let base={sub:0,act:1};
+  for(const r of peakState.blocks[s]){if(h>=r.startH&&h<=r.endH)base={sub:r.sub,act:r.act};}
+  return base;
+}
+function effectiveSlot(s,h,q){
+  const base=blockBaseFor(s,h);
+  const c=peakState.slots[s][h][q];
+  return {sub:c.sub==null?base.sub:c.sub,act:c.act==null?base.act:c.act};
+}
+function mmddToInt(str){const m=parseInt(str.slice(0,2),10),d=parseInt(str.slice(2,4),10);return(((m&0xFF)<<8)|(d&0xFF))>>>0;}
+function mmddToStr(n){const m=(n>>8)&0xFF,d=n&0xFF;return (''+m).padStart(2,'0')+(''+d).padStart(2,'0');}
+
+// Peak BIN 构建
+function buildPeakRecords(){
+  const recs=[];
+  const g=peakState.global;
+  recs.push({id:1,value:g.enable|0});recs.push({id:2,value:g.safe_soc|0});recs.push({id:3,value:g.safe_volt|0});
+  recs.push({id:4,value:g.price_peak|0});recs.push({id:5,value:g.price_high|0});recs.push({id:6,value:g.price_flat|0});
+  recs.push({id:7,value:g.price_valley|0});recs.push({id:8,value:g.active_sched|0});
+  for(let s=0;s<N_SCHED;s++){
+    const sm=mmddToInt(peakState.dates[s][0]),em=mmddToInt(peakState.dates[s][1]);
+    recs.push({id:100+s*25+24,value:((sm<<16)|em)>>>0});
+    for(let h=0;h<N_HOUR;h++){let v=0;for(let q=0;q<N_Q;q++){const e=effectiveSlot(s,h,q);v|=(e.sub&0xF)<<(q*4);v|=(e.act&0xF)<<(16+q*4);}recs.push({id:100+s*25+h,value:v>>>0});}
+  }
+  recs.sort((a,b)=>a.id-b.id); return recs;
+}
+function buildPeakBIN(){
+  const buf=new Uint8Array(4096).fill(0xFF);
+  buf[0]=0x5A;buf[1]=0x5A;buf[2]=0x5A;buf[3]=0x5A;
+  buf[4]=0;buf[5]=0;buf[6]=0;buf[7]=0;
+  let off=8;
+  for(const r of buildPeakRecords()){
+    if(off+8>4096)break;
+    const id=r.id;const val0=rawForExport('peak',id,()=>r.value);
+    if(val0===null)continue;
+    const val=val0>>>0;
+    const b=[(id>>8)&0xFF,id&0xFF,val&0xFF,(val>>8)&0xFF,(val>>16)&0xFF,(val>>24)&0xFF];
+    const c=crc8(b);buf[off++]=b[0];buf[off++]=b[1];buf[off++]=b[2];buf[off++]=b[3];buf[off++]=b[4];buf[off++]=b[5];buf[off++]=c;buf[off++]=0xFF;
+  }
+  return buf;
+}
+
+// Peak BIN 回填
+const GLOBAL_MAP=[[1,'enable'],[2,'safe_soc'],[3,'safe_volt'],[4,'price_peak'],[5,'price_high'],[6,'price_flat'],[7,'price_valley'],[8,'active_sched']];
+function parsePeakBIN(buf){
+  if(buf.length<8||!(buf[0]===0x5A&&buf[1]===0x5A&&buf[2]===0x5A&&buf[3]===0x5A)){showToast('无效的 peak.bin','warn');return;}
+  const recs={};
+  let off=8,skipped=0;
+  while(off+8<=buf.length){
+    if(buf[off]===0xFF)break;
+    const id=(buf[off]<<8)|buf[off+1];const flag=buf[off+7];
+    if(id===0||flag!==0xFF){off+=8;skipped++;continue;}
+    if(crc8(buf.slice(off,off+6))!==buf[off+6]){off+=8;skipped++;continue;}
+    recs[id]=(buf[off+2]|(buf[off+3]<<8)|(buf[off+4]<<16)|(buf[off+5]<<24))>>>0;off+=8;
+    BASE.peak.set(id,recs[id]);CHECKED.peak.add(id);   // 基线 + 自动勾选
+  }
+  for(const[id,key]of GLOBAL_MAP){if(id in recs)peakState.global[key]=recs[id]>>>0;}
+  for(let s=0;s<N_SCHED;s++){const id=100+s*25+24;if(id in recs){const v=recs[id]>>>0;peakState.dates[s]=[mmddToStr((v>>16)&0xFFFF),mmddToStr(v&0xFFFF)];}}
+  for(let s=0;s<N_SCHED;s++)for(let h=0;h<N_HOUR;h++){const id=100+s*25+h;const val=id in recs?(recs[id]>>>0):null;for(let q=0;q<N_Q;q++){if(val!==null){const sub=(val>>(q*4))&0xF,act=(val>>(16+q*4))&0xF;peakState.slots[s][h][q]={sub:sub,act:act};}else{peakState.slots[s][h][q]={sub:0,act:1};}}}
+  const infoEl=document.getElementById('fileInfo');
+  infoEl.innerHTML='<b>peak.bin 已加载</b> | 有效记录: '+Object.keys(recs).length+' | 跳过: '+skipped;
+  infoEl.classList.add('show');
+  showToast('加载完成: '+Object.keys(recs).length+' 条记录');
+  renderPeak();
+}
+
+// Peak 重置
+function resetPeakAll(){
+  peakState.global={enable:1,safe_soc:50,safe_volt:4600,price_peak:120,price_high:90,price_flat:60,price_valley:30,active_sched:0};
+  peakState.dates=[['0101','1231'],['0101','1231'],['0101','1231'],['0101','1231'],['0101','1231']];
+  peakState.blocks=[[{startH:0,endH:5,sub:0,act:1},{startH:6,endH:18,sub:1,act:0},{startH:19,endH:20,sub:2,act:2},{startH:21,endH:23,sub:1,act:0}],[{startH:0,endH:23,sub:0,act:0}],[{startH:0,endH:23,sub:0,act:0}],[{startH:0,endH:23,sub:0,act:0}],[{startH:0,endH:23,sub:0,act:0}]];
+  for(let s=0;s<N_SCHED;s++)for(let h=0;h<N_HOUR;h++)for(let q=0;q<N_Q;q++)peakState.slots[s][h][q]={sub:null,act:null};
+  CHECKED.peak.clear();BASE.peak.clear();
+  renderPeak();
+  syncAllChkFromState('peak');
+  showToast('错峰参数已恢复默认值（勾选与基线已清空）');
+}
+
+// ============================================================
+// ── 页面切换 ──
+// ============================================================
+function switchPage(page){
+  currentPage=page;
+  document.querySelectorAll('.top-tab').forEach(t=>t.classList.toggle('active',t.dataset.page===page));
+  const PAGE_LABEL={parafat:'主参数 (parafat.bin)',peak:'错峰参数 (peak.bin)',pdu:'配电单元参数 (pdu.bin)'};
+  document.getElementById('pageLabel').textContent='当前: '+(PAGE_LABEL[page]||page);
+  if(page==='parafat')buildParafatUI();
+  else if(page==='peak')buildPeakUI();
+  else buildPduUI();
+}
+
+// ============================================================
+// ── 导出 / 回填 / 恢复 ──
+// ============================================================
+function exportBIN(){
+  if(currentPage==='parafat'){
+    if(!chkExportGuard('parafat','parafat.bin'))return;
+    refreshAllHex();
+    const bin=buildParafatBIN();
+    download(new Blob([bin],{type:'application/octet-stream'}),'parafat.bin');
+    showToast('已导出 parafat.bin (4KB) · '+chkSummary('parafat'));
+  }else if(currentPage==='peak'){
+    if(!chkExportGuard('peak','peak.bin'))return;
+    const bin=buildPeakBIN();
+    download(new Blob([bin],{type:'application/octet-stream'}),'peak.bin');
+    showToast('已导出 peak.bin (4KB) · '+chkSummary('peak'));
+  }else{
+    if(!chkExportGuard('pdu','pdu.bin'))return;
+    const bin=buildPduBIN();
+    download(new Blob([bin],{type:'application/octet-stream'}),'pdu.bin');
+    showToast('已导出 pdu.bin (4KB) · '+chkSummary('pdu'));
+  }
+}
+function loadBIN(){
+  const inp=document.createElement('input');inp.type='file';inp.accept='.bin';
+  inp.onchange=function(e){
+    const file=e.target.files[0];if(!file)return;
+    const reader=new FileReader();
+    reader.onload=function(ev){
+      const buf=new Uint8Array(ev.target.result);
+      if(currentPage==='parafat')parseParafatBIN(buf);
+      else if(currentPage==='peak'){parsePeakBIN(buf);renderPeak();}
+      else parsePduBIN(buf);
+    };
+    reader.readAsArrayBuffer(file);
+  };
+  inp.click();
+}
+function resetAll(){
+  if(currentPage==='parafat')resetParafatAll();
+  else if(currentPage==='peak')resetPeakAll();
+  else resetPduAll();
+}
+function download(blob,filename){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();
+  setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},100);
+}
+
+// ============================================================
+// ── UI 构建: 主参数 (Parafat) ──
+// ============================================================
+function buildParafatUI(){
+  subTabIds.parafat=CATEGORIES.map((c,i)=>i);
+  renderSubTabs('parafat');
+  const contentEl=document.getElementById('content');
+  contentEl.innerHTML='';
+
+  CATEGORIES.forEach((cat,ci)=>{
+    const panel=document.createElement('div');panel.className='tab-panel'+(ci===0?' active':'');panel.id='pfpanel'+ci;
+    cat.ids.forEach(id=>{
+      const p=PARAMS.find(x=>x.id===id);if(!p)return;
+      if(p._type==='prio'){
+        const group=document.createElement('div');group.className='param-group';
+        group.innerHTML='<h3>ID '+String(p.id).padStart(2,'0')+' — '+p.name+'</h3>';
+        const hdr=document.createElement('div');hdr.className='param-row hdr';
+        hdr.innerHTML='<div style="grid-column:1/3">告警类型</div><div>优先级</div>';group.appendChild(hdr);
+        p.types.forEach((tn,i)=>{
+          const row=document.createElement('div');row.className='param-row';
+          row.innerHTML='<div class="param-id">'+(i+1)+'</div><div class="param-name">'+tn+'</div><div><select id="prio_'+p.id+'_'+i+'" onchange="onFieldChange('+p.id+')" style="background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 6px;font-size:0.8em;">'+PRIO_LABELS.map((l,j)=>'<option value="'+j+'" '+(j===3?'selected':'')+'>'+l+'</option>').join('')+'</select></div>';
+          group.appendChild(row);
+        });
+        const hr=document.createElement('div');hr.className='param-row';
+        hr.innerHTML='<div style="grid-column:1/3;color:var(--text2);text-align:right;padding-right:8px;">合并值 →</div><div class="param-hex" id="hex_'+p.id+'" style="grid-column:3/5">0x'+p.defRaw.toString(16).toUpperCase().padStart(8,'0')+'</div>';
+        group.appendChild(hr);panel.appendChild(group);return;
+      }
+      if(p._type==='mon_en'){
+        const group=document.createElement('div');group.className='param-group';
+        group.innerHTML='<h3>ID '+String(p.id).padStart(2,'0')+' — '+p.name+'</h3>';
+        const hdr=document.createElement('div');hdr.className='param-row hdr';hdr.innerHTML='<div style="grid-column:1/3">监控子项</div><div>使能状态</div>';group.appendChild(hdr);
+        p.items.forEach((tn,i)=>{
+          const defEn=(p.defRaw>>i)&1;
+          const row=document.createElement('div');row.className='param-row';
+          row.innerHTML='<div class="param-id">'+(i+1)+'</div><div class="param-name">'+tn+'</div><div><select id="monen_'+p.id+'_'+i+'" onchange="onFieldChange('+p.id+')" style="background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 6px;font-size:0.8em;"><option value="0" '+(defEn===0?'selected':'')+'>禁用</option><option value="1" '+(defEn===1?'selected':'')+'>启用</option></select></div>';
+          group.appendChild(row);
+        });
+        const hr=document.createElement('div');hr.className='param-row';
+        hr.innerHTML='<div style="grid-column:1/3;color:var(--text2);text-align:right;padding-right:8px;">合并值 →</div><div class="param-hex" id="hex_'+p.id+'" style="grid-column:3/5">0x'+p.defRaw.toString(16).toUpperCase().padStart(8,'0')+'</div>';
+        group.appendChild(hr);panel.appendChild(group);return;
+      }
+      if(p._type==='di_alarm_cfg'){
+        const group=document.createElement('div');group.className='param-group';
+        group.innerHTML='<h3>ID 41~44 — '+p.name+'</h3>';
+        const hdr=document.createElement('div');hdr.className='param-row hdr';hdr.innerHTML='<div style="grid-column:1/3">DI通道</div><div>告警类型</div><div>触发方式</div>';group.appendChild(hdr);
+        p.channels.forEach((cn,i)=>{
+          const row=document.createElement('div');row.className='param-row';
+          row.innerHTML='<div class="param-id">'+(i+1)+'</div><div class="param-name">'+cn+'</div><div><select id="ditype_'+i+'" onchange="onDiCfgChange()" style="background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 6px;font-size:0.8em;width:100%;">'+p.typeOptions.map((t,j)=>'<option value="'+j+'" '+(p.defTypes[i]===j?'selected':'')+'>'+t+'</option>').join('')+'</select></div><div><select id="ditrigger_'+i+'" onchange="onDiCfgChange()" style="background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 6px;font-size:0.8em;width:100%;">'+p.triggerOptions.map((t,j)=>'<option value="'+j+'" '+(p.defTriggers[i]===j?'selected':'')+'>'+t+'</option>').join('')+'</select></div>';
+          group.appendChild(row);
+        });
+        const hr=document.createElement('div');hr.className='param-row';
+        const hc=document.createElement('div');hc.style.cssText='grid-column:3/5;display:flex;gap:8px;flex-wrap:wrap;';
+        [41,42,43,44].forEach(id=>{const s=document.createElement('span');s.id='hex_di_'+id;s.style.cssText='font-family:monospace;font-size:0.75em;color:var(--text2);';s.textContent='ID'+id+':0x00000000';hc.appendChild(s);});
+        hr.innerHTML='<div style="grid-column:1/3;color:var(--text2);text-align:right;padding-right:8px;">合并值 →</div>';hr.appendChild(hc);group.appendChild(hr);panel.appendChild(group);
+        setTimeout(updateDiCfgHex,0);return;
+      }
+      if(p._type==='down_mode'){
+        const group=document.createElement('div');group.className='param-group';
+        group.innerHTML='<h3>ID '+String(p.id).padStart(2,'0')+' — '+p.name+'</h3>';
+        const hdr=document.createElement('div');hdr.className='param-row hdr';hdr.innerHTML='<div style="grid-column:1/3">参数</div><div style="grid-column:3/5">设置值</div>';group.appendChild(hdr);
+        const r1=document.createElement('div');r1.className='param-row';
+        r1.innerHTML='<div class="param-id">'+p.id+'</div><div class="param-name">工作模式</div><div style="grid-column:3/5"><select id="dmode_'+p.id+'" onchange="onDownModeChange('+p.id+')" style="background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 6px;font-size:0.8em;width:100%;">'+p.modeOptions.map((t,j)=>'<option value="'+j+'" '+(p.defMode===j?'selected':'')+'>'+t+'</option>').join('')+'</select></div>';group.appendChild(r1);
+        const r2=document.createElement('div');r2.className='param-row';
+        r2.innerHTML='<div class="param-id">'+p.id+'</div><div class="param-name">下电延时</div><div style="grid-column:3/5;display:flex;align-items:center;gap:6px;"><input type="number" id="ddelay_'+p.id+'" value="'+p.defDelay+'" min="0" max="65535" onchange="onDownModeChange('+p.id+')" oninput="onDownModeChange('+p.id+')" style="background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 6px;font-size:0.85em;font-family:monospace;text-align:right;width:80px;"><span style="color:var(--text2);font-size:0.8em;">min</span></div>';group.appendChild(r2);
+        const hr=document.createElement('div');hr.className='param-row';
+        hr.innerHTML='<div style="grid-column:1/3;color:var(--text2);text-align:right;padding-right:8px;">合并值 →</div><div class="param-hex" id="hex_'+p.id+'" style="grid-column:3/5">0x'+p.defRaw.toString(16).toUpperCase().padStart(8,'0')+'</div>';
+        group.appendChild(hr);panel.appendChild(group);return;
+      }
+      if(p._type==='dry_rule'){
+        const group=document.createElement('div');group.className='param-group';
+        group.innerHTML='<h3>ID '+String(p.id).padStart(2,'0')+' — '+p.name+'</h3>';
+        const row=document.createElement('div');row.className='param-row packed';
+        let dh='<div class="param-id">'+p.id+'</div><div class="param-subfields" style="grid-column:2/5">';
+        dh+='<div class="subfield"><label>使能</label><select id="dren_'+p.id+'" onchange="onDryRuleChange('+p.id+')" style="background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 6px;font-size:0.8em;"><option value="0">禁用</option><option value="1">启用</option></select></div>';
+        dh+='<div class="subfield"><label>节点</label><select id="drnode_'+p.id+'" onchange="onDryNodeChange('+p.id+')" style="background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 6px;font-size:0.8em;">'+NODE_OPTS.map((t,j)=>'<option value="'+j+'">'+t+'</option>').join('')+'</select></div>';
+        dh+='<div class="subfield"><label>告警下标</label><select id="drindex_'+p.id+'" onchange="updateDrIndexLabel('+p.id+');onDryRuleChange('+p.id+')" style="background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 6px;font-size:0.8em;">'+buildIndexOptions(0)+'</select><span id="dritype_'+p.id+'" style="display:none;color:var(--text2);font-size:0.75em;margin-left:4px;"></span></div>';
+        dh+='<div class="subfield"><label>目标DO</label><select id="drdoch_'+p.id+'" onchange="onDryRuleChange('+p.id+')" style="background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 6px;font-size:0.8em;">'+DO_CH_OPTS.map((t,j)=>'<option value="'+(j+5)+'">'+t+'</option>').join('')+'</select></div>';
+        dh+='</div><div class="param-hex" id="hex_'+p.id+'">0x00000000</div>';
+        row.innerHTML=dh;group.appendChild(row);panel.appendChild(group);return;
+      }
+      if(p._type==='sys_name'){
+        const group=document.createElement('div');group.className='param-group';
+        group.innerHTML='<h3>ID 134~138 — '+p.name+'</h3>';
+        const row=document.createElement('div');row.className='param-row packed';
+        const raws=packSysName(p.defVal);
+        let sh='<div class="param-id">134-138</div><div class="param-subfields" style="grid-column:2/5">';
+        sh+='<div class="subfield" style="flex:1"><label>厂家名称</label><input type="text" id="sysname_input" value="'+p.defVal+'" oninput="onSysNameChange()" style="width:200px;text-align:left;"><span class="unit" id="sysname_count" style="width:auto;white-space:nowrap;"></span></div>';
+        sh+='</div>';
+        sh+='<div style="grid-column:1/5;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px;">';
+        for(let g=0;g<5;g++)sh+='<span class="param-hex" id="hex_'+SYS_NAME_IDS[g]+'" style="min-width:110px;">0x'+raws[g].toString(16).toUpperCase().padStart(8,'0')+'</span>';
+        sh+='</div>';
+        row.innerHTML=sh;group.appendChild(row);panel.appendChild(group);
+        setTimeout(onSysNameChange,0);
+        return;
+      }
+      if(p._type==='snmp_comm'){
+        const group=document.createElement('div');group.className='param-group';
+        group.innerHTML='<h3>ID 173~178 — '+p.name+'</h3>';
+        const roRaw=packComm(p.roDef),rwRaw=packComm(p.rwDef);
+        const row=document.createElement('div');row.className='param-row packed';
+        let sh='<div class="param-id">173-178</div><div class="param-subfields" style="grid-column:2/5">';
+        sh+='<div class="subfield" style="flex:1"><label>读团体字(GET)</label><input type="text" id="snmpcomm_ro" value="'+p.roDef+'" oninput="onSnmpCommChange()" style="width:170px;text-align:left;"><span class="unit" id="snmpcomm_ro_count" style="width:auto;white-space:nowrap;"></span></div>';
+        sh+='<div class="subfield" style="flex:1"><label>写团体字(SET)</label><input type="text" id="snmpcomm_rw" value="'+p.rwDef+'" oninput="onSnmpCommChange()" style="width:170px;text-align:left;"><span class="unit" id="snmpcomm_rw_count" style="width:auto;white-space:nowrap;"></span></div>';
+        sh+='</div>';
+        sh+='<div style="grid-column:1/5;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px;">';
+        for(let g=0;g<3;g++)sh+='<span class="param-hex" id="hex_'+SNMP_COMM_RO_IDS[g]+'" style="min-width:110px;">0x'+roRaw[g].toString(16).toUpperCase().padStart(8,'0')+'</span>';
+        for(let g=0;g<3;g++)sh+='<span class="param-hex" id="hex_'+SNMP_COMM_RW_IDS[g]+'" style="min-width:110px;">0x'+rwRaw[g].toString(16).toUpperCase().padStart(8,'0')+'</span>';
+        sh+='</div>';
+        row.innerHTML=sh;group.appendChild(row);panel.appendChild(group);
+        setTimeout(onSnmpCommChange,0);
+        return;
+      }
+      if(p._type==='snmp_pw'){
+        const group=document.createElement('div');group.className='param-group';
+        group.innerHTML='<h3>ID 147~170 — '+p.name+'</h3>';
+        const hdr=document.createElement('div');hdr.className='param-row hdr';hdr.innerHTML='<div style="grid-column:1/3">账户 / 密码</div><div style="grid-column:3/5">明文（1~12 可见 ASCII，不足补 0x00）</div>';group.appendChild(hdr);
+        p.users.forEach(u=>{
+          [['auth','认证密码'],['priv','加密密码']].forEach(([k,cn])=>{
+            const row=document.createElement('div');row.className='param-row';
+            row.innerHTML='<div class="param-id">'+u.label+'</div><div class="param-name">'+cn+'</div><div style="grid-column:3/5"><input type="text" id="snmppw_'+u.key+'_'+k+'" value="'+u[k+'Def']+'" oninput="onSnmpPwChange(\''+u.key+'\',\''+k+'\')" style="width:200px;text-align:left;font-family:monospace;"><span class="unit" id="snmppw_'+u.key+'_'+k+'_count" style="width:auto;white-space:nowrap;"></span></div>';
+            group.appendChild(row);
+          });
+        });
+        const hr=document.createElement('div');hr.className='param-row';
+        const hc=document.createElement('div');hc.style.cssText='grid-column:1/5;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;';
+        p.users.forEach(u=>[['auth',u.authIds],['priv',u.privIds]].forEach(([k,ids])=>{
+          const raws=packComm(u[k+'Def']);
+          ids.forEach((rid,g)=>{const s=document.createElement('span');s.id='hex_'+rid;s.className='param-hex';s.style.minWidth='110px';s.textContent='0x'+raws[g].toString(16).toUpperCase().padStart(8,'0');hc.appendChild(s);});
+        }));
+        hr.innerHTML='<div style="grid-column:1/3;color:var(--text2);text-align:right;padding-right:8px;">合并值 →</div>';hr.appendChild(hc);group.appendChild(hr);panel.appendChild(group);
+        setTimeout(updateSnmpPwHex,0);
+        return;
+      }
+      // 普通参数
+      const group=document.createElement('div');group.className='param-group';
+      group.innerHTML='<h3>ID '+String(p.id).padStart(2,'0')+' — '+p.name+'</h3>';
+      const row=document.createElement('div');row.className='param-row packed';
+      const isSched=p._type==='schedule';
+      let subHtml='<div class="param-id">'+p.id+'</div><div class="param-subfields" style="grid-column:2/5">';
+      if(p.fields.length===1&&p.fields[0].bits>=32){
+        const f=p.fields[0];const ia=isSched?'f'+f.label+'_'+p.id:'f'+f.label+f.shift+'_'+p.id;
+        if(f.dropdown)subHtml+='<div class="subfield"><label>'+f.label+'</label><select id="'+ia+'" onchange="onFieldChange('+p.id+')" style="background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 6px;font-size:0.8em;">'+f.dropdown.map((t,j)=>'<option value="'+j+'" '+(f.defVal===j?'selected':'')+'>'+t+'</option>').join('')+'</select></div>';
+        else subHtml+='<div class="subfield"><label>'+f.label+'</label><input type="text" id="'+ia+'" value="'+f.defVal+'" onchange="onFieldChange('+p.id+')" oninput="onFieldChange('+p.id+')"><span class="unit">'+(f.unit||'')+'</span></div>';
+      }else{
+        p.fields.forEach(f=>{const ia=isSched?'f'+f.label+'_'+p.id:'f'+f.label+f.shift+'_'+p.id;
+          if(f.dropdown)subHtml+='<div class="subfield"><label>'+f.label+'</label><select id="'+ia+'" onchange="onFieldChange('+p.id+')" style="background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 6px;font-size:0.8em;">'+f.dropdown.map((t,j)=>'<option value="'+j+'" '+(f.defVal===j?'selected':'')+'>'+t+'</option>').join('')+'</select><span class="unit">'+(f.unit||'')+'</span></div>';
+          else subHtml+='<div class="subfield"><label>'+f.label+'</label><input type="text" id="'+ia+'" value="'+f.defVal+'" onchange="onFieldChange('+p.id+')" oninput="onFieldChange('+p.id+')"><span class="unit">'+(f.unit||'')+'</span></div>';
+        });
+      }
+      subHtml+='</div><div class="param-hex" id="hex_'+p.id+'">0x'+p.defRaw.toString(16).toUpperCase().padStart(8,'0')+'</div>';
+      row.innerHTML=subHtml;group.appendChild(row);panel.appendChild(group);
+    });
+    contentEl.appendChild(panel);
+  });
+}
+
+function onDownModeChange(pid){const raw=combineDownMode(pid);const he=document.getElementById('hex_'+pid);if(he)he.textContent='0x'+raw.toString(16).toUpperCase().padStart(8,'0');}
+
+// ── 干接点规则辅助函数 ──
+function combineDryRule(pid){
+  const en=parseInt(document.getElementById('dren_'+pid).value)||0;
+  const node=parseInt(document.getElementById('drnode_'+pid).value)||0;
+  const idx=parseInt(document.getElementById('drindex_'+pid).value)||0;
+  const doch=parseInt(document.getElementById('drdoch_'+pid).value)||5;
+  return ((en&0xFF)|((node&0xFF)<<8)|((idx&0xFF)<<16)|((doch&0xFF)<<24))>>>0;
+}
+function extractDryRule(raw){return{enable:raw&0xFF,node:(raw>>8)&0xFF,index:(raw>>16)&0xFF,doCh:(raw>>24)&0xFF};}
+function onDryRuleChange(pid){const raw=combineDryRule(pid);const he=document.getElementById('hex_'+pid);if(he)he.textContent='0x'+raw.toString(16).toUpperCase().padStart(8,'0');}
+
+// ============================================================
+// ── UI 构建: 错峰参数 (Peak) ──
+// ============================================================
+function buildPeakUI(){
+  subTabIds.peak=['global'];for(let s=0;s<N_SCHED;s++)subTabIds.peak.push('sched'+s);
+  renderSubTabs('peak');
+  const contentEl=document.getElementById('content');
+  contentEl.innerHTML='';
+  currentSubTab=0;
+  renderPeak();
+}
+
+function renderPeak(){
+  // 强制提交当前聚焦元素（防change事件在DOM清空期间触发导致数据覆写）
+  if(document.activeElement)document.activeElement.blur();
+  const contentEl=document.getElementById('content');
+  contentEl.innerHTML='';
+
+  // ── 全局参数页 ──
+  const gpPanel=document.createElement('div');gpPanel.className='tab-panel'+(currentSubTab===0?' active':'');gpPanel.id='peakPanel0';
+  const gpDiv=document.createElement('div');gpDiv.className='peak-global';
+  // [ID, 字段名, 显示名] —— 错峰域 ID 1~8，每个 ID 独立占 1 个 4 字节槽位
+  const gn=[[1,'enable','使能(0/1)'],[2,'safe_soc','安全SOC(%)'],[3,'safe_volt','安全电压(0.01V)'],
+            [4,'price_peak','尖峰电价(0.1分/kWh)'],[5,'price_high','高峰电价(0.1分/kWh)'],
+            [6,'price_flat','平段电价(0.1分/kWh)'],[7,'price_valley','低谷电价(0.1分/kWh)'],
+            [8,'active_sched','启用时间表(0-4)']];
+  let gHtml='<h3>全局参数 GLOBAL</h3><div class="note-box">下面<b>每行 = 1 个参数 ID</b>（ID 1~8），各自独立占 1 个 4 字节槽位。</div>';
+  gn.forEach(([id,k,label])=>{gHtml+='<div class="peak-id-row"><span class="id-tag">ID '+id+'</span><span class="lbl">'+label+'</span><input type="number" data-pg="'+k+'" value="'+(peakState.global[k]|0)+'"></div>';});
+  gpDiv.innerHTML=gHtml;
+  gpPanel.appendChild(gpDiv);
+  gpPanel.addEventListener('change',e=>{const t=e.target;if(t.tagName==='INPUT'&&t.dataset.pg)peakState.global[t.dataset.pg]=parseInt(t.value,10)||0;});
+  contentEl.appendChild(gpPanel);
+
+  // ── 各时间表页 ──
+  for(let s=0;s<N_SCHED;s++){
+    const sPanel=document.createElement('div');sPanel.className='tab-panel'+(currentSubTab===s+1?' active':'');sPanel.id='peakPanel'+(s+1);
+
+    // 日期行（1 个 ID：高16=起始MMDD，低16=结束MMDD）
+    const dId=100+s*25+24;
+    const dDiv=document.createElement('div');dDiv.className='slot-row';
+    dDiv.innerHTML='<span class="slot-id">日期 · ID '+dId+'</span><div class="param-subfields">'
+      +'<div class="subfield"><label>表 '+s+' 起止日期 (MMDD)</label>'
+      +'<input type="text" maxlength="4" size="5" data-ps="'+s+'" data-pf="start" value="'+peakState.dates[s][0]+'" style="width:58px;text-align:center;font-family:monospace;">'
+      +'<span style="color:var(--text2)">—</span>'
+      +'<input type="text" maxlength="4" size="5" data-ps="'+s+'" data-pf="end" value="'+peakState.dates[s][1]+'" style="width:58px;text-align:center;font-family:monospace;">'
+      +'<span class="unit">高16=起始 / 低16=结束</span></div></div>';
+    sPanel.appendChild(dDiv);
+
+    // Block 表
+    const bDiv=document.createElement('div');bDiv.className='tbl';
+    const cf=blockConflictFlags(s);const gap=blockGapText(s);
+    let bHtml='<h3>表 '+s+' — BLOCK 规则</h3>';
+    bHtml+='<div class="note-box">⚠ BLOCK 规则<b>本身不占参数 ID</b>：它是编辑辅助，只用来生成下面 24 个 SLOT ID（ID '+(100+s*25)+' ~ '+(100+s*25+23)+'）的默认值（继承）。</div>';
+    if(gap)bHtml+='<div class="gap">未覆盖小时: '+gap+'（按默认 低谷+充电）</div>';
+    bHtml+='<table><thead><tr><th>起H</th><th>止H</th><th>子状态</th><th>动作</th><th></th></tr></thead><tbody>';
+    peakState.blocks[s].forEach((r,idx)=>{
+      const cls=cf[idx]?' class="conflict"':'';
+      bHtml+='<tr'+cls+' data-ps="'+s+'" data-pi="'+idx+'"><td><input type="number" min="0" max="23" value="'+r.startH+'" data-pf="startH"></td><td><input type="number" min="0" max="23" value="'+r.endH+'" data-pf="endH"></td><td><select data-pf="sub">'+SUB_CN.map((l,i)=>'<option value="'+i+'"'+(r.sub===i?' selected':'')+'>'+l+'</option>').join('')+'</select></td><td><select data-pf="act">'+ACT_CN.map((l,i)=>'<option value="'+i+'"'+(r.act===i?' selected':'')+'>'+l+'</option>').join('')+'</select></td><td><button class="delBlock">删除</button></td></tr>';
+    });
+    bHtml+='</tbody></table><button class="addBlock" data-ps="'+s+'">添加规则</button>';
+    bDiv.innerHTML=bHtml;sPanel.appendChild(bDiv);
+
+    // 柱状图
+    const chartDiv=document.createElement('div');chartDiv.className='chart-box';
+    chartDiv.innerHTML='<h3>表 '+s+' — 96时段 SLOT</h3>'+
+      '<div class="note-box"><b>每个整点 = 1 个参数 ID</b>（ID '+(100+s*25)+' ~ '+(100+s*25+23)+'），'
+      +'同一个 ID 内打包 4 个 15 分钟时段：低 16 位起每 4 bit = 1 个子时段，高 16 位起每 4 bit = 1 个充放电动作。</div>'+
+      '<div class="chart-toolbar">'+
+      '<button class="inheritBlock" data-ps="'+s+'" style="color:#fff;border:none;padding:4px 10px;border-radius:3px;cursor:pointer;font-size:0.75em;">继承 BLOCK</button>'+
+      '<div class="legend"><span><span class="legend-dot" style="background:#27ae60;height:20px;border-radius:2px;"></span>低谷</span><span><span class="legend-dot" style="background:#f39c12;height:20px;border-radius:2px;"></span>平段</span><span><span class="legend-dot" style="background:#ff6090;height:20px;border-radius:2px;"></span>高峰</span><span><span class="legend-dot" style="background:#c0392b;height:20px;border-radius:2px;"></span>尖峰</span></div>'+
+      '</div>'+
+      '<div class="chart-scroll"><div class="chart-canvas" id="chartCanvas_'+s+'"></div></div>';
+    sPanel.appendChild(chartDiv);
+
+    contentEl.appendChild(sPanel);
+    setTimeout(()=>renderChart(s),0);
+  }
+
+  // 事件绑定（仅在首次初始化时注册，避免重复叠加监听器导致卡死）
+  if (!window._peakListenersInstalled) {
+    window._peakListenersInstalled = true;
+    const cd = document.getElementById('content');
+    cd.addEventListener('change', peakChangeHandler);
+    cd.addEventListener('click', peakClickHandler);
+  }
+  attachIdChecks();
+}
+
+// 局部刷新单个时间表的 Block 表 + 柱状图（参照 peak_edit.html，局部重建避免全页销毁）
+function renderPeakSched(s){
+  // 仅提交 .tbl 内 Block 编辑（不 blur，避免影响外部控件如子时段选择器）
+  const activeEl=document.activeElement;
+  if(activeEl&&activeEl.closest('.tbl')&&activeEl.dataset.pf){
+    const tr=activeEl.closest('tr');
+    if(tr&&tr.dataset.ps!==undefined&&tr.dataset.pi!==undefined){
+      const idx=+tr.dataset.pi;
+      peakState.blocks[+tr.dataset.ps][idx][activeEl.dataset.pf]=parseInt(activeEl.value,10)||0;
+    }
+  }
+  const panel=document.getElementById('peakPanel'+(s+1));
+  if(!panel) return;
+  // 重建 Block 表
+  const tblDiv=panel.querySelector('.tbl');
+  if(tblDiv){
+    const cf=blockConflictFlags(s),gap=blockGapText(s);
+    let bHtml='<h3>表 '+s+' — BLOCK 规则</h3>';
+    bHtml+='<div class="note-box">⚠ BLOCK 规则<b>本身不占参数 ID</b>：它是编辑辅助，只用来生成下面 24 个 SLOT ID（ID '+(100+s*25)+' ~ '+(100+s*25+23)+'）的默认值（继承）。</div>';
+    if(gap)bHtml+='<div class="gap">未覆盖小时: '+gap+'（按默认 低谷+充电）</div>';
+    bHtml+='<table><thead><tr><th>起H</th><th>止H</th><th>子状态</th><th>动作</th><th></th></tr></thead><tbody>';
+    peakState.blocks[s].forEach((r,idx)=>{
+      const cls=cf[idx]?' class="conflict"':'';
+      bHtml+='<tr'+cls+' data-ps="'+s+'" data-pi="'+idx+'"><td><input type="number" min="0" max="23" value="'+r.startH+'" data-pf="startH"></td><td><input type="number" min="0" max="23" value="'+r.endH+'" data-pf="endH"></td><td><select data-pf="sub">'+SUB_CN.map((l,i)=>'<option value="'+i+'"'+(r.sub===i?' selected':'')+'>'+l+'</option>').join('')+'</select></td><td><select data-pf="act">'+ACT_CN.map((l,i)=>'<option value="'+i+'"'+(r.act===i?' selected':'')+'>'+l+'</option>').join('')+'</select></td><td><button class="delBlock">删除</button></td></tr>';
+    });
+    bHtml+='</tbody></table><button class="addBlock" data-ps="'+s+'">添加规则</button>';
+    tblDiv.innerHTML=bHtml;
+  }
+  // 刷新柱状图
+  renderChart(s);
+}
+
+function peakChangeHandler(e){
+  if (currentPage !== 'peak') return;
+  const t = e.target;
+  if (!t.dataset.pf) return;
+  // 日期输入：data-ps 在 input 自身
+  if (t.dataset.ps !== undefined) {
+    const s = +t.dataset.ps;
+    if (t.dataset.pf === 'start') { peakState.dates[s][0] = t.value.trim(); return; }
+    if (t.dataset.pf === 'end') { peakState.dates[s][1] = t.value.trim(); return; }
+  }
+  // Block 输入/下拉：data-ps/data-pi 在父级 <tr> 上（参照 peak_edit.html）
+  const tr = t.closest('tr');
+  if (tr && tr.dataset.ps !== undefined && tr.dataset.pi !== undefined) {
+    const s = +tr.dataset.ps, idx = +tr.dataset.pi;
+    peakState.blocks[s][idx][t.dataset.pf] = parseInt(t.value, 10) || 0;
+    renderPeakSched(s);
+  }
+}
+function peakClickHandler(e){
+  if (currentPage !== 'peak') return;
+  if (e.target.classList.contains('addBlock')) {
+    const s = +e.target.dataset.ps;
+    peakState.blocks[s].push({ startH: 0, endH: 23, sub: 0, act: 1 });
+    renderPeakSched(s);
+  }
+  else if (e.target.classList.contains('delBlock')) {
+    const tr = e.target.closest('tr');
+    const s = +tr.dataset.ps, idx = +tr.dataset.pi;
+    peakState.blocks[s].splice(idx, 1);
+    renderPeakSched(s);
+  }
+  else if (e.target.classList.contains('inheritBlock')) {
+    const s = +e.target.dataset.ps;
+    for(let h=0;h<N_HOUR;h++) for(let q=0;q<N_Q;q++) {
+      peakState.slots[s][h][q].sub = null;
+      peakState.slots[s][h][q].act = null;
+    }
+    renderChart(s);
+  }
+}
+
+function blockConflictFlags(s){
+  const arr=peakState.blocks[s],flags=new Array(arr.length).fill(false);
+  for(let i=0;i<arr.length;i++)for(let j=0;j<arr.length;j++){if(i===j)continue;if(!(arr[i].endH<arr[j].startH||arr[j].endH<arr[i].startH))flags[i]=true;}
+  return flags;
+}
+function blockGapText(s){
+  const covered=new Array(24).fill(false);
+  for(const r of peakState.blocks[s]){if(r.startH>r.endH)continue;for(let h=Math.max(0,r.startH);h<=Math.min(23,r.endH);h++)covered[h]=true;}
+  const gaps=[];let i=0;while(i<24){if(!covered[i]){let j=i;while(j<24&&!covered[j])j++;gaps.push(i===j-1?(''+i):(i+'-'+(j-1)));i=j;}else i++;}
+  return gaps.length?gaps.join(', '):'';
+}
+
+// ============================================================
+// ── 柱状图渲染 ──
+// ============================================================
+function renderChart(s){
+  const cv=document.getElementById('chartCanvas_'+s);if(!cv)return;
+  const BAR_W=18,BAR_GAP=5,TOP_M=30,BAR_H=55;
+  const step=BAR_W+BAR_GAP;
+  const totalW=24*4*step+10;
+  cv.style.minWidth=totalW+'px';
+
+  let html='<div class="chart-baseline"></div>';
+  // 上方标签: 充电
+  html+='<div class="chart-label" style="top:5px;left:2px;color:#e94560;">充电 ↑</div>';
+  // 下方标签: 放电
+  html+='<div class="chart-label" style="bottom:5px;left:2px;color:#e94560;">放电 ↓</div>';
+  // 小时刻度
+  for(let h=0;h<=N_HOUR;h++){
+    const x=h*4*step;
+    if(h<N_HOUR)html+='<div class="chart-hour-mark" style="left:'+x+'px;">'+h+'h</div>';
+  }
+
+  for(let h=0;h<N_HOUR;h++){
+    for(let q=0;q<N_Q;q++){
+      const e=effectiveSlot(s,h,q);
+      const x=(h*4+q)*step+2;
+      const act=e.act; // 0=不充不放, 1=充电, 2=放电
+      let posCls, styleExtra;
+      if(act===1){posCls='charge';styleExtra='height:'+BAR_H+'px;';}
+      else if(act===2){posCls='discharge';styleExtra='height:'+BAR_H+'px;';}
+      else{posCls='idle';}
+      const subCls='sub'+e.sub;
+      html+='<div class="chart-bar '+posCls+' '+subCls+'" style="left:'+x+'px;'+styleExtra+'" title="ID '+(100+s*25+h)+' | '+h+'h '+(q*15)+'min | '+SUB_CN[e.sub]+' / '+ACT_CN[act]+'（左键切换充放，右键切换时段）" onclick="toggleAct('+s+','+h+','+q+')" oncontextmenu="toggleSub('+s+','+h+','+q+');return false;"></div>';
+    }
+  }
+  cv.innerHTML=html;
+}
+
+function toggleAct(s,h,q){
+  const e=effectiveSlot(s,h,q);
+  // 从 BLOCK 分离: 如果之前是继承(null), 先设为 BLOCK 值
+  if(peakState.slots[s][h][q].sub===null||peakState.slots[s][h][q].act===null){
+    const base=blockBaseFor(s,h);
+    peakState.slots[s][h][q].sub=base.sub;
+    peakState.slots[s][h][q].act=base.act;
+  }
+  // 循环切换: 不充不放 → 充电 → 放电 → 不充不放
+  const cur=peakState.slots[s][h][q].act;
+  peakState.slots[s][h][q].act=(cur+1)%3;
+  renderChart(s);
+}
+function toggleSub(s,h,q){
+  const e=effectiveSlot(s,h,q);
+  // 从 BLOCK 分离: 如果之前是继承(null), 先设为 BLOCK 值
+  if(peakState.slots[s][h][q].sub===null||peakState.slots[s][h][q].act===null){
+    const base=blockBaseFor(s,h);
+    peakState.slots[s][h][q].sub=base.sub;
+    peakState.slots[s][h][q].act=base.act;
+  }
+  // 循环切换: 低谷 → 平段 → 高峰 → 尖峰 → 低谷
+  const cur=peakState.slots[s][h][q].sub;
+  peakState.slots[s][h][q].sub=(cur+1)%4;
+  renderChart(s);
+}
+
+// ============================================================
+// ── Sub-tabs 渲染 ──
+// ============================================================
+function renderSubTabs(page){
+  const stEl=document.getElementById('subTabs');stEl.innerHTML='';
+  let ids,labels;
+  if(page==='parafat'){
+    ids=CATEGORIES.map((c,i)=>i);
+    labels=CATEGORIES.map(c=>c.name);
+  }else if(page==='pdu'){
+    ids=[];labels=[];for(let u=0;u<PDU_UNITS;u++){ids.push('u'+u);labels.push('单元 '+(u+1));}
+  }else{
+    ids=['global']; for(let s=0;s<N_SCHED;s++)ids.push('sched'+s);
+    labels=['全局参数']; for(let s=0;s<N_SCHED;s++)labels.push('表 '+s);
+  }
+  ids.forEach((id,i)=>{
+    const tab=document.createElement('div');tab.className='sub-tab';
+    tab.textContent=labels[i];tab.dataset.idx=i;
+    if(i===currentSubTab)tab.classList.add('active');
+    tab.onclick=()=>switchSubTab(page,i);
+    stEl.appendChild(tab);
+  });
+}
+
+function switchSubTab(page,idx){
+  currentSubTab=idx;
+  document.querySelectorAll('#subTabs .sub-tab').forEach(t=>t.classList.toggle('active',+t.dataset.idx===idx));
+  const prefix=page==='parafat'?'pfpanel':'peakPanel';
+  document.querySelectorAll('#content .tab-panel').forEach((p,i)=>p.classList.toggle('active',i===idx));
+  if(page==='peak'){for(let s=0;s<N_SCHED;s++){renderChart(s);}}
+}
+
+// ============================================================
+// ── 初始化 ──
+// ============================================================
+document.getElementById('topTabs').addEventListener('click',e=>{
+  if(e.target.classList.contains('top-tab'))switchPage(e.target.dataset.page);
+});
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='s'){e.preventDefault();exportBIN();}});
+
+switchPage('parafat');
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[
+    {
+        "key": "F2",
+        "command": "workbench.action.tasks.runTask",
+        "args": "✅ Keil 编译",
+        "when": "true"
+    }
+]

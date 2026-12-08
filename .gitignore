@@ -1,0 +1,68 @@
+/Output
+/Drivers/CMSIS
+Projects/MDK-ARM
+# /Drivers/GD32F4xx_standard_peripheral
+
+.vscode/settings.json
+
+# Ignore local build/log artifacts
+keil_build_log.txt
+
+test/
+
+# Local-only changes (tracked files, also run skip-worktree)
+User/MenuItem/MenuItem_m.cpp
+User/MenuItem/MenuItem_m.h
+User/MenuItem/f1216.BIN
+User/MenuItem/f1216.h
+User/MenuItem/resource.h
+User/MenuItem/f1216_m.h
+
+# Local scratch / temp artifacts (not to be tracked)
+*\$n)
+build_keil.log
+exp/
+tools/RN8209.pdf
+tools/RN8209.pdf.dump.txt
+tools/RN8209_extracted.txt
+tools/analyze_runlog.ps1
+tools/diag_runlog.ps1
+tools/extract_pdf.ps1
+User/JinGuiSwitch/JinGuiSwitch_说明.md
+RN8209功能对接说明.md
+全局文档更新说明.md
+软件定时器重新设计说明.md
+
+# Build logs / J-Link debug scripts (local scratch)
+build_*.txt
+jlink_*.jlink
+
+# ---- 构建日志/临时产物（2026-09-16 补充：原来的 keil_build_log.txt 是精确匹配，
+#      2..L 等后缀的日志仍会显示为未跟踪） ----
+keil_build_log*.txt
+dl_log.txt
+_dl_*.ps1
+parse_pdu_volt.ps1
+.em_skill.json
+- 
+
+# tools/ 下的运行期输出与临时文件（保留 .ps1 / .cs / 诊断用 .jlink）
+tools/*.out
+tools/*.err
+tools/*.log
+tools/*.txt
+tools/_trace*.jlink
+
+# ---- 本地资料与一次性诊断脚本（2026-09-16 补充，按用户要求纳入忽略）----
+# 说明：gitignore 只影响未跟踪文件；已入库的文件（含记录文档引用的 16 个诊断脚本）不受影响。
+#       若将来想把某个被忽略的脚本正式入库，用 git add -f <file> 即可。
+bk/*.pdf
+bk/*.docx
+*_dump.txt
+tools/*.cmd
+tools/*.ps1
+tools/*.jlink
+tools/*.gdb
+tools/_*.ps1
+tools/_*.jlink
+
