@@ -92,6 +92,7 @@
 #define NET_TCP_ENABLE   64   // TCP连接使能 (uint8_t)
 #define NET_TCP_IP       65   // TCP IP地址 (4 bytes)
 #define NET_TCP_PORT     66   // TCP端口号 (uint16_t)
+#define NET_4G_MODEL   133  // 4G model (0=HZ, 1=ZY)
 
 /* ── 合并 ID（2026-09-20）：一个 ID 内按位域/分字节装多个字段 ──
    硬约束：同一 ID 内"写入 type"必须统一，否则操作日志按 [ID][pos] 查名会串。

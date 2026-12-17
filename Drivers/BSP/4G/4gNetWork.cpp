@@ -56,12 +56,18 @@ static int AtDealCanBlock(void)
 
 //uart0    UART0(UART_0);
 uart3    UART4G(UART_3);
-//HTTPÅäÖÃ
+
+/*Í¨ÓÃ*/
 u8 SHOWOFF[]="ATE0\r\n";								//¹Ø±Õ»ØÏÔ
+u8 ATCSQ[]="AT+CSQ\r\n";//²éÑ¯ÍøÂçÖÊÁ¿
+/* ===== HZ AT commands ===== */
+u8 GETIMEI[]="AT+CGSN\r\n"; 							//²éÑ¯Éè±¸IMEIºÅ
 u8 SETREST[]="AT+RESET\r\n";							//ÖØÆô
 u8 GETCREG[]="AT+CREG?\r\n";		//0,0:Î´×¢²á£»ME µ±Ç°Ã»ÓÐËÑË÷Òª×¢²áÒµÎñµÄÐÂÔËÓªÉÌ   0,1£ºÒÑ×¢²á£¬±¾µØÍø   0£¬2£ºÎ´×¢²á£¬µ« ME ÕýÔÚËÑË÷Òª×¢²áÒµÎñµÄÐÂÔËÓªÉÌ
 u8 SETBOUND[]="AT+IPR=115200\r\n";
-u8 GETIMEI[]="AT+CGSN\r\n"; 							//²éÑ¯Éè±¸IMEIºÅ
+
+u8 GETCCID[]="AT+ICCID\r\n";
+
 u8 ONFFUPDATE[]="AT+UPGRADE=AUTO,0,0\r\n";			//¹Ø±Õ×Ô¶¯Éý¼¶
 u8 OVERTCP[]="AT+CIPCLOSE=0,1\r\n";		//¹Ø±ÕTCPÁ¬½Ó  ¿ì¹ØÄ£Ê½
 u8 ATCIPMODE[]="AT+CIPMUX=1\r\n";	//¶àÁ´½Ó
@@ -73,11 +79,20 @@ u8 ATCGA[]="AT+CGATT?\r\n";
 //char ServerIP[]="121.196.235.52";
 u8 ATCIFSR[]="AT+CIFSR\r\n";
 char ServerIP[]="221.4.129.74";
-u8 ATCSQ[]="AT+CSQ\r\n";//²éÑ¯ÍøÂçÖÊÁ¿
+
+u8 ATHEART[]="AT^HEARTCONFIG=1,2,180\r\n";
+/* ===== ZY AT commands ===== */
+u8 GETHZIMEI[]="AT+CGSN=1\r\n"; 							//²éÑ¯Éè±¸IMEIºÅ
+u8 GETCCID_ZY[]="AT+MCCID\r\n";
+// u8 ATMIPOPEN[]="AT+MIPOPEN=0,\"TCP\",\"120.27.12.119\",2040\r\n";
+
+
 u8 AtSet_Flag=0;//ATÖ¸Áî·¢ËÍ±êÖ¾Î» ÕýÈ·ÏìÓ¦¿É¼ÌÐø·¢ËÍ£º0£¬·¢ËÍATµÈ´ýÏìÓ¦ÖÐ£º1£¬³¬Ê±ÖØ·¢£º2
 u8 PingNum=0;//ÐÄÌø°ü´íÎó´ÎÊý
 u8 Uart4G_TXbuf[UART4G_TX_SIZE]={0}; 
 u8 AtType=0; //·¢ËÍATÀàÐÍ
+static u16 s_atSendLen=0; // ¼ÇÂ¼µ±Ç°³ö¶Ó·¢ËÍµÄ type=11 Êý¾Ý³¤¶È
+static u8 s_zyLenMatched=0; // ZY »ØÏÔ³¤¶ÈÊÇ·ñÓë s_atSendLen Ò»ÖÂ
 s8 retry=MAX_RETRY;
 NetCo gNetCo;
 HttpCo gHttpCo;
@@ -87,10 +102,17 @@ MQTTSubscription mqtt_subscriptions[MQTT_MAX_PACKET_SIZE];		//×î¶à¶©ÔÄ128Ìõ£¨¿ÉÀ
 u32 relen;//Ê£Óà³¤¶È
 u8 flashunlockflag;
 u8 Netinit=0;
+u8 gDeviceInfoReportFlag=0;//ÉÏ´«IMEI±êÖ¾Î»
+const char CloseFlag[]="CLOSED";
 UartQueue uartQueue;
 u32 startbytes=0;
 u32 endbytes=1023;
-u8 Uptry=0;// 1£º±íÊ¾Éý¼¶ÖÐ 2~3±íÊ¾ÖØ¸´´ÎÊý
+u8 Uptry=0;
+u8 HttpNeedRelink=0; // HTTPÉý¼¶¶ÏÏßÖØÁ¬ÇëÇó£º0²»ÐèÒªÖØÁ¬£¬1ÐèÒªÖØÁ¬
+u8 HttpRelinking=0; // HTTPÉý¼¶ÖØÁ¬¹ý³Ì£º0¿ÕÏÐ£¬1ÒÑ·¢³öÁ¬½ÓÖ¸Áî²¢µÈ´ýÁ¬½Ó³É¹¦
+
+u8 HttpResumeAfterReset=0; // 4GÄ£¿éÖØÆôºó»Ö¸´HTTPÉý¼¶±êÖ¾£º1±íÊ¾µÈ´ý³õÊ¼»¯Íê³ÉºóÖØÁ¬HTTP²¢Ðø´«
+u8 LastUpProcess=0xFF; // HTTPÉý¼¶½ø¶ÈÉÏ±¨¼ÇÂ¼£º0xFF±íÊ¾ÉÐÎ´ÉÏ±¨
 
 u8 Upflag=0;	//1£ºÉý¼¶³É¹¦ÖØÆô
 u32 FlFound=0;//FLASHÃ¿´Î+2
@@ -116,6 +138,7 @@ volatile u16 poslength=0;
 u8 Device_Code[16]; 
 u8 RECDatatmp[USART_REC_SIZE]={0};
 u8 MQTTNetstatus=0;	//MQTT·þÎñÆ÷Á¬½Ó×´Ì¬  0:Î´Á¬½Ó   1£ºÒÑÁ¬½Ó
+volatile u16 MqttConnFailCnt=0;	//MQTTÎ´Á¬½Ó¼ÆÊ±(Ãë)£¬1HzÀÛ¼Ó£»Á¬ÉÏ»òÖØÆô³õÊ¼»¯Ê±ÇåÁã
 u8 HTTPNetstatus=0;	//HTTP·þÎñÆ÷Á¬½Ó×´Ì¬  0:Î´Á¬½Ó   1£ºÒÑÁ¬½Ó
 u8 RSSI=0;//½ÓÊÕÐÅºÅÇ¿¶È 
 u8 CheckRSSIFlag=0;	//²éÑ¯ÍøÂçÖÊÁ¿
@@ -150,6 +173,7 @@ const uint8_t poll_table[][3] = {
 
 //×Ô¶¨ÒåTCPÁ¬½Ó
 u8 tcpenable=0;//Ê¹ÄÜÁ¬½Ó
+u8 g4GModel = MODEL_HZ;
 char tcpconfig[4]={8,135,10,183};//ip
 u16 tcpport=37079;	//¶Ë¿ÚºÅ
 
@@ -162,17 +186,18 @@ void Net4G_SetTcpParamsReload(void (*fn)(void)) { s_tcpParamsReload = fn; }
 static uint8_t* (*s_tcpDispatch)(uint8_t*, uint16_t, uint16_t*) = NULL;
 void Net4G_SetTcpDataDispatch(uint8_t* (*fn)(uint8_t*, uint16_t, uint16_t*)) { s_tcpDispatch = fn; }
 
-u8 TCPNetstatus=0;	//TCP·þÎñÆ÷Á¬½Ó×´Ì¬  0:Î´Á¬½Ó   1£ºÒÑÁ¬½Ó
+u8 TCPNetstatus=0; // TCP·þÎñÆ÷Á¬½Ó×´Ì¬£º0Î´Á¬½Ó£¬1ÒÑÁ¬½Ó
 u8 connectflag=0x00;
 uint8_t send4G1363[4096+18];//¶¨Òå Êý¾Ý¶Î³¤+Êý¾Ý¶Î³¤
-u8 ATHEART[]="AT^HEARTCONFIG=1,2,180\r\n";
+
 volatile u8 TcpconnectTime=0;//TCPÖØÐÂÁ¬½Ó¼ÆÊ±
 //Ñ­»·²éÕÒ×Ó×Ö·û´®º¯Êý²¢·µ»Ø×Ó×Ö·û´®Ä©Î²
 u8 * find_substring_cyclic(uint8_t *buf, u16 ptrread, const char* substr, u16 length)
 {
 	u16 maxlen = 0;
     // Èë²ÎºÏ·¨ÐÔÐ£Ñé£¨Ö¸Õë±ØÐë·Ç¿Õ£¬×Ó´®²»ÄÜÎª¿Õ£©
-    if (buf == NULL || substr == NULL || *substr == '\0') {
+    if (buf == NULL || substr == NULL || *substr == '\0') 
+	{
         return NULL;
     }
 	
@@ -396,6 +421,11 @@ void process_uart4G_queue(Uart4GQueue *queue)
 		if(AtSet_Flag==0)
 		{
 			AtType=queue->elem[queue->head].type;
+			if(AtType==11)
+			{
+				s_atSendLen = queue->elem[queue->head].len;
+				s_zyLenMatched = 0;
+			}
 				Uart4Gtimeout=0;//¿ªÊ¼¼ÆÊ±
 				while(UART4G.isSendComplete() == false)	//±£Ö¤ÔÚ·¢ËÍÇ°´®¿ÚÎ´ÔËÐÐ£¬·ñÔò»á¶ªµôÐÂ´®¿ÚÊý¾Ý
 				{
@@ -708,6 +738,41 @@ u16 findIMEI( u8* buf, u16 pos, u16 len)
 
 
 
+u16 findICCID(u8* buf, u16 pos, u16 len)
+{
+    u8 *p;
+    u16 idx;
+    u16 i;
+    int count = 0;
+
+    if (buf == NULL || len < 5) return 0;
+
+    p = find_substring_cyclic(buf, pos, "CCID:", len);
+    if (p == NULL) return 0;
+
+    idx = (u16)(p - buf);
+    for (i = 0; i < len; i++)
+    {
+        if (buf[idx] >= 0x30 && buf[idx] <= 0x39)
+        {
+            count++;
+            if (count >= 19)
+            {
+                int start = (int)idx - (count - 1);
+                if (start < 0) start += USART_REC_SIZE;
+                return (u16)start;
+            }
+        }
+        else
+        {
+            count = 0;
+        }
+        idx++;
+        if (idx >= USART_REC_SIZE) idx = 0;
+    }
+    return 0;
+}
+
 void ConnStatus_Common(void)
 {
     Printqueue(Uart4G_Rxbuf, Uart4G_Rxbuf + posread, poslength);
@@ -718,10 +783,46 @@ void ConnStatus_Common(void)
     ResetCount = -1;
 }
 
+static void CheckMipSendLen(void)
+{
+	u8 *p = find_substring_cyclic(Uart4G_Rxbuf,posread,"+MIPSEND:",poslength);
+	u16 rsp_channel=0;
+	u16 rsp_len=0;
+
+	if(p == NULL) return;
+	while(p < Uart4G_Rxbuf + USART_REC_SIZE && (*p < '0' || *p > '9')) p++;
+	p = parse_u16(p, &rsp_channel, Uart4G_Rxbuf);
+	if(p == NULL) return;
+	while(p < Uart4G_Rxbuf + USART_REC_SIZE && (*p < '0' || *p > '9')) p++;
+	p = parse_u16(p, &rsp_len, Uart4G_Rxbuf);
+	if(p != NULL && rsp_len == s_atSendLen) s_zyLenMatched = 1;
+}
+
+static void AdvancePosreadTo(u8 *p)
+{
+	if(p > Uart4G_Rxbuf + posread)
+	{
+		posread += p - (Uart4G_Rxbuf + posread);
+	}
+	else if(p < Uart4G_Rxbuf + posread)
+	{
+		posread += (Uart4G_Rxbuf + USART_REC_SIZE) - (Uart4G_Rxbuf + posread) + (p - Uart4G_Rxbuf);
+	}
+	posread %= USART_REC_SIZE;
+	if(poswrite < posread)
+	{
+		poslength = USART_REC_SIZE - posread + poswrite;
+	}
+	else
+	{
+		poslength = poswrite - posread;
+	}
+}
+
 void NetCo:: AT_Deal()
 {
 		
-	if( AtType!= 0xFF && AtType!= 11 && AtType!= 12 ) // £¨ÐÄÌøÖ¸ÁîÓÐ×Ô¼ºµÄÀëÏß´¦Àí£©
+	if( (AtType!=0xFF && AtType!=12) || (g4GModel == MODEL_ZY && AtType==0xFF) ) // ZYµÄ0xFFÐèµÈ´ý>ÌáÊ¾
 	{
 		u8 errorbuf[]="Êý¾ÝÒì³£";
 		u8 restbuf[]="ÖØÆô4GÄ£¿é";
@@ -732,8 +833,6 @@ void NetCo:: AT_Deal()
 		if(retry==0 && ResetCount<0)
 		{
 			
-			gNetCo.Queue_Init(&uartQueue);//Çå¿Õ¶ÓÁÐÊý¾Ý
-			ResetCount=0;
 			Uart4Gtimeout=0;//¿ªÊ¼¼ÆÊ±
 			while(UART4G.isSendComplete() == false)	//±£Ö¤ÔÚ·¢ËÍÇ°´®¿ÚÎ´ÔËÐÐ£¬·ñÔò»á¶ªµôÐÂ´®¿ÚÊý¾Ý
 			{
@@ -749,8 +848,7 @@ void NetCo:: AT_Deal()
 			
 			UART4G.send((u8*)SETREST,strlen((char*)SETREST));//ÖØÆô 
 			Printqueue(NULL,restbuf,strlen((char*)restbuf));
-			
-			retry=MAX_RETRY;
+			Set_Reset4G; //Ó²¼þ¸´Î»
 			
 			AtSet_Flag=0;
 			AtType=0;
@@ -768,16 +866,79 @@ void NetCo:: AT_Deal()
 				Printqueue(NULL,errorbuf,strlen((char*)errorbuf));
 				ResetCount=-1;
 			}
-					if(AtType==0)
+					if(g4GModel == MODEL_ZY && AtType==0xFF) // ZYµÈ´ý>ÌáÊ¾ºóÔÙ·¢Êý¾Ý
 					{
-						if(find_substring_cyclic(Uart4G_Rxbuf,posread, "OK",poslength)!= NULL)  //ÖØ·¢ÍË³öÍ¸´«µÄOK»áÓ°Ïì´Ë´¦OK ½â¾ö·½°¸£ºÖØ·¢Ê±ÖØÖÃposread=poswrite
+						if(find_substring_cyclic(Uart4G_Rxbuf,posread,">",poslength)!= NULL)
 						{
-						//Printqueue(Uart4G_Rxbuf,Uart4G_Rxbuf+posread,poslength);
-							Printqueue(NULL,configbuf,strlen((char*)configbuf));
 							posread=poswrite;
 							poslength=0;
 							retry=MAX_RETRY;
 							AtSet_Flag=0;
+						}
+					}
+					else if(AtType==0)	//ÅäÖÃATÖ¸Áî
+					{
+						if(find_substring_cyclic(Uart4G_Rxbuf,posread, "OK",poslength)!= NULL)  
+						{
+						//Printqueue(Uart4G_Rxbuf,Uart4G_Rxbuf+posread,poslength);
+						//	Printqueue(NULL,configbuf,strlen((char*)configbuf));
+							posread=poswrite;
+							poslength=0;
+							retry=MAX_RETRY;
+							AtSet_Flag=0;
+						}
+					}
+					else if(AtType==11)	//Êý¾Ý·¢ËÍ
+					{
+						if(g4GModel == MODEL_ZY)
+						{
+							u8 *pOK = NULL;
+							CheckMipSendLen();//¼ì²â·¢ËÍºÍ½ÓÊÕ³¤¶ÈÊÇ·ñÒ»ÖÂ
+							pOK = find_substring_cyclic(Uart4G_Rxbuf,posread,"OK\r\n",poslength);
+							u8 *perror = find_substring_cyclic(Uart4G_Rxbuf,posread,"+MIPSEND: 0,0",poslength);
+							if(pOK != NULL && s_zyLenMatched)
+							{
+								AdvancePosreadTo(pOK);//posread Ö»ÍÆ½øµ½OK\r\n Ö®ºó
+								retry=MAX_RETRY;
+								AtSet_Flag=0;
+							}
+							else if(pOK != NULL && perror != NULL)// ÊÕµ½OKµ«·¢ËÍÊ§°Ü£¬ÈÏÎª4G´®¿ÚÒì³££¬¸´Î»4GÄ£¿é
+							{
+								//Printqueue(NULL,uarterror,strlen((char*)uarterror));
+								Uart4Gtimeout=0;
+								while(UART4G.isSendComplete() == false)
+								{
+									if(Uart4Gtimeout==10) break;
+								}
+								Uart4Gtimeout=(-1);
+								UART4G.send((u8*)SETREST,strlen((char*)SETREST));
+								Printqueue(NULL,restbuf,strlen((char*)restbuf));
+								Set_Reset4G;
+								Netinit=0;
+								connectflag=0;
+								if(Uptry>=1)
+								{
+									// ±£Áôstartbytes/endbytesµÈÉý¼¶ÉÏÏÂÎÄ£¬³õÊ¼»¯Íê³ÉºóÓÉHttpUpDealÖØÁ¬HTTP²¢Ðø´«
+									HttpResumeAfterReset=1;
+									HttpNeedRelink=0;
+									HttpRelinking=0;
+								}
+								else
+								{
+									HttpResumeAfterReset=0;
+								}
+								AtDealSnap(); if (AtDealCanBlock()) vTaskDelay(pdMS_TO_TICKS(2000)); else delay_ms(2000);
+							}
+						}
+						else
+						{
+							u8 *pSendOk = find_substring_cyclic(Uart4G_Rxbuf,posread,"SEND OK\r\n",poslength);
+							if(pSendOk != NULL)
+							{
+								AdvancePosreadTo(pSendOk);//posread Ö»ÍÆ½øµ½ SEND OK\r\n Ö®ºó
+								retry=MAX_RETRY;
+								AtSet_Flag=0;
+							}
 						}
 					}
 					else if(AtType==1)	//²éÑ¯¿¨ºÅIMEI
@@ -821,92 +982,120 @@ void NetCo:: AT_Deal()
 				
 					else if(AtType==3)	//ÅäÖÃÁ¬½Ó  IP
 					{
-						if(find_substring_cyclic(Uart4G_Rxbuf,posread, "0, ALREADY CONNECT",poslength)!= NULL)
+						if(g4GModel == MODEL_HZ)
 						{
-							MQTTNetstatus=0;
-							ConnStatus_Common();
-							gpingflag=0xff;
-							sprintf((char*)OVERTCP,"AT+CIPCLOSE=%d,1\r\n",0);
-							gNetCo.Net_SET(OVERTCP,strlen((char*)OVERTCP));	//¶Ï¿ªTCP
-							
-							 gMqttCo.AIR780E_EstablishTCPConnection(ServerIP, 1883); 	
-							
-							
+							if(find_substring_cyclic(Uart4G_Rxbuf,posread, "0, ALREADY CONNECT",poslength)!= NULL)
+							{
+								MQTTNetstatus=0;
+								ConnStatus_Common();
+								gpingflag=0xff;
+								sprintf((char*)OVERTCP,"AT+CIPCLOSE=%d,1\r\n",0);
+								gNetCo.Net_SET(OVERTCP,strlen((char*)OVERTCP));	//¶Ï¿ªTCP
+								
+								 gMqttCo.AIR780E_EstablishTCPConnection(0, ServerIP, 1883); 	
+								
+								
+							}
+							else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "0, CONNECT FAIL",poslength)!= NULL) //STATE: PDP DEACT CONNECT FAIL
+							{
+								MQTTNetstatus=0;
+								ConnStatus_Common();
+								gpingflag=0xff;
+								 gMqttCo.AIR780E_EstablishTCPConnection(0, ServerIP, 1883); 
+								
+								
+							}
+							else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "0, CONNECT OK",poslength)!= NULL)
+							{
+								MQTTNetstatus=1;
+								ConnStatus_Common();
+								
+	//							gMqttCo.BuildMQTTConnectPacket(Uart4G_TXbuf,Device_Code,NULL,NULL);  //·¢ËÍÁ¬½Ó°ü
+								gMqttCo.BuildMQTTConnectPacket(Uart4G_TXbuf,Device_Code,"yz_FSU","a1xZleLqoY");
+							}						
+							else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "1, ALREADY CONNECT",poslength)!= NULL)
+							{
+								HTTPNetstatus=0;
+								ConnStatus_Common();
+								
+								sprintf((char*)OVERTCP,"AT+CIPCLOSE=%d,1\r\n",1);
+								gNetCo.Net_SET(OVERTCP,strlen((char*)OVERTCP));	//¶Ï¿ªHTTP
+								
+								gMqttCo.AIR780E_EstablishTCPConnection(1, LoadIP, parse_port_u16(LoadPort));
+								
+								
+							}
+							else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "1, CONNECT FAIL",poslength)!= NULL) //STATE: PDP DEACT CONNECT FAIL
+							{
+								HTTPNetstatus=0;
+								ConnStatus_Common();
+								
+								gMqttCo.AIR780E_EstablishTCPConnection(1, LoadIP, parse_port_u16(LoadPort));
+								
+								
+							}
+							else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "1, CONNECT OK",poslength)!= NULL)
+							{
+								HTTPNetstatus=1;
+								ConnStatus_Common();
+							}
+							else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "2, ALREADY CONNECT",poslength)!= NULL)
+							{
+								TCPNetstatus=0;
+								connectflag=0;
+								ConnStatus_Common();
+								
+								sprintf((char*)OVERTCP,"AT+CIPCLOSE=%d,1\r\n",2);
+								gNetCo.Net_SET(OVERTCP,strlen((char*)OVERTCP));	//¶Ï¿ªTCP
+								
+								connectflag=1;
+								if (s_tcpParamsReload) s_tcpParamsReload();   // ÖØÁ¬Ç°Ë¢ÐÂ TCP ²ÎÊý£¨UÅÌµ¼Èë¼´ÉúÐ§£©
+	//							sprintf((char*)TCPCON,"AT+CIPSTART=%d,TCP,%s,%d\r\n",2, tcpconfig,tcpport);
+								sprintf((char*)TCPCON,"AT+CIPSTART=%d,TCP,%d.%d.%d.%d,%d\r\n",2, tcpconfig[0],tcpconfig[1],tcpconfig[2],tcpconfig[3],tcpport);
+								gNetCo.Net_SET(TCPCON,strlen((char*)TCPCON),3);
+								
+							}
+							else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "2, CONNECT FAIL",poslength)!= NULL) //STATE: PDP DEACT CONNECT FAIL
+							{
+								TCPNetstatus=0;
+								connectflag=0;
+								
+								ConnStatus_Common();
+								
+								
+							}
+							else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "2, CONNECT OK",poslength)!= NULL)
+							{
+								connectflag=1;
+								TCPNetstatus=1;
+								TcpconnectTime=0;//Á¬½Ó³É¹¦£¬ÖØÖÃ¼ÆÊ±
+								ConnStatus_Common();
+							}
 						}
-						else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "0, CONNECT FAIL",poslength)!= NULL) //STATE: PDP DEACT CONNECT FAIL
+						else if(g4GModel == MODEL_ZY)
 						{
-							MQTTNetstatus=0;
-							ConnStatus_Common();
-							gpingflag=0xff;
-							 gMqttCo.AIR780E_EstablishTCPConnection(ServerIP, 1883); 
-							
-							
-						}
-						else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "0, CONNECT OK",poslength)!= NULL)
-						{
-							MQTTNetstatus=1;
-							ConnStatus_Common();
-							
-//							gMqttCo.BuildMQTTConnectPacket(Uart4G_TXbuf,Device_Code,NULL,NULL);  //·¢ËÍÁ¬½Ó°ü
-							gMqttCo.BuildMQTTConnectPacket(Uart4G_TXbuf,Device_Code,"yz_FSU","a1xZleLqoY");
-						}						
-						else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "1, ALREADY CONNECT",poslength)!= NULL)
-						{
-							HTTPNetstatus=0;
-							ConnStatus_Common();
-							
-							sprintf((char*)OVERTCP,"AT+CIPCLOSE=%d,1\r\n",1);
-							gNetCo.Net_SET(OVERTCP,strlen((char*)OVERTCP));	//¶Ï¿ªHTTP
-							
-							gNetCo.Net_SET(HTTPCON,strlen((char*)HTTPCON),3);
-							
-							
-						}
-						else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "1, CONNECT FAIL",poslength)!= NULL) //STATE: PDP DEACT CONNECT FAIL
-						{
-							HTTPNetstatus=0;
-							ConnStatus_Common();
-							
-							gNetCo.Net_SET(HTTPCON,strlen((char*)HTTPCON),3);
-							
-							
-						}
-						else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "1, CONNECT OK",poslength)!= NULL)
-						{
-							HTTPNetstatus=1;
-							ConnStatus_Common();
-						}
-						else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "2, ALREADY CONNECT",poslength)!= NULL)
-						{
-							TCPNetstatus=0;
-							connectflag=0;
-							ConnStatus_Common();
-							
-							sprintf((char*)OVERTCP,"AT+CIPCLOSE=%d,1\r\n",2);
-							gNetCo.Net_SET(OVERTCP,strlen((char*)OVERTCP));	//¶Ï¿ªTCP
-							
-							connectflag=1;
-							if (s_tcpParamsReload) s_tcpParamsReload();   // ÖØÁ¬Ç°Ë¢ÐÂ TCP ²ÎÊý£¨UÅÌµ¼Èë¼´ÉúÐ§£©
-//							sprintf((char*)TCPCON,"AT+CIPSTART=%d,TCP,%s,%d\r\n",2, tcpconfig,tcpport);
-							sprintf((char*)TCPCON,"AT+CIPSTART=%d,TCP,%d.%d.%d.%d,%d\r\n",2, tcpconfig[0],tcpconfig[1],tcpconfig[2],tcpconfig[3],tcpport);
-							gNetCo.Net_SET(TCPCON,strlen((char*)TCPCON),3);
-							
-						}
-						else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "2, CONNECT FAIL",poslength)!= NULL) //STATE: PDP DEACT CONNECT FAIL
-						{
-							TCPNetstatus=0;
-							connectflag=0;
-							
-							ConnStatus_Common();
-							
-							
-						}
-						else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "2, CONNECT OK",poslength)!= NULL)
-						{
-							connectflag=1;
-							TCPNetstatus=1;
-							TcpconnectTime=0;//Á¬½Ó³É¹¦£¬ÖØÖÃ¼ÆÊ±
-							ConnStatus_Common();
+							if(find_substring_cyclic(Uart4G_Rxbuf,posread,"+MIPOPEN: 0,0",poslength)!= NULL)
+							{
+								MQTTNetstatus=1;
+								ConnStatus_Common();
+								gMqttCo.BuildMQTTConnectPacket(Uart4G_TXbuf,Device_Code,"yz_FSU","a1xZleLqoY");
+							}
+							else if(find_substring_cyclic(Uart4G_Rxbuf,posread,"+MIPOPEN: 1,0",poslength)!= NULL)
+							{
+								HTTPNetstatus=1;
+								ConnStatus_Common();
+							}
+							else if(find_substring_cyclic(Uart4G_Rxbuf,posread,"+MIPOPEN: 2,0",poslength)!= NULL)
+							{
+								connectflag=1;
+								TCPNetstatus=1;
+								TcpconnectTime=0;//Á¬½Ó³É¹¦£¬ÖØÖÃ¼ÆÊ±
+								ConnStatus_Common();
+							}
+							// else if(find_substring_cyclic(Uart4G_Rxbuf,posread,"ERROR",poslength)!= NULL)
+							// {
+
+							// }
 						}
 						
 					}
@@ -925,8 +1114,6 @@ void NetCo:: AT_Deal()
 						}
 						else
 						{
-							gNetCo.Queue_Init(&uartQueue);//Çå¿Õ¶ÓÁÐÊý¾Ý
-							ResetCount=0;
 							Uart4Gtimeout=0;//¿ªÊ¼¼ÆÊ±
 							while(UART4G.isSendComplete() == false)	//±£Ö¤ÔÚ·¢ËÍÇ°´®¿ÚÎ´ÔËÐÐ£¬·ñÔò»á¶ªµôÐÂ´®¿ÚÊý¾Ý
 							{
@@ -942,8 +1129,7 @@ void NetCo:: AT_Deal()
 							
 							UART4G.send((u8*)SETREST,strlen((char*)SETREST));//ÖØÆô 
 							Printqueue(NULL,restbuf,strlen((char*)restbuf));
-							
-							retry=MAX_RETRY;
+							Set_Reset4G; //Ó²¼þ¸´Î»
 							
 							AtSet_Flag=0;
 							AtType=0;
@@ -971,8 +1157,28 @@ void NetCo:: AT_Deal()
 							
 						}
 						
-						
-						
+					}
+					else if(AtType==6)//CCID
+					{
+						if(find_substring_cyclic(Uart4G_Rxbuf,posread,"OK",poslength)!= NULL)
+						{
+							u16 startpos=findICCID(Uart4G_Rxbuf,posread,poslength);
+							if(startpos!=0)
+							{
+								u8 n=0;
+								memset(ICCIDNUM,0,sizeof(ICCIDNUM));
+								while(n<(sizeof(ICCIDNUM)-1) && Uart4G_Rxbuf[startpos+n]>=0x30 && Uart4G_Rxbuf[startpos+n]<=0x39)
+								{
+									ICCIDNUM[n]=(char)Uart4G_Rxbuf[startpos+n];
+									n++;
+								}
+								ICCIDNUM[n]=0;
+								posread=poswrite;
+								poslength=0;
+								retry=MAX_RETRY;
+								AtSet_Flag=0;
+							}
+						}
 					}
 					else if(AtType==8)//Íø¿¨¼ì²â
 					{
@@ -1015,10 +1221,21 @@ bool NetCo::Net_SET(u8 Buf[],int len,u8 type,u8 id)
 	{
 		if(uartQueue.uart4Gque.count>MAX_QUEUE_SIZE-2)
 		{
+			
+			u8 quebuf[]="Èë¶ÓÊ§°Ü£º4G¶ÓÁÐÒÑÂú";
+			Printqueue(NULL,quebuf,strlen((char*)quebuf));
+			
 			return false;
 		}
 		
-		sprintf((char*)ATSEND,"AT+CIPSEND=%d,%d\r\n",id,len);
+		if(g4GModel == MODEL_HZ)
+		{
+			sprintf((char*)ATSEND,"AT+CIPSEND=%d,%d\r\n",id,len);
+		}
+		else
+		{
+			sprintf((char*)ATSEND,"AT+MIPSEND=%d,%d\r\n",id,len);
+		}
 		
 		gNetCo.Net_SET(ATSEND,strlen((char*)ATSEND),0xFF);
 	}
@@ -1033,10 +1250,25 @@ void NetCo::NetInit()
 	u8 ATCIPSTATUS[20]="AT+CIPSTATUS\r\n";
 	if(Netinit==0)
 	{
+		Queue_Init(&uartQueue);// 4G·¢ËÍ¶ÓÁÐÍ³Ò»ÔÚ³õÊ¼»¯Ê±Çå¿Õ£¬¸÷¸´Î»·ÖÖ§ÎÞÐèÖØ¸´µ÷ÓÃ
+		retry=MAX_RETRY;// ³õÊ¼»¯Ê±»Ö¸´ÖØ·¢´ÎÊý£¬¸÷¸´Î»·ÖÖ§ÎÞÐèÖØ¸´ÉèÖÃ
+		ResetCount=-1;// ³õÊ¼»¯Ê±Çå³ýÖØ·¢¼ÆÊ±£¬³õÊ¼Îª-1±íÊ¾¿ÕÏÐ£¬¸÷¸´Î»·ÖÖ§ÎÞÐèÖØ¸´ÉèÖÃ
+		gDeviceInfoReportFlag=0;// ³õÊ¼»¯Ê±Çå³ýÉè±¸ÐÅÏ¢ÉÏ±¨±êÖ¾£¬¸÷¸´Î»·ÖÖ§ÎÞÐèÖØ¸´ÉèÖÃ
+		TCPNetstatus=0;
+		MQTTNetstatus=0;
+		HTTPNetstatus=0;
+		PinCount=0;
+		pollCount=0;
+		posread=0;
+		poswrite=0;
+		poslength=0;
+		AtSet_Flag=0;
+		AtType=0;
+		gpingflag=0xff;
 		rcu_periph_clock_enable(RCU_GPIOD);
 		gpio_mode_set(Reset4G_PORT, GPIO_MODE_OUTPUT, GPIO_PUPD_NONE, Reset4G_PIN);
 		gpio_output_options_set(Reset4G_PORT, GPIO_OTYPE_PP, GPIO_OSPEED_50MHZ, Reset4G_PIN);
-		Clr_Reset4G;   // Ä¬ÈÏÊä³ö¸ßµçÆ½
+		Clr_Reset4G;   // Ä¬ÈÏÊä³öµÍµçÆ½£¬¸ßµçÆ½ÊÇ¶Ïµç
 
 		gMqttCo.gPollPara.Poll_interval = 600;
 		int count = sizeof(poll_table) / sizeof(poll_table[0]);
@@ -1051,22 +1283,34 @@ void NetCo::NetInit()
 		
 		Netinit=1;
 		Net_SET(SHOWOFF,strlen((char*)SHOWOFF));  //¹Ø±Õ»ØÏÔ
-		Net_SET(GETIMEI,strlen((char*)GETIMEI),1); //²éÑ¯¿¨ºÅ
-		Net_SET(GETCREG,strlen((char*)GETCREG),8);
-		Net_SET(SETBOUND,strlen((char*)SETBOUND)); //ÉèÖÃ²¨ÌØÂÊ115200
-		Net_SET(ONFFUPDATE,strlen((char*)ONFFUPDATE)); //¹Ø±Õ×Ô¶¯Éý¼¶
+			
+		if(g4GModel == MODEL_HZ)
+		{
+			Net_SET(GETIMEI,strlen((char*)GETIMEI),1); //²éÑ¯¿¨ºÅ
+			Net_SET(GETCCID,strlen((char*)GETCCID),6); // query ICCID
+			
+			Net_SET(GETCREG,strlen((char*)GETCREG),8);
+			// Net_SET(SETBOUND,strlen((char*)SETBOUND)); //ÉèÖÃ²¨ÌØÂÊ115200
+			Net_SET(ONFFUPDATE,strlen((char*)ONFFUPDATE)); //¹Ø±Õ×Ô¶¯Éý¼¶
+			
+			Net_SET(ATHEART,strlen((char*)ATHEART));//Æô¶¯µÚ¶þÂ·µÄÐÄÌø°ü¹¦ÄÜ
+			Net_SET(ATCGA,strlen((char*)ATCGA)); 
+			Net_SET(ATCIPSTATUS,strlen((char*)ATCIPSTATUS),4); 
+			Net_SET(ATCIPMODE,strlen((char*)ATCIPMODE)); 
+			Net_SET(ATCSTT,strlen((char*)ATCSTT)); 
+			Net_SET(ATCIICR,strlen((char*)ATCIICR)); 
+			Net_SET(ATCIFSR,strlen((char*)ATCIFSR),2); 
+			// Net_SET(ATCHECK,strlen((char*)ATCHECK)); 
+			Net_SET(ATCIPSP,strlen((char*)ATCIPSP));  //¹Ø±Õ·¢ËÍÏìÓ¦¸ñÊ½
+		}
+		else if(g4GModel == MODEL_ZY)
+		{
+			Net_SET(GETHZIMEI,strlen((char*)GETHZIMEI),1); //²éÑ¯¿¨ºÅIMEI
+			Net_SET(GETCCID_ZY,strlen((char*)GETCCID_ZY),6); //ICCID
 		
-		Net_SET(ATHEART,strlen((char*)ATHEART));//Æô¶¯µÚ¶þÂ·µÄÐÄÌø°ü¹¦ÄÜ
-		Net_SET(ATCGA,strlen((char*)ATCGA)); 
-		Net_SET(ATCIPSTATUS,strlen((char*)ATCIPSTATUS),4); 
-		Net_SET(ATCIPMODE,strlen((char*)ATCIPMODE)); 
-		Net_SET(ATCSTT,strlen((char*)ATCSTT)); 
-		Net_SET(ATCIICR,strlen((char*)ATCIICR)); 
-		Net_SET(ATCIFSR,strlen((char*)ATCIFSR),2); 
-		Net_SET(ATCHECK,strlen((char*)ATCHECK)); 
-		Net_SET(ATCIPSP,strlen((char*)ATCIPSP));  //¹Ø±Õ·¢ËÍÏìÓ¦¸ñÊ½
+		}
 		
-	  gMqttCo.AIR780E_EstablishTCPConnection(ServerIP, 1883); 
+	  gMqttCo.AIR780E_EstablishTCPConnection(0, ServerIP, 1883); 
 		
 		
 		
@@ -1080,6 +1324,7 @@ void NetCo::CloseCheck(u8 * buf,u16 pos,u16 poslen)//¶ÏÏß¼ì²â
         u8 *pMQTT_close = NULL; 
         u8 *pHTTP_close = NULL; 
 		u8 *pTCP_close = NULL; 
+		u8 *pDisconn = NULL;
 		u16 postmp=0;
 		u16 poslentmp=0;
 	
@@ -1092,28 +1337,43 @@ void NetCo::CloseCheck(u8 * buf,u16 pos,u16 poslen)//¶ÏÏß¼ì²â
 	
 		postmp=pos;
 		poslentmp=poslen;
-	
-         pMQTT_close = find_substring_cyclic(buf,pos, Mqttclose,poslentmp);
-		 pHTTP_close = find_substring_cyclic(buf,pos, Httpclose,poslentmp);
-		 pTCP_close = find_substring_cyclic(buf,pos, Tcpclose,poslentmp);
+
+		if(g4GModel == MODEL_ZY)
+		{
+			u16 disconn_id=0;
+			pDisconn = find_substring_cyclic(buf,pos, "+MIPURC: \"disconn\",",poslentmp);
+			if(pDisconn != NULL)
+			{
+				parse_u16(pDisconn, &disconn_id, buf);
+				if(disconn_id==0) pMQTT_close = pDisconn;
+				else if(disconn_id==1) pHTTP_close = pDisconn;
+				else if(disconn_id==2) pTCP_close = pDisconn;
+			}
+		}
+		else if(g4GModel == MODEL_HZ)
+		{
+			 pMQTT_close = find_substring_cyclic(buf,pos, Mqttclose,poslentmp);
+			 pHTTP_close = find_substring_cyclic(buf,pos, Httpclose,poslentmp);
+			 pTCP_close = find_substring_cyclic(buf,pos, Tcpclose,poslentmp);
+		}
 		
         if(pMQTT_close != NULL) 
         {
                 MQTTNetstatus=0;
-                if(uartMqttRx.Poswrite+ strlen(Mqttclose)>=MQTT_REC_SIZE)
+                if(uartMqttRx.Poswrite+ strlen(CloseFlag)>=MQTT_REC_SIZE)
                 {
                         
                         reaminLength=MQTT_REC_SIZE-uartMqttRx.Poswrite;
-                        memcpy(uartMqttRx.MQTTRxbuf+uartMqttRx.Poswrite,Mqttclose ,reaminLength);
+                        memcpy(uartMqttRx.MQTTRxbuf+uartMqttRx.Poswrite,CloseFlag ,reaminLength);
                         uartMqttRx.Poswrite=0;
-                        newlength=strlen(Mqttclose)-reaminLength;
-                        memcpy(uartMqttRx.MQTTRxbuf, Mqttclose+reaminLength, newlength);
+                        newlength=strlen(CloseFlag)-reaminLength;
+                        memcpy(uartMqttRx.MQTTRxbuf, CloseFlag+reaminLength, newlength);
                         uartMqttRx.Poswrite+=newlength;
                 }
                 else
                 {
-                        memcpy(uartMqttRx.MQTTRxbuf+uartMqttRx.Poswrite,Mqttclose,strlen(Mqttclose));
-                        uartMqttRx.Poswrite+=strlen(Mqttclose);
+                        memcpy(uartMqttRx.MQTTRxbuf+uartMqttRx.Poswrite,CloseFlag,strlen(CloseFlag));
+                        uartMqttRx.Poswrite+=strlen(CloseFlag);
                 }
         
                 if(uartMqttRx.Poswrite<uartMqttRx.Posread)//×¢£º²»ÔÊÐí³öÏÖposwriteÖØÖÃ0ºó»¹´óÓÚposread,µ¼ÖÂ³öÏÖÍ·Î²Åö×²,Êý¾Ý´íÎ»£¨³öÏÖ¸ÃÇé¿öµÄ¿ÉÄÜÐÔ£ºÖ»Ð´²»¶Á£©
@@ -1131,8 +1391,9 @@ void NetCo::CloseCheck(u8 * buf,u16 pos,u16 poslen)//¶ÏÏß¼ì²â
         if(pHTTP_close != NULL) 
         {
 				HTTPNetstatus=0;
-				memcpy(uartHttpRx.HTTPRxbuf+uartHttpRx.Poswrite,Httpclose,strlen(Httpclose));
-				uartHttpRx.Poswrite+=strlen(Httpclose);
+				if(Uptry>=1) HttpNeedRelink=1; // Éý¼¶¹ý³ÌÖÐHTTP¶ÏÏß£¬Ö»±ê¼ÇÖØÁ¬ÇëÇó£¬Êµ¼ÊÁ¬½ÓÓÉHttpUpDeal·¢Æð
+				memcpy(uartHttpRx.HTTPRxbuf+uartHttpRx.Poswrite,CloseFlag,strlen(CloseFlag));
+				uartHttpRx.Poswrite+=strlen(CloseFlag);
 				uartHttpRx.Length=uartHttpRx.Poswrite-uartHttpRx.Posread;
 
         }
@@ -1140,18 +1401,37 @@ void NetCo::CloseCheck(u8 * buf,u16 pos,u16 poslen)//¶ÏÏß¼ì²â
 		 if(pTCP_close != NULL) 
         {
 				TCPNetstatus=0;
-				memcpy(uartTcpRx.TCPRxbuf+uartTcpRx.Poswrite,Tcpclose,strlen(Tcpclose));
-				uartTcpRx.Poswrite+=strlen(Tcpclose);
+				memcpy(uartTcpRx.TCPRxbuf+uartTcpRx.Poswrite,CloseFlag,strlen(CloseFlag));
+				uartTcpRx.Poswrite+=strlen(CloseFlag);
 				uartTcpRx.Length=uartTcpRx.Poswrite-uartTcpRx.Posread;
         }
-	
+
 		
 		while(1)
 		{
-			pMQTT_close = find_substring_cyclic(buf,postmp, Mqttclose,poslentmp);
-			 pHTTP_close = find_substring_cyclic(buf,postmp, Httpclose,poslentmp);
-			 pTCP_close = find_substring_cyclic(buf,postmp, Tcpclose,poslentmp);
-			
+			/*Ñ­»·¼ì²âÈ·±£¶ÏÏßCLOSEÃ»ÒÅÂ©*/
+			if(g4GModel == MODEL_ZY)
+			{
+				u16 disconn_id=0;
+				pMQTT_close = NULL;
+				pHTTP_close = NULL;
+				pTCP_close = NULL;
+				pDisconn = find_substring_cyclic(buf,postmp, "+MIPURC: \"disconn\",",poslentmp);
+				if(pDisconn != NULL)
+				{
+					parse_u16(pDisconn, &disconn_id, buf);
+					if(disconn_id==0) pMQTT_close = pDisconn;
+					else if(disconn_id==1) pHTTP_close = pDisconn;
+					else if(disconn_id==2) pTCP_close = pDisconn;
+				}
+			}
+			else if(g4GModel == MODEL_HZ)
+			{
+				pMQTT_close = find_substring_cyclic(buf,postmp, Mqttclose,poslentmp);
+				pHTTP_close = find_substring_cyclic(buf,postmp, Httpclose,poslentmp);
+				pTCP_close = find_substring_cyclic(buf,postmp, Tcpclose,poslentmp);
+			}
+		
 			if(pMQTT_close!=NULL)
 			{
 				if(pMQTT_close>(buf+postmp))
@@ -1240,32 +1520,45 @@ void NetCo::DealwithRecdata()
 		{
 			poslength=poswrite-posread;
 		}
-	
-	
-	
-	 // =====================  Step1£º²éÕÒÖ¡Í· +RECEIVE, =====================
-	 p_start = find_substring_cyclic(Uart4G_Rxbuf,posread, "+RECEIVE,",poslength);
-//	 p_error = find_substring_cyclic(Uart4G_Rxbuf,posread, "ERROR",poslength);
-	 if(p_start == NULL) 
+	 // =====================  Step1~3£º°´ÐÍºÅ²éÕÒÖ¡Í·²¢½âÎöÍ¨µÀºÅ/³¤¶È =====================
+	 if(g4GModel == MODEL_ZY)
 	 {
-		  CloseCheck(Uart4G_Rxbuf,posread,poslength);                //¶ÏÏß¼ì²â¿½±´
-		 
-		 
-		 return ; // ²»ÊÇTCPÊý¾Ý£¬Ö±½Ó½áÊø
+		 const char *zyHead = "+MIPURC: \"rtcp\",";
+		 p_start = find_substring_cyclic(Uart4G_Rxbuf,posread, zyHead,poslength);
+		 if(p_start == NULL)
+		 {
+			  CloseCheck(Uart4G_Rxbuf,posread,poslength);
+			  return;
+		 }
+		 pfind = p_start;
+		 pfind = parse_u16(pfind, &channel,Uart4G_Rxbuf);
+		 if(pfind == NULL) return;
+		 if (*pfind == ',') pfind++;
+		 if (pfind >= Uart4G_Rxbuf + USART_REC_SIZE) pfind = Uart4G_Rxbuf;
+		 pfind = parse_u16(pfind, &data_len,Uart4G_Rxbuf);
+		 if(pfind == NULL) return;
+		 if (*pfind == ',') pfind++;
+		 if (pfind >= Uart4G_Rxbuf + USART_REC_SIZE) pfind = Uart4G_Rxbuf;
+		 p_data = pfind;
 	 }
-	// =====================  Step2£ºÕÒµ½Ã°ºÅ : £¨´¿Êý¾Ý·Ö½çµã£©=====================
-            p_data = find_substring_cyclic( Uart4G_Rxbuf,posread+9, ":\r\n",poslength);
-            if(p_data == NULL) return; // ÎÞÃ°ºÅ£¬ÎÞÐ§Ö¡
-	
-	// =====================  Step3£º½âÎöÍ¨µÀºÅ + Êý¾Ý³¤¶È =====================
-            // ¸ñÊ½£º+RECEIVE,0,536:  ¡ú Ìø¹ý"+RECEIVE,"£¬È¡µÚ1¸öÊý×Ö=Í¨µÀ£¬µÚ2¸öÊý×Ö=³¤¶È
-			pfind=parse_u16(p_start, &channel,Uart4G_Rxbuf);
-			if (*pfind == ',') pfind++; // Ìø¹ý,
-			if (pfind >= Uart4G_Rxbuf + USART_REC_SIZE)
-			{
-				pfind = Uart4G_Rxbuf;
-			}
-			pfind=parse_u16(pfind, &data_len,Uart4G_Rxbuf);
+	 else
+	 {
+		 p_start = find_substring_cyclic(Uart4G_Rxbuf,posread, "+RECEIVE,",poslength);
+		 if(p_start == NULL)
+		 {
+			  CloseCheck(Uart4G_Rxbuf,posread,poslength);
+			  return;
+		 }
+		 p_data = find_substring_cyclic( Uart4G_Rxbuf,posread+9, ":\r\n",poslength);
+		 if(p_data == NULL) return;
+		 pfind=parse_u16(p_start, &channel,Uart4G_Rxbuf);
+		 if (*pfind == ',') pfind++; // Ìø¹ý,
+		 if (pfind >= Uart4G_Rxbuf + USART_REC_SIZE)
+		 {
+			 pfind = Uart4G_Rxbuf;
+		 }
+		 pfind=parse_u16(pfind, &data_len,Uart4G_Rxbuf);
+	 }
 			
 			
 			if(p_data<(Uart4G_Rxbuf+posread))//ËµÃ÷Ñ­»·»Ø¿ªÍ·ÁË
@@ -1274,7 +1567,7 @@ void NetCo::DealwithRecdata()
 			}
 			else
 			{
-					pstartlen=((u8*)p_data - (Uart4G_Rxbuf+posread));  //+RECEIVE£¬0£¬536 µÄ4GÇ°×º³¤¶È
+					pstartlen=((u8*)p_data - (Uart4G_Rxbuf+posread));  // 4GÇ°×º³¤¶È
 			}
 												
             // =====================  Step4£ººÏ·¨ÐÔÅÐ¶Ï£¨·ÀÖ¹Ô½½ç£©=====================
@@ -1399,7 +1692,7 @@ void NetCo::DealwithRecdata()
 void NetCo::ResetNet()
 {
 	
-	if(Upflag==1 &&uartQueue.uart4Gque.count==0)
+	if(Upflag==1 &&uartQueue.uart4Gque.count==0 && AtSet_Flag==0) //±£Ö¤·¢ËÍ×îºóÒ»Ö¡²¢³É¹¦ÏìÓ¦ÔÙÖØÆô£¬±ÜÃâ¶ªÊ§½ø¶È100
 	{
 		
 		Uart4Gtimeout=0;//¿ªÊ¼¼ÆÊ±
@@ -1428,7 +1721,7 @@ void NetCo::ResetNet()
 		
 			write_to_backup_sram(FILE_LENTH,(uint32_t *)&packNum,1);//Ð´ÈëÉý¼¶±ê
 
-		
+		Set_Reset4G; //Ó²¼þ¸´Î»
 		
 		SoftReset(); //ºóÐøÊ¹ÓÃ£ºÉý¼¶Íêºó¿ÉÖ±½ÓÖØÆô
 		
@@ -1539,21 +1832,64 @@ void Net4GTask()
 		pollCount=0;
 
 			
-			gpingflag=0;
-			posread=poswrite;
-			poslength=0;
-		
-			char *payload=	gMqttCo.generate_poll_response_json();
-			if(payload !=NULL)
+		// posread=poswrite;
+		// poslength=0;
+	
+		char ptrtopic[100];
+		char *payload=	gMqttCo.generate_poll_response_json();
+		if(payload !=NULL)
+		{
+			memset(ptrtopic,0,sizeof(ptrtopic));
+			sprintf(ptrtopic, "/sys/a1xZleLqoYT/%s/thing/event/property/post",Device_Code);	//ÊäÈëÉè±¸Î¨Ò»Âë
+			gMqttCo.MQTT_Publish(ptrtopic,payload);
+		}
+
+		if(gDeviceInfoReportFlag == 0 && gpingflag == 0)
+		{
+			char DeviceInfoPayload[96]={0};
+
+			if(gNetCo.IMEINUM[0] != '\0' && gNetCo.ICCIDNUM[0] != '\0')
 			{
-				char ptrtopic[100];
 				memset(ptrtopic,0,sizeof(ptrtopic));
-				sprintf(ptrtopic, "/sys/a1xZleLqoYT/%s/thing/event/property/post",Device_Code);	//ÊäÈëÉè±¸Î¨Ò»Âë
-				gMqttCo.MQTT_Publish(ptrtopic,payload);
-				
-				
+				sprintf(ptrtopic, "/sys/a1xZleLqoYT/%s/thing/event/property/post",Device_Code);
+				sprintf(DeviceInfoPayload, "{\"params\":{\"imei\":\"%.15s\",\"iccid\":\"%.20s\"}}", gNetCo.IMEINUM, gNetCo.ICCIDNUM);
+				if(gMqttCo.MQTT_Publish(ptrtopic,DeviceInfoPayload) == 0)
+				{
+					gDeviceInfoReportFlag = 1;
+				}
 			}
+		}
 		
+		
+	}
+
+	//MQTTÁ¬Ðø2·ÖÖÓÎ´Á¬½Ó£ºÖØÆô4G²¢ÖØÐÂ³õÊ¼»¯£»Éý¼¶ÖÐ±£Áô¶Ïµã£¬³õÊ¼»¯Íê³ÉºóÓÉHttpUpDealÐø´«
+	if(MqttConnFailCnt>=120)
+	{
+		u8 restbuf[]="MQTT¶ÏÏß³¬Ê±,ÖØÆô4GÄ£¿é";
+		MqttConnFailCnt=0;
+		gNetCo.Queue_Init(&uartQueue);//Çå¿Õ¶ÓÁÐ
+		Uart4Gtimeout=0;
+		while(UART4G.isSendComplete() == false)
+		{
+			if(Uart4Gtimeout==10) break;
+		}
+		Uart4Gtimeout=(-1);
+		UART4G.send((u8*)SETREST,strlen((char*)SETREST));//ÖØÆô4G
+		Printqueue(NULL,restbuf,strlen((char*)restbuf));
+		if(Uptry>=1)
+		{
+			HttpResumeAfterReset=1;
+			HttpNeedRelink=0;
+			HttpRelinking=0;
+		}
+		else
+		{
+			HttpResumeAfterReset=0;
+		}
+		Set_Reset4G;//Ó²¼þ¸´Î»
+		Netinit=0;//ÖØÐÂ³õÊ¼»¯
+		return;
 	}
 
 	
@@ -1602,6 +1938,16 @@ extern "C" void ReSetCnt4G(void)
 		{
 						PinCount++;
 						pollCount++;
+		}
+
+		//MQTTÎ´Á¬½ÓÁ¬Ðø¼ÆÊ±£ºÒÑÁ¬ÉÏ»ò4GÎ´³õÊ¼»¯Íê³ÉÊ±²»¼ÆÊ±²¢ÇåÁã£¬±£Ö¤Á¬ÉÏºóÖØÖÃ¡¢ÖØÆôºóÖØÐÂ¼ÆÊ±
+		if(MQTTNetstatus==1 || Netinit==0)
+		{
+			MqttConnFailCnt=0;
+		}
+		else if(MqttConnFailCnt<0xFFFF)
+		{
+			MqttConnFailCnt++;
 		}
 		
 		if(Uart4Gtimeout>=0)//´®¿Ú³¬Ê±·¢ËÍ

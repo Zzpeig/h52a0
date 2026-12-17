@@ -3,7 +3,7 @@
 
 //定义BSP中的公共属性
 
-#define OLED_LCD 0 //0使用LCD屏,1使用OLED屏
+#define OLED_LCD 1 //0使用LCD屏,1使用OLED屏
 
 
 #endif

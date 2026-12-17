@@ -581,6 +581,13 @@ uint8_t item4GMenu(Display *_display)//
 
 ////////////////////////////////////////////////////////4G参数设置菜单/////////////////////////////////////////////////////////////
 
+// 0=HZ, 1=ZY
+static const uint8_t *fourGModelListInner[] = {
+    (const uint8_t *)"HZ",
+    (const uint8_t *)"ZY",
+    NULL
+};
+static void *fourGModelList[] = { fourGModelListInner };
 uint8_t item4GParamSetMenu(Display *_display)
 {
    memset( ADDR8( DISPLAY_BUFF(0)),0,20);
@@ -588,11 +595,13 @@ uint8_t item4GParamSetMenu(Display *_display)
    DISPLAY_BUFF(0) = tcpenable;
    VALU32(DISPLAY_BUFF(5)) = *(u32*)&tcpconfig;
    VALU16(DISPLAY_BUFF(2)) = tcpport;
+   DISPLAY_BUFF(1) = g4GModel;
 
    p4GParamSetMenu = DISPLAY_ITEM_BUFF;
    DISPLAY_ITEM(p4GParamSetMenu, (uint8_t *)"TCP连接   %l",    OnOfflist,   ADDR8( DISPLAY_BUFF(0)),  MODIFI_PARA);
    DISPLAY_ITEM(NULL,             (uint8_t *)"IP: %D.%D.%D.%D", ADDR8( DISPLAY_BUFF(5)), NULL, SCREEN_TWO_BYTE|MODIFI_PARA);
    DISPLAY_ITEM(NULL,             (uint8_t *)"PORT号:   %G.0",  ADDR8( DISPLAY_BUFF(2)), NULL, SCREEN_TWO_BYTE|MODIFI_PARA);
+   DISPLAY_ITEM(NULL,             (uint8_t *)"4G型号:   %l",  fourGModelList, ADDR8( DISPLAY_BUFF(1)), MODIFI_PARA);
 
    DISPLAY_ITEM_END(NULL);
    return 0;
@@ -1524,7 +1533,7 @@ const uint8_t *paraSubNameTable[][4] = {
     /*130*/{(const uint8_t *)"采样2B有效值偏置", NULL, NULL, NULL},
     /*131*/{(const uint8_t *)"均充周期",         NULL, NULL, NULL},
     /*132*/{(const uint8_t *)"均充使能",         NULL, NULL, NULL},
-    /*133*/{NULL, NULL, NULL, NULL},
+    /*133*/{(const uint8_t *)"4G型号", NULL, NULL, NULL},
     /*134*/{(const uint8_t *)"厂家名称1",        NULL, NULL, NULL},
     /*135*/{(const uint8_t *)"厂家名称2",        NULL, NULL, NULL},
     /*136*/{(const uint8_t *)"厂家名称3",        NULL, NULL, NULL},

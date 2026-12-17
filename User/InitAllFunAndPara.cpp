@@ -70,6 +70,7 @@ void User_TcpParamsReload(void)
     if (parafat.getPara(NET_TCP_ENABLE, &val) == GET_PARA_OK) tcpenable = (uint8_t)val;
     if (parafat.getPara(NET_TCP_IP, &val) == GET_PARA_OK)     *(uint32_t*)tcpconfig = val;
     if (parafat.getPara(NET_TCP_PORT, &val) == GET_PARA_OK)   tcpport = (uint16_t)val;
+    if (parafat.getPara(NET_4G_MODEL, &val) == GET_PARA_OK) g4GModel = (uint8_t)val;
 }
 
 /* P2 依赖反转（2026-09-30）：TCP 数据分发包装，转发到本文件实现的 Common_Data_Process(&ch_4G, ...)。
@@ -903,6 +904,7 @@ parafat.increatePara(DO_BATT_DOWN_CH, PARAM_TYPE_4_BYTE, 1);
 parafat.increatePara(NET_TCP_ENABLE, PARAM_TYPE_4_BYTE, 0);
 parafat.increatePara(NET_TCP_IP,     PARAM_TYPE_4_BYTE, *(uint32_t*)tcpconfig);
 parafat.increatePara(NET_TCP_PORT,   PARAM_TYPE_4_BYTE, 37079);
+parafat.increatePara(NET_4G_MODEL, PARAM_TYPE_4_BYTE, MODEL_HZ);
 
 /* 本机网络参数（W5500 本机 IP/掩码/网关）+ SNMP 账户配置（trap 目标 IP / 账户使能）
    ID 139~149，2026-09-21 新增。出厂默认值沿用原硬编码值：

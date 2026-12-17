@@ -1,6 +1,6 @@
 #include "./BSP/MENUITEMCTRL/menuItemCtrl.h"
 #include "./BSP/MacroCtrDef.h"
-#include <string.h>   // strcpyã€strcat å‡½æ•°
+#include <string.h>   // strcpy¡¢strcat º¯Êı
 #include  "InitAllFunAndPara.h"
 #include "MenuActive.h"
 #include "./BSP/PARAFAT/Cparafat.h"
@@ -9,7 +9,7 @@
 #include "PbBatteryManager.h"
 #include "FunCallBacK.h"
 #include "MenuItem/MenuItem.h"
-#include "./BSP/KEY/key.h"   /* P2: password/passwordshow/adminPassWordï¼ˆextern æ”¶æ•›ï¼‰ */
+#include "./BSP/KEY/key.h"   /* P2: password/passwordshow/adminPassWord£¨extern ÊÕÁ²£© */
 #include "DoConfig.h"
 #include "./BSP/4G/4gNetWork.h"
 #include "./BSP/ParaLog/ParaLog.h"
@@ -22,13 +22,13 @@
 #include "ff.h"
 #include "UsbUpgrade.h"
 #include "AlarmConfig.h"
-#include "PowerDistribution/PowerDistributionUnit.h"   // gPdu[] / PDU å‚æ•°å¯¼å…¥é‡è½½
+#include "PowerDistribution/PowerDistributionUnit.h"   // gPdu[] / PDU ²ÎÊıµ¼ÈëÖØÔØ
 
-extern ParaFat parafatPdu;   // é…ç”µå•å…ƒå‚æ•° parafat å®ä¾‹ï¼ˆInitAllFunAndPara.cpp å®šä¹‰ï¼‰
+extern ParaFat parafatPdu;   // Åäµçµ¥Ôª²ÎÊı parafat ÊµÀı£¨InitAllFunAndPara.cpp ¶¨Òå£©
 
-#include "SnmpAcct.h"   /* P2: SNMP è´¦æˆ·/å›¢ä½“å­—/é‡è½½æ¥å£ï¼ˆåŸè£¸ extern "C" æ”¶æ•›è‡³æ­¤ï¼ŒæŠ¥å‘Š Â§4.2-2ï¼‰ */
+#include "SnmpAcct.h"   /* P2: SNMP ÕË»§/ÍÅÌå×Ö/ÖØÔØ½Ó¿Ú£¨Ô­Âã extern "C" ÊÕÁ²ÖÁ´Ë£¬±¨¸æ ¡ì4.2-2£© */
 
-// itemSysInfoMenu å®šä¹‰äº MenuItem.cppï¼ˆå«ä¸­æ–‡èœå•æ„é€ ï¼‰ï¼Œæ­¤å¤„å£°æ˜ä¾› ShowSysInfo è°ƒç”¨
+// itemSysInfoMenu ¶¨ÒåÓÚ MenuItem.cpp£¨º¬ÖĞÎÄ²Ëµ¥¹¹Ôì£©£¬´Ë´¦ÉùÃ÷¹© ShowSysInfo µ÷ÓÃ
 extern uint8_t itemSysInfoMenu(Display *_display);
 
 uint16_t dcvotage = 2000;
@@ -57,17 +57,17 @@ uint8_t PasswordPageEnter(Display *_display)
                    + (uint16_t)password[2] * 10U
                    + (uint16_t)password[3];
 
-    /* ç”¨æˆ·å¯†ç ç›´è¯»å‚æ•°é•œåƒï¼ˆID 59 PASS_WORD_FLASHï¼‰ï¼šU ç›˜å¯¼å…¥åç«‹å³ç”Ÿæ•ˆï¼Œæ— éœ€é‡å¯ã€‚
-       è¯»ä¸åˆ°è®°å½•æ—¶æ²¿ç”¨ç¼–è¯‘æœŸé»˜è®¤ 0x2FBDï¼ˆä¸ FlashParaInit å…œåº•ä¸€è‡´ï¼‰ã€‚
-       æ³¨æ„ getPara æŒ‰å‚æ•°ç±»å‹ memcpy 4 å­—èŠ‚ï¼Œç¼“å†²å¿…é¡»ä¸º 32 ä½ã€‚ */
+    /* ÓÃ»§ÃÜÂëÖ±¶Á²ÎÊı¾µÏñ£¨ID 59 PASS_WORD_FLASH£©£ºU ÅÌµ¼ÈëºóÁ¢¼´ÉúĞ§£¬ÎŞĞèÖØÆô¡£
+       ¶Á²»µ½¼ÇÂ¼Ê±ÑØÓÃ±àÒëÆÚÄ¬ÈÏ 0x2FBD£¨Óë FlashParaInit ¶µµ×Ò»ÖÂ£©¡£
+       ×¢Òâ getPara °´²ÎÊıÀàĞÍ memcpy 4 ×Ö½Ú£¬»º³å±ØĞëÎª 32 Î»¡£ */
     uint32_t savedPwd32 = 0x2FBD;
     parafat.getPara(PASS_WORD_FLASH, &savedPwd32);
     uint16_t savedPwd = (uint16_t)savedPwd32;
 
     if (input == adminPassWord) {
-        g_auth_level   = AUTH_ADMIN;    // ç®¡ç†å‘˜æ¿€æ´»
+        g_auth_level   = AUTH_ADMIN;    // ¹ÜÀíÔ±¼¤»î
     } else if (input == savedPwd) {
-        g_auth_level   = AUTH_USER;     // ç”¨æˆ·æ¿€æ´»ï¼ˆ30sè¶…æ—¶ï¼‰
+        g_auth_level   = AUTH_USER;     // ÓÃ»§¼¤»î£¨30s³¬Ê±£©
         g_last_key_tick = xTaskGetTickCount();
     }
     memset(password, 0, sizeof(password));
@@ -78,18 +78,18 @@ uint8_t PasswordPageEnter(Display *_display)
 }
 
 
-// ==================== è®°å½•æ¸…é™¤ï¼ˆæ“¦é™¤å¯¹åº” Flash åŒº + é‡ç½®è®°å½•æŒ‡é’ˆï¼‰====================
-// æƒé™ç”±èœå•è¿›å…¥å±‚ KeyEnterGateCb æ‹¦æˆªï¼›æ­¤å¤„å†åˆ¤ä¸€æ¬¡åŒä¿é™©ã€‚
-// äº¤äº’ï¼šç¡®è®¤é¡µ"æ˜¯/å¦"åˆ—è¡¨é»˜è®¤"å¦"ï¼Œé€‰"æ˜¯"æŒ‰ Enter æ‰æ‰§è¡Œï¼Œæ‰§è¡Œåç”±ç¡®è®¤é¡µå¤ä½ä¸º"å¦"ã€‚
+// ==================== ¼ÇÂ¼Çå³ı£¨²Á³ı¶ÔÓ¦ Flash Çø + ÖØÖÃ¼ÇÂ¼Ö¸Õë£©====================
+// È¨ÏŞÓÉ²Ëµ¥½øÈë²ã KeyEnterGateCb À¹½Ø£»´Ë´¦ÔÙÅĞÒ»´ÎË«±£ÏÕ¡£
+// ½»»¥£ºÈ·ÈÏÒ³"ÊÇ/·ñ"ÁĞ±íÄ¬ÈÏ"·ñ"£¬Ñ¡"ÊÇ"°´ Enter ²ÅÖ´ĞĞ£¬Ö´ĞĞºóÓÉÈ·ÈÏÒ³¸´Î»Îª"·ñ"¡£
 
 uint8_t ClearWarnLogActiv(Display *_display)
 {
     if (DISPLAY_ENTER_FLAG == 1) {
         extern uint8_t g_auth_level;
-        if (g_auth_level != AUTH_ADMIN) return 0;   // åŒä¿é™©
+        if (g_auth_level != AUTH_ADMIN) return 0;   // Ë«±£ÏÕ
         extern LogRecord warnLog;
         warnLog.ClearAll();
-        DISPLAY_BUFF(0) = 0;   // å¤ä½"æ˜¯/å¦"ä¸º"å¦"
+        DISPLAY_BUFF(0) = 0;   // ¸´Î»"ÊÇ/·ñ"Îª"·ñ"
     }
     DISPLAY_ENTER_FLAG = 0;
     return 0;
@@ -137,8 +137,8 @@ uint8_t ClearParaOpLogActiv(Display *_display)
 
 uint8_t ChangePwdPageEnter(Display *_display)
 {
-    /* åŒä¿é™©ï¼šä¿®æ”¹å¯†ç ä»…ç®¡ç†å‘˜å¯æ“ä½œï¼ˆè¿›å…¥å·²ç”± KeyEnterGateCb æ‹¦æˆªï¼Œ
-       æ­¤å¤„å†åˆ¤ä¸€æ¬¡ï¼Œä¸è®°å½•æ¸…é™¤ç³»åˆ—åŒæ¨¡å¼â€”â€”é˜²ç»•è¿‡å…¥å£æ ¡éªŒï¼‰ */
+    /* Ë«±£ÏÕ£ºĞŞ¸ÄÃÜÂë½ö¹ÜÀíÔ±¿É²Ù×÷£¨½øÈëÒÑÓÉ KeyEnterGateCb À¹½Ø£¬
+       ´Ë´¦ÔÙÅĞÒ»´Î£¬Óë¼ÇÂ¼Çå³ıÏµÁĞÍ¬Ä£Ê½¡ª¡ª·ÀÈÆ¹ıÈë¿ÚĞ£Ñé£© */
     extern uint8_t g_auth_level;
     if (g_auth_level != AUTH_ADMIN) return 0;
 
@@ -147,19 +147,19 @@ uint8_t ChangePwdPageEnter(Display *_display)
     if (DISPLAY_ENTER_FLAG != 1) return 0;
 	   DISPLAY_ENTER_FLAG = 0;
 
-    // æŠŠå½“å‰è¡Œè¾“å…¥çš„ 4 ä½æ•°å­—æ‰“åŒ…å­˜å…¥å¯¹åº”æ§½ä½
+    // °Ñµ±Ç°ĞĞÊäÈëµÄ 4 Î»Êı×Ö´ò°ü´æÈë¶ÔÓ¦²ÛÎ»
     uint16_t input = (uint16_t)password[0] * 1000U
                    + (uint16_t)password[1] * 100U
                    + (uint16_t)password[2] * 10U
                    + (uint16_t)password[3];
 
-    if (row == 1)       VALU16(DISPLAY_BUFF(2)) = input;   // ç¬¬ä¸€æ¬¡è¾“å…¥å­˜ BUFF(1)
-    else if (row == 2)  VALU16(DISPLAY_BUFF(4)) = input;   // ç¬¬äºŒæ¬¡è¾“å…¥å­˜ BUFF(2)
+    if (row == 1)       VALU16(DISPLAY_BUFF(2)) = input;   // µÚÒ»´ÎÊäÈë´æ BUFF(1)
+    else if (row == 2)  VALU16(DISPLAY_BUFF(4)) = input;   // µÚ¶ş´ÎÊäÈë´æ BUFF(2)
 
     memset(password, 0, sizeof(password));
    
 
-    // ä¸¤è¡Œéƒ½æœ‰å€¼ï¼ˆ!=0ï¼‰æ—¶è‡ªåŠ¨æ¯”å¯¹
+    // Á½ĞĞ¶¼ÓĞÖµ£¨!=0£©Ê±×Ô¶¯±È¶Ô
     uint16_t p1 = VALU16(DISPLAY_BUFF(2));
     uint16_t p2 = VALU16(DISPLAY_BUFF(4));
 
@@ -168,17 +168,17 @@ uint8_t ChangePwdPageEnter(Display *_display)
         if (p1 == p2 && p1 >= 1 && p1 <= 9999)
         {
 			parafat.setPara(PASS_WORD_FLASH, (uint32_t)p1);
-			parafat.commitDirtyParams();  // å¯†ç ç«‹å³å†™å…¥Flashï¼Œä¸å»¶æ—¶
-            DISPLAY_BUFF(0) = 2;   // ä¿®æ”¹æˆåŠŸ
+			parafat.commitDirtyParams();  // ÃÜÂëÁ¢¼´Ğ´ÈëFlash£¬²»ÑÓÊ±
+            DISPLAY_BUFF(0) = 2;   // ĞŞ¸Ä³É¹¦
         }
         else
         {
-            DISPLAY_BUFF(0) = 1;   // ä¸åŒ¹é…
+            DISPLAY_BUFF(0) = 1;   // ²»Æ¥Åä
         }
     }
     else
     {
-        DISPLAY_BUFF(0) = 0;       // å¾…ä¿®æ”¹
+        DISPLAY_BUFF(0) = 0;       // ´ıĞŞ¸Ä
     }
 
     return 0;
@@ -251,8 +251,8 @@ uint8_t **ShowTimeText(uint32_t date_time)
 			 DateTimeStruct dt;
 			 
 			 SecondsToDateTime_2000(date_time, &dt);
-	     // æœˆ/æ—¥/æ—¶/åˆ†/ç§’å¿…é¡»è¡¥é›¶ï¼šåŸæ¥çš„ %u ä¼šäº§å‡º "2023/12/20 3:17:2" è¿™ç§æ®‹ç¼ºæ—¶é—´ï¼Œ
-	     // å‘Šè­¦ trap æ–‡æœ¬ã€å‘Šè­¦æ—¥å¿—ã€ç•Œé¢æ˜¾ç¤ºéƒ½ä¼šå¸¦ç€å®ƒã€‚
+	     // ÔÂ/ÈÕ/Ê±/·Ö/Ãë±ØĞë²¹Áã£ºÔ­À´µÄ %u »á²ú³ö "2023/12/20 3:17:2" ÕâÖÖ²ĞÈ±Ê±¼ä£¬
+	     // ¸æ¾¯ trap ÎÄ±¾¡¢¸æ¾¯ÈÕÖ¾¡¢½çÃæÏÔÊ¾¶¼»á´ø×ÅËü¡£
 	     snprintf((char *)str,20,"%u/%02u/%02u %02u:%02u:%02u",
 			 dt.year,dt.month,dt.day,dt.hour,dt.minute,dt.second
 				 );
@@ -305,30 +305,30 @@ static inline bool isEditStatus(Display *_display) {
 
 uint8_t dcdcActiv(Display *_display)
 {
-	// é¦–é¡µç¬¬ä¸€è¡Œï¼šäº¤æµåœç”µä¼˜å…ˆæ˜¾ç¤º"åœç”µ"(workModList[6])ï¼›å¦åˆ™æ˜¾ç¤ºç”µæ± å·¥ä½œæ¨¡å¼
+	// Ê×Ò³µÚÒ»ĞĞ£º½»Á÷Í£µçÓÅÏÈÏÔÊ¾"Í£µç"(workModList[6])£»·ñÔòÏÔÊ¾µç³Ø¹¤×÷Ä£Ê½
     if (gmoduleAC != NULL && gmoduleAC->isAcStop == AC_STOP) {
-        DISPLAY_BUFF(0) = 6;   // åœç”µ
+        DISPLAY_BUFF(0) = 6;   // Í£µç
     } else {
-        uint8_t mode = GetDisplayBattStatus();   // é”™å³°æ”¾ç”µæ—¶è‡ªåŠ¨æ˜ å°„ TestStatusâ†’DisChargeStatus
+        uint8_t mode = GetDisplayBattStatus();   // ´í·å·ÅµçÊ±×Ô¶¯Ó³Éä TestStatus¡úDisChargeStatus
         DISPLAY_BUFF(0) = mode > 0 ? mode - 1 : 0;
     }
 	
-	// é”™å³°æ—¶æ®µå­çŠ¶æ€ â†’ é¦–é¡µç¬¬äºŒ %l (DISPLAY_BUFF(1) = pdisDisPlayData[1])
+	// ´í·åÊ±¶Î×Ó×´Ì¬ ¡ú Ê×Ò³µÚ¶ş %l (DISPLAY_BUFF(1) = pdisDisPlayData[1])
     if (gPeakShaving.IsEnabled()) {
-        DISPLAY_BUFF(1) = (uint8_t)(gPeakShaving.GetCurrentSlotState() + 1); // 1=ä½è°· 2=å¹³æ®µ 3=é«˜å³° 4=å°–å³°
+        DISPLAY_BUFF(1) = (uint8_t)(gPeakShaving.GetCurrentSlotState() + 1); // 1=µÍ¹È 2=Æ½¶Î 3=¸ß·å 4=¼â·å
     } else {
-        DISPLAY_BUFF(1) = 0; // æœªå¼€å¯ï¼Œç©ºç™½
+        DISPLAY_BUFF(1) = 0; // Î´¿ªÆô£¬¿Õ°×
     }
 	
-	// ç¬¬3ä¸ª%lï¼šé”™å³°æ—¶æ˜¾ç¤ºå……æ”¾ç”µçŠ¶æ€ï¼Œéé”™å³°ä¿æŒå‰Šå³°åŸé€»è¾‘
+	// µÚ3¸ö%l£º´í·åÊ±ÏÔÊ¾³ä·Åµç×´Ì¬£¬·Ç´í·å±£³ÖÏ÷·åÔ­Âß¼­
 	if (gPeakShaving.IsEnabled()) {
-	    DISPLAY_BUFF(2) = (uint8_t)(gPeakShaving.GetCurrentAction() + 2); // 2=å¾…æœº 3=å……ç”µ 4=æ”¾ç”µ
+	    DISPLAY_BUFF(2) = (uint8_t)(gPeakShaving.GetCurrentAction() + 2); // 2=´ı»ú 3=³äµç 4=·Åµç
 	} else {
-	    DISPLAY_BUFF(2) = shave; // å‰Šå³°
+	    DISPLAY_BUFF(2) = shave; // Ï÷·å
 	}
 	
 	DISPLAY_BUFF(3) = glimit;
-		DISPLAY_BUFF(4) = sleepFlag; // ä¼‘çœ 
+		DISPLAY_BUFF(4) = sleepFlag; // ĞİÃß
 	VALU16(DISPLAY_BUFF(5)) = gRecMange->totalModuleCurr+gPvMange->totalModuleCurr;
 	VALU16(DISPLAY_BUFF(7)) = gBatteryManager.GetBatSoc(0);
 	VALU16(DISPLAY_BUFF(9)) = gBatteryManager.GetBatSoc(1);
@@ -340,9 +340,9 @@ uint8_t dcdcActiv(Display *_display)
 
 uint8_t moduleActiv(Display *_display)
 {
-		// å°†ç¬¬ N ä¸ªè¿ç»­æ¨¡å—å·(DISPLAY_BUFF(0)=1,2..)ç¿»è¯‘ä¸º gRecData å®é™…æ•°ç»„ä¸‹æ ‡
-		// gRecData æŒ‰ç‰©ç†åœ°å€ç´¢å¼•(ä¸‹æ ‡=ç‰©ç†åœ°å€-1)ï¼Œç¨€ç–æ’åˆ—ï¼Œä¸èƒ½ç”¨ DISPLAY_BUFF(0)-1 ç›´æ¥æ˜ å°„
-		// moduleCommStatus bit i=1 è¡¨ç¤ºç‰©ç†åœ°å€ i+1 çš„æ¨¡å—åœ¨çº¿
+		// ½«µÚ N ¸öÁ¬ĞøÄ£¿éºÅ(DISPLAY_BUFF(0)=1,2..)·­ÒëÎª gRecData Êµ¼ÊÊı×éÏÂ±ê
+		// gRecData °´ÎïÀíµØÖ·Ë÷Òı(ÏÂ±ê=ÎïÀíµØÖ·-1)£¬Ï¡ÊèÅÅÁĞ£¬²»ÄÜÓÃ DISPLAY_BUFF(0)-1 Ö±½ÓÓ³Éä
+		// moduleCommStatus bit i=1 ±íÊ¾ÎïÀíµØÖ· i+1 µÄÄ£¿éÔÚÏß
 		uint8_t u8Ch = MODULE_NUM;
 		uint8_t cnt  = 0;
 		if(DISPLAY_BUFF(0) > 0)
@@ -361,9 +361,9 @@ uint8_t moduleActiv(Display *_display)
 			}
 		}
 
-		 DISPLAY_BUFF(1) = gRecMange->moduleCount;//è·å–æ¨¡å—æ•°é‡;
+		 DISPLAY_BUFF(1) = gRecMange->moduleCount;//»ñÈ¡Ä£¿éÊıÁ¿;
 
-		if(!isEditStatus(_display))//éç¼–è¾‘çŠ¶æ€æ—¶åˆ·æ–°æ•°æ®
+		if(!isEditStatus(_display))//·Ç±à¼­×´Ì¬Ê±Ë¢ĞÂÊı¾İ
 	{
 		if(u8Ch < MODULE_NUM && DISPLAY_BUFF(0) > 0)
 		{
@@ -371,24 +371,24 @@ uint8_t moduleActiv(Display *_display)
 		}
 	}
 
-			  if(DISPLAY_BUFF(0) != DISPLAY_BUFF(19)){//é¡µé¢ä¸ä¸€æ ·æ—¶åˆ·æ–°ä¸€æ¬¡
+			  if(DISPLAY_BUFF(0) != DISPLAY_BUFF(19)){//Ò³Ãæ²»Ò»ÑùÊ±Ë¢ĞÂÒ»´Î
 				  if (DISPLAY_BUFF(19) != 0) {
 						 SendCmdData cmdData;
 
-						 cmdData.addr = DISPLAY_BUFF(19);//ä¸Šä¸€ä¸ªæ¨¡å—çš„åœ°å€
+						 cmdData.addr = DISPLAY_BUFF(19);//ÉÏÒ»¸öÄ£¿éµÄµØÖ·
 						 cmdData.modueType = ACDC;
 						 cmdData.cmdType = SET_LED_FLASH;
-						 cmdData.data = 0;//å¸¸äº®
+						 cmdData.data = 0;//³£ÁÁ
             xQueueSend(xCanCmdQueue, &cmdData, 0);
         }
 
 				 if (DISPLAY_BUFF(0) != 0) {
 						 SendCmdData cmdData;
 
-						 cmdData.addr = (u8Ch < MODULE_NUM) ? (u8Ch + 1) : 0;//å½“å‰æ¨¡å—ç‰©ç†åœ°å€
+						 cmdData.addr = (u8Ch < MODULE_NUM) ? (u8Ch + 1) : 0;//µ±Ç°Ä£¿éÎïÀíµØÖ·
 						 cmdData.modueType = ACDC;
 						 cmdData.cmdType = SET_LED_FLASH;
-						 cmdData.data = 2;//1Hz é—ªçƒ
+						 cmdData.data = 2;//1Hz ÉÁË¸
             xQueueSend(xCanCmdQueue, &cmdData, 0);
         }
 			 DISPLAY_BUFF(19) = DISPLAY_BUFF(0);
@@ -402,7 +402,7 @@ uint8_t moduleActiv(Display *_display)
 		VALU16( DISPLAY_BUFF(10)) = gRecData[u8Ch]._Ii;
 		VALU16( DISPLAY_BUFF(12)) = gRecData[u8Ch]._Temp;
 
-		DISPLAY_BUFF(16) = gRecData[u8Ch]._phyaddr;  // ç›¸ä½ 0=æ— ,1=A,2=B,3=C
+		DISPLAY_BUFF(16) = gRecData[u8Ch]._phyaddr;  // ÏàÎ» 0=ÎŞ,1=A,2=B,3=C
 
 		VALU16( DISPLAY_BUFF(20)) = gRecData[u8Ch]._getV;
 		VALU16( DISPLAY_BUFF(22)) = gRecData[u8Ch]._getlimitI;
@@ -411,13 +411,13 @@ uint8_t moduleActiv(Display *_display)
 
 		if( (warn_status & MODULE_FAULT) != 0 )
 		{
-				DISPLAY_BUFF(2) = 2;//æ•…éšœ
+				DISPLAY_BUFF(2) = 2;//¹ÊÕÏ
 		}
 		else if( (warn_status & LIMIT_I_MODE) != 0)
 		{
-				DISPLAY_BUFF(2) = 0;//é™æµ
+				DISPLAY_BUFF(2) = 0;//ÏŞÁ÷
 		}else{
-				DISPLAY_BUFF(2) = 1;//æ­£å¸¸
+				DISPLAY_BUFF(2) = 1;//Õı³£
 		}
 
 		DISPLAY_BUFF(3) = gRecData[u8Ch]._onoff;
@@ -432,7 +432,7 @@ uint8_t moduleActiv(Display *_display)
 		if(u8Ch < MODULE_NUM)
 		{
 			gRecData[u8Ch]._setonff = DISPLAY_BUFF(14);
-			gRecMange->onoffSrcBitmap &= ~(1u << u8Ch);  // ç”¨æˆ·ä¸»åŠ¨ â†’ bit æ¸…é›¶
+			gRecMange->onoffSrcBitmap &= ~(1u << u8Ch);  // ÓÃ»§Ö÷¶¯ ¡ú bit ÇåÁã
 			DISPLAY_ENTER_FLAG=0;
 		}
 	}
@@ -445,9 +445,9 @@ uint8_t moduleActiv(Display *_display)
 
 uint8_t modulePVActiv(Display *_display)
 {
-		// å°†ç¬¬ N ä¸ªè¿ç»­æ¨¡å—å·(DISPLAY_BUFF(0)=1,2..)ç¿»è¯‘ä¸º gPvData å®é™…æ•°ç»„ä¸‹æ ‡
-		// gPvData æŒ‰ç‰©ç†åœ°å€ç´¢å¼•(ä¸‹æ ‡=ç‰©ç†åœ°å€-1)ï¼Œç¨€ç–æ’åˆ—ï¼Œä¸èƒ½ç”¨ DISPLAY_BUFF(0)-1 ç›´æ¥æ˜ å°„
-		// moduleCommStatus bit i=1 è¡¨ç¤ºç‰©ç†åœ°å€ i+1 çš„æ¨¡å—åœ¨çº¿
+		// ½«µÚ N ¸öÁ¬ĞøÄ£¿éºÅ(DISPLAY_BUFF(0)=1,2..)·­ÒëÎª gPvData Êµ¼ÊÊı×éÏÂ±ê
+		// gPvData °´ÎïÀíµØÖ·Ë÷Òı(ÏÂ±ê=ÎïÀíµØÖ·-1)£¬Ï¡ÊèÅÅÁĞ£¬²»ÄÜÓÃ DISPLAY_BUFF(0)-1 Ö±½ÓÓ³Éä
+		// moduleCommStatus bit i=1 ±íÊ¾ÎïÀíµØÖ· i+1 µÄÄ£¿éÔÚÏß
 		uint8_t u8Ch = MODULE_NUM;
 		uint8_t cnt  = 0;
 		if(DISPLAY_BUFF(0) > 0)
@@ -466,9 +466,9 @@ uint8_t modulePVActiv(Display *_display)
 			}
 		}
 
-		DISPLAY_BUFF(1) = gPvMange->moduleCount; // è·å–æ¨¡å—æ•°é‡
+		DISPLAY_BUFF(1) = gPvMange->moduleCount; // »ñÈ¡Ä£¿éÊıÁ¿
 
-		if(!isEditStatus(_display)) // éç¼–è¾‘çŠ¶æ€æ—¶åˆ·æ–°æ•°æ®
+		if(!isEditStatus(_display)) // ·Ç±à¼­×´Ì¬Ê±Ë¢ĞÂÊı¾İ
 	{
 		if(u8Ch < MODULE_NUM && DISPLAY_BUFF(0) > 0)
 		{
@@ -476,26 +476,26 @@ uint8_t modulePVActiv(Display *_display)
 		}
 	}
 
-		// é¡µé¢ä¸ä¸€æ ·æ—¶åˆ·æ–°ä¸€æ¬¡ LED é—ªçƒ
+		// Ò³Ãæ²»Ò»ÑùÊ±Ë¢ĞÂÒ»´Î LED ÉÁË¸
 	if(DISPLAY_BUFF(0) != DISPLAY_BUFF(19))
 	{
 		if (DISPLAY_BUFF(19) != 0) {
 			SendCmdData cmdData;
 
-				cmdData.addr = DISPLAY_BUFF(19); // ä¸Šä¸€ä¸ªæ¨¡å—çš„åœ°å€
+				cmdData.addr = DISPLAY_BUFF(19); // ÉÏÒ»¸öÄ£¿éµÄµØÖ·
 			cmdData.modueType = PVDC;
 			cmdData.cmdType = SET_LED_FLASH;
-				cmdData.data = 0; // å¸¸äº®
+				cmdData.data = 0; // ³£ÁÁ
 			xQueueSend(xCanCmdQueue, &cmdData, 0);
 		}
 
 		if (DISPLAY_BUFF(0) != 0) {
 			SendCmdData cmdData;
 
-				cmdData.addr = (u8Ch < MODULE_NUM) ? (u8Ch + 1) : 0; // å½“å‰æ¨¡å—ç‰©ç†åœ°å€
+				cmdData.addr = (u8Ch < MODULE_NUM) ? (u8Ch + 1) : 0; // µ±Ç°Ä£¿éÎïÀíµØÖ·
 			cmdData.modueType = PVDC;
 			cmdData.cmdType = SET_LED_FLASH;
-				cmdData.data = 2; // 1Hz é—ªçƒ
+				cmdData.data = 2; // 1Hz ÉÁË¸
 			xQueueSend(xCanCmdQueue, &cmdData, 0);
 		}
 
@@ -517,13 +517,13 @@ uint8_t modulePVActiv(Display *_display)
 
 		if( (warn_status & MODULE_FAULT) != 0 )
 		{
-				DISPLAY_BUFF(2) = 2; // æ•…éšœ
+				DISPLAY_BUFF(2) = 2; // ¹ÊÕÏ
 		}
 		else if( (warn_status & LIMIT_I_MODE) != 0)
 		{
-				DISPLAY_BUFF(2) = 0; // é™æµ
+				DISPLAY_BUFF(2) = 0; // ÏŞÁ÷
 		}else{
-				DISPLAY_BUFF(2) = 1; // æ­£å¸¸
+				DISPLAY_BUFF(2) = 1; // Õı³£
 		}
 
 		DISPLAY_BUFF(3) = gPvData[u8Ch]._onoff;
@@ -538,7 +538,7 @@ uint8_t modulePVActiv(Display *_display)
 		if(u8Ch < MODULE_NUM)
 		{
 			gPvData[u8Ch]._setonff = DISPLAY_BUFF(14);
-			gPvMange->onoffSrcBitmap &= ~(1u << u8Ch);   // ç”¨æˆ·ä¸»åŠ¨ â†’ bit æ¸…é›¶
+			gPvMange->onoffSrcBitmap &= ~(1u << u8Ch);   // ÓÃ»§Ö÷¶¯ ¡ú bit ÇåÁã
 			DISPLAY_ENTER_FLAG=0;
 		}
 	}
@@ -548,7 +548,7 @@ uint8_t modulePVActiv(Display *_display)
 }
 
 
-uint8_t calibrationFunc(Display *_display)      //æ ¡å‡†
+uint8_t calibrationFunc(Display *_display)      //Ğ£×¼
 {
 	  Rn8209d *prn8209d;
 	  uint8_t event;
@@ -578,7 +578,7 @@ uint8_t calibrationFunc(Display *_display)      //æ ¡å‡†
 			                    
 
 			                       if( prn8209d != NULL ){
-																	  prn8209d->m_lp = (float)VALU16( DISPLAY_BUFF(2) )/100;//è®¾ç½®æ ¡å‡†ä½ç‚¹
+																	  prn8209d->m_lp = (float)VALU16( DISPLAY_BUFF(2) )/100;//ÉèÖÃĞ£×¼µÍµã
 														 }
 			 
 			                        DISPLAY_ENTER_FLAG=0;
@@ -586,7 +586,7 @@ uint8_t calibrationFunc(Display *_display)      //æ ¡å‡†
 			else if(GetItemLine( _display,ADDR8( DISPLAY_BUFF(4) ) ) ){
 			                        
 			                       if( prn8209d != NULL ){
-																	  prn8209d->m_hp = (float)VALU16( DISPLAY_BUFF(4) )/100;//è®¾ç½®æ ¡å‡†é«˜ç‚¹
+																	  prn8209d->m_hp = (float)VALU16( DISPLAY_BUFF(4) )/100;//ÉèÖÃĞ£×¼¸ßµã
 														 }
 														 
 			                         DISPLAY_ENTER_FLAG=0;
@@ -597,17 +597,17 @@ uint8_t calibrationFunc(Display *_display)      //æ ¡å‡†
 																	
 																	switch ( DISPLAY_BUFF(1) ){
 																		
-																			case 0:  xEventGroupSetBits(xUartEventGroup, event); //äº‹ä»¶è§¦å‘
+																			case 0:  xEventGroupSetBits(xUartEventGroup, event); //ÊÂ¼ş´¥·¢
 																		         DISPLAY_BUFF(1) += 1;
 																		         break;
 																		case 1:  prn8209d->key_set_OK = 1;
-																			         DISPLAY_BUFF(1) += 1;//ç”µæµé€šé“ç¡®è®¤ç”µæµæ–¹å‘
+																			         DISPLAY_BUFF(1) += 1;//µçÁ÷Í¨µÀÈ·ÈÏµçÁ÷·½Ïò
 																		         break;
 																		case 2:  prn8209d->key_set_OK = 1;
-																			         DISPLAY_BUFF(1) += 1;//ç¡®è®¤ä½ç‚¹
+																			         DISPLAY_BUFF(1) += 1;//È·ÈÏµÍµã
 																		         break;
 																		case 3:  prn8209d->key_set_OK = 1;
-																			         DISPLAY_BUFF(1) += 1;//ç¡®è®¤é«˜ç‚¹
+																			         DISPLAY_BUFF(1) += 1;//È·ÈÏ¸ßµã
 																		         break;
 																		default: DISPLAY_BUFF(1) = 0;
 																		         break;
@@ -621,8 +621,8 @@ uint8_t calibrationFunc(Display *_display)      //æ ¡å‡†
 			
 }
 
-// ==================== æ–°æ ¡å‡†èœå•å¤„ç†ï¼ˆç¡¬ä»¶ç½®é›¶ + å•ç‚¹å¢ç›Šï¼‰ ====================
-// 6é¡¹æ˜ å°„ï¼š0=1-Aç”µæµ 1=1-Bç”µæµ 2=1-ç”µå‹ 3=2-Aç”µæµ 4=2-Bç”µæµ 5=2-ç”µå‹
+// ==================== ĞÂĞ£×¼²Ëµ¥´¦Àí£¨Ó²¼şÖÃÁã + µ¥µãÔöÒæ£© ====================
+// 6ÏîÓ³Éä£º0=1-AµçÁ÷ 1=1-BµçÁ÷ 2=1-µçÑ¹ 3=2-AµçÁ÷ 4=2-BµçÁ÷ 5=2-µçÑ¹
 
 static void getNewCalibTarget(uint8_t idx, Rn8209d **prn, uint8_t *ch)
 {
@@ -638,7 +638,7 @@ uint8_t newCalibActive(Display *_display)
 {
     if (_display == NULL) return 0;
 
-    // ç½®é›¶æ ¡å‡†å¼‚æ­¥çŠ¶æ€æœºï¼š0=ç©ºé—²  1=æ ¡å‡†ä¸­ï¼ˆå±å¹•æ˜¾ç¤º"æ ¡å‡†ä¸­"ï¼‰  è§¦å‘åæœ¬å¸§å…ˆæ˜¾ç¤ºå†ä¸‹å¸§æ‰§è¡Œ
+    // ÖÃÁãĞ£×¼Òì²½×´Ì¬»ú£º0=¿ÕÏĞ  1=Ğ£×¼ÖĞ£¨ÆÁÄ»ÏÔÊ¾"Ğ£×¼ÖĞ"£©  ´¥·¢ºó±¾Ö¡ÏÈÏÔÊ¾ÔÙÏÂÖ¡Ö´ĞĞ
     static uint8_t  g_calibZeroBusy = 0;
     static uint8_t  g_calibZeroCh   = 0;
     static Rn8209d *g_calibZeroPrn  = NULL;
@@ -650,7 +650,7 @@ uint8_t newCalibActive(Display *_display)
     uint8_t  ch  = RN8209_CH_A;
     getNewCalibTarget(idx, &prn, &ch);
 
-    // ç¬¬2è¡Œï¼ˆå½“å‰å€¼ï¼‰ï¼šå®æ—¶æ˜¾ç¤ºç½®é›¶åŠæ ¡å‡†åçš„æœ€ç»ˆç»“æœï¼ˆÃ—100ï¼Œ2ä½å°æ•°ï¼‰
+    // µÚ2ĞĞ£¨µ±Ç°Öµ£©£ºÊµÊ±ÏÔÊ¾ÖÃÁã¼°Ğ£×¼ºóµÄ×îÖÕ½á¹û£¨¡Á100£¬2Î»Ğ¡Êı£©
     if (prn != NULL) {
         float val = 0.0f;
         if (ch == RN8209_CH_A)      val = prn->readDcCurrent_a();
@@ -661,33 +661,33 @@ uint8_t newCalibActive(Display *_display)
         VALU16(DISPLAY_BUFF(2)) = 0;
     }
 
-    // æ ¡å‡†è¿›è¡Œä¸­ï¼šæ‰§è¡Œé˜»å¡å¼ calibZeroï¼ˆçº¦æ•°ç§’ï¼ŒæœŸé—´å±å¹•åœåœ¨"æ ¡å‡†ä¸­"ï¼‰ï¼Œå®Œæˆåæ¢å¤"å…³é—­"
+    // Ğ£×¼½øĞĞÖĞ£ºÖ´ĞĞ×èÈûÊ½ calibZero£¨Ô¼ÊıÃë£¬ÆÚ¼äÆÁÄ»Í£ÔÚ"Ğ£×¼ÖĞ"£©£¬Íê³Éºó»Ö¸´"¹Ø±Õ"
     if (g_calibZeroBusy) {
         if (g_calibZeroPrn != NULL) {
             g_calibZeroPrn->calibZero(g_calibZeroCh);
         }
         g_calibZeroBusy = 0;
-        DISPLAY_BUFF(4) = 2;   // æ¢å¤"å…³é—­"
+        DISPLAY_BUFF(4) = 2;   // »Ö¸´"¹Ø±Õ"
         DISPLAY_ENTER_FLAG = 0;
         return 0;
     }
 
-    // ç¬¬3è¡Œï¼ˆç½®é›¶ï¼‰ï¼šåˆ—è¡¨ {å¼€å¯=0, æ ¡å‡†ä¸­=1, å…³é—­=2}
-    // é€‰"å¼€å¯"(DISPLAY_BUFF(4)==0)å¹¶ Enter â†’ è¿›å…¥æ ¡å‡†ä¸­çŠ¶æ€ï¼Œæœ¬å¸§å…ˆæ˜¾ç¤º"æ ¡å‡†ä¸­"å†è¿”å›ï¼Œä¸‹å¸§æ‰§è¡Œæ ¡å‡†
+    // µÚ3ĞĞ£¨ÖÃÁã£©£ºÁĞ±í {¿ªÆô=0, Ğ£×¼ÖĞ=1, ¹Ø±Õ=2}
+    // Ñ¡"¿ªÆô"(DISPLAY_BUFF(4)==0)²¢ Enter ¡ú ½øÈëĞ£×¼ÖĞ×´Ì¬£¬±¾Ö¡ÏÈÏÔÊ¾"Ğ£×¼ÖĞ"ÔÙ·µ»Ø£¬ÏÂÖ¡Ö´ĞĞĞ£×¼
     if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(4)))) {
         if (DISPLAY_BUFF(4) == 0 && prn != NULL) {
             g_calibZeroBusy = 1;
             g_calibZeroCh   = ch;
             g_calibZeroPrn  = prn;
-            DISPLAY_BUFF(4) = 1;   // æ ¡å‡†ä¸­
+            DISPLAY_BUFF(4) = 1;   // Ğ£×¼ÖĞ
             DISPLAY_ENTER_FLAG = 0;
-            return 0;              // æœ¬å¸§æ¸²æŸ“"æ ¡å‡†ä¸­"ï¼Œä¸‹å¸§æ‰§è¡Œ calibZero
+            return 0;              // ±¾Ö¡äÖÈ¾"Ğ£×¼ÖĞ"£¬ÏÂÖ¡Ö´ĞĞ calibZero
         }
-        DISPLAY_BUFF(4) = 2;   // æ¢å¤é»˜è®¤"å…³é—­"
+        DISPLAY_BUFF(4) = 2;   // »Ö¸´Ä¬ÈÏ"¹Ø±Õ"
         DISPLAY_ENTER_FLAG = 0;
     }
 
-    // ç¬¬4è¡Œï¼ˆæ ¡å‡†å€¼ï¼‰ï¼šè¾“å…¥æ ‡å‡†æºå€¼ Enter â†’ å•ç‚¹å¢ç›Šæ ¡å‡†
+    // µÚ4ĞĞ£¨Ğ£×¼Öµ£©£ºÊäÈë±ê×¼Ô´Öµ Enter ¡ú µ¥µãÔöÒæĞ£×¼
     if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(6)))) {
         if (prn != NULL) {
             float std_val = (float)(int16_t)VALU16(DISPLAY_BUFF(6)) / 100.0f;
@@ -696,20 +696,20 @@ uint8_t newCalibActive(Display *_display)
         DISPLAY_ENTER_FLAG = 0;
     }
 
-    // ç¬¬5è¡Œï¼ˆé›¶ç‚¹åå·®ï¼‰ï¼šæŒ‰å½“å‰ç”µæµæ–¹å‘æ˜¾ç¤º ia_zero/ina_zero æˆ– ib_zero/inb_zeroï¼›ç”µå‹æ˜¾ç¤º u_zero
-    // é€‰ä¸­è¯¥è¡Œï¼ˆå«ç¼–è¾‘æ€ï¼‰æ—¶æŠŠå±å¹•ç¼–è¾‘å€¼å®æ—¶å†™å› calib_paramï¼Œä½¿å®æ—¶ç”µæµå€¼ï¼ˆç¬¬2è¡Œï¼‰éšé›¶ç‚¹åå·®å³æ—¶å˜åŒ–ï¼›
-    // æŒ‰ Enter æ‰æŒä¹…åŒ–åˆ° Flashï¼›è‹¥è¿›å…¥ç¼–è¾‘åæœªæŒ‰ Enter å³é€€å‡ºï¼Œåˆ™æ¢å¤è¿›å…¥ç¼–è¾‘å‰çš„åˆå§‹å€¼ã€‚
+    // µÚ5ĞĞ£¨ÁãµãÆ«²î£©£º°´µ±Ç°µçÁ÷·½ÏòÏÔÊ¾ ia_zero/ina_zero »ò ib_zero/inb_zero£»µçÑ¹ÏÔÊ¾ u_zero
+    // Ñ¡ÖĞ¸ÃĞĞ£¨º¬±à¼­Ì¬£©Ê±°ÑÆÁÄ»±à¼­ÖµÊµÊ±Ğ´»Ø calib_param£¬Ê¹ÊµÊ±µçÁ÷Öµ£¨µÚ2ĞĞ£©ËæÁãµãÆ«²î¼´Ê±±ä»¯£»
+    // °´ Enter ²Å³Ö¾Ã»¯µ½ Flash£»Èô½øÈë±à¼­ºóÎ´°´ Enter ¼´ÍË³ö£¬Ôò»Ö¸´½øÈë±à¼­Ç°µÄ³õÊ¼Öµ¡£
 		uint8_t selLine8 = (prn != NULL && GetItemLineNoEnter(_display, ADDR8(DISPLAY_BUFF(8)))) ? 1 : 0;
 		
 		if(selLine8)
     {
-        static int32_t g_zeroBak = 0;      // è¿›å…¥ç¼–è¾‘å‰çš„é›¶ç‚¹å¿«ç…§
-        static int8_t  g_zeroSign = 0;     // è¿›å…¥ç¼–è¾‘æ—¶é”å®šçš„æ–¹å‘ï¼ˆé¿å…ç¼–è¾‘æœŸé—´æ–¹å‘ç¿»è½¬å†™é”™å­—æ®µï¼‰
-        static uint8_t g_zeroEditing = 0;  // 1=å·²è¿›å…¥ç¼–è¾‘ä¸”å°šæœªä¿å­˜
+        static int32_t g_zeroBak = 0;      // ½øÈë±à¼­Ç°µÄÁãµã¿ìÕÕ
+        static int8_t  g_zeroSign = 0;     // ½øÈë±à¼­Ê±Ëø¶¨µÄ·½Ïò£¨±ÜÃâ±à¼­ÆÚ¼ä·½Ïò·­×ªĞ´´í×Ö¶Î£©
+        static uint8_t g_zeroEditing = 0;  // 1=ÒÑ½øÈë±à¼­ÇÒÉĞÎ´±£´æ
        
 
         if (prn != NULL && IS_EDIT_STATUS ) {
-            // ç¼–è¾‘æ€ï¼šè¿›å…¥ç¬é—´é”å®šæ–¹å‘ã€ä¿å­˜åˆå§‹å€¼å¿«ç…§ï¼Œä¹‹åå…¨ç¨‹ç”¨é”å®šæ–¹å‘å†™å›ï¼Œé¿å…ç¿»è½¬é”™ä½
+            // ±à¼­Ì¬£º½øÈëË²¼äËø¶¨·½Ïò¡¢±£´æ³õÊ¼Öµ¿ìÕÕ£¬Ö®ºóÈ«³ÌÓÃËø¶¨·½ÏòĞ´»Ø£¬±ÜÃâ·­×ª´íÎ»
             if (!g_zeroEditing) {
                 g_zeroSign = (ch == RN8209_CH_U) ? 0 : prn->getCurrentSigned(ch);
                 g_zeroBak = prn->getZero(ch, g_zeroSign);
@@ -720,10 +720,10 @@ uint8_t newCalibActive(Display *_display)
             else if (ch == RN8209_CH_B) prn->applyZero(RN8209_CH_B, g_zeroSign, newZero);
             else if (ch == RN8209_CH_U) prn->applyZero(RN8209_CH_U, 0, newZero);
         } else {
-            // é€€å‡ºç¼–è¾‘æ€çš„æœ¬å¸§ï¼šæŒ‰ Enter ç¡®è®¤(genterflag=1) â†’ æŒä¹…åŒ–ï¼›å¦åˆ™(å¦‚ Esc) â†’ æ¢å¤è¿›å…¥ç¼–è¾‘å‰çš„åˆå§‹å€¼
+            // ÍË³ö±à¼­Ì¬µÄ±¾Ö¡£º°´ Enter È·ÈÏ(genterflag=1) ¡ú ³Ö¾Ã»¯£»·ñÔò(Èç Esc) ¡ú »Ö¸´½øÈë±à¼­Ç°µÄ³õÊ¼Öµ
             if (prn != NULL && g_zeroEditing) {
                 if (DISPLAY_ENTER_FLAG == 1) {
-                    prn->saveCalibParam();   // calib_param å·²æ˜¯ç¼–è¾‘æœŸé—´æœ€åä¸€å¸§å®æ—¶é¢„è§ˆå†™å…¥çš„å€¼
+                    prn->saveCalibParam();   // calib_param ÒÑÊÇ±à¼­ÆÚ¼ä×îºóÒ»Ö¡ÊµÊ±Ô¤ÀÀĞ´ÈëµÄÖµ
                 } else {
                     if (ch == RN8209_CH_A)      prn->applyZero(RN8209_CH_A, g_zeroSign, g_zeroBak);
                     else if (ch == RN8209_CH_B) prn->applyZero(RN8209_CH_B, g_zeroSign, g_zeroBak);
@@ -737,7 +737,7 @@ uint8_t newCalibActive(Display *_display)
 				
     }
 		
-		   // éç¼–è¾‘æ€åˆ·æ–°æ˜¾ç¤ºå½“å‰é›¶ç‚¹å€¼ï¼ˆæ˜¾ç¤ºç”¨å®æ—¶æ–¹å‘ï¼Œæ­£å¸¸åˆ·æ–°ï¼‰
+		   // ·Ç±à¼­Ì¬Ë¢ĞÂÏÔÊ¾µ±Ç°ÁãµãÖµ£¨ÏÔÊ¾ÓÃÊµÊ±·½Ïò£¬Õı³£Ë¢ĞÂ£©
             if (prn != NULL && !IS_EDIT_STATUS) {
                 int32_t zero = 0;
                 if (ch == RN8209_CH_A)      zero = prn->getZero(RN8209_CH_A, prn->getCurrentSigned(RN8209_CH_A));
@@ -806,9 +806,9 @@ uint8_t testActiv(Display *_display)
 uint8_t SetAlarmPrioActiv(Display * _display, Item** targetItem)
 {
 	
-	 // ========== 1. å…¥å‚æ ¸å¿ƒæ ¡éªŒï¼ˆé¿å…ç©ºæŒ‡é’ˆå´©æºƒï¼‰ ==========
+	 // ========== 1. Èë²ÎºËĞÄĞ£Ñé£¨±ÜÃâ¿ÕÖ¸Õë±ÀÀ££© ==========
     if (_display == NULL) {
-	        return 0; // è¿”å›0è¡¨ç¤ºæ‰§è¡Œå¤±è´¥
+	        return 0; // ·µ»Ø0±íÊ¾Ö´ĞĞÊ§°Ü
     }
 		
 		
@@ -817,13 +817,13 @@ uint8_t SetAlarmPrioActiv(Display * _display, Item** targetItem)
 		}
 			
 
-	    const uint8_t currLay = _display->m_LayerCount; // å–å¾—å½“å‰å±‚
+	    const uint8_t currLay = _display->m_LayerCount; // È¡µÃµ±Ç°²ã
 
-	    // ========== 2. å®šä¹‰è®¾å¤‡é…ç½®æ˜ å°„è¡¨ï¼ˆæ•´åˆæ‰€æœ‰é…ç½®ï¼Œé¿å…é”™ä½ï¼‰ ==========
+	    // ========== 2. ¶¨ÒåÉè±¸ÅäÖÃÓ³Éä±í£¨ÕûºÏËùÓĞÅäÖÃ£¬±ÜÃâ´íÎ»£© ==========
     typedef struct {
-	        Item**      pItem;      // èœå•itemæŒ‡é’ˆ
-	        DeviceType  devType;    // è®¾å¤‡ç±»å‹
-	        void*       devList;    // è®¾å¤‡åˆ—è¡¨æŒ‡é’ˆ
+	        Item**      pItem;      // ²Ëµ¥itemÖ¸Õë
+	        DeviceType  devType;    // Éè±¸ÀàĞÍ
+	        void*       devList;    // Éè±¸ÁĞ±íÖ¸Õë
     } AlarmPrioMapItem;
 
     const AlarmPrioMapItem prioMap[] = {
@@ -834,44 +834,44 @@ uint8_t SetAlarmPrioActiv(Display * _display, Item** targetItem)
         {&pSetPrioMonitorAlarmMenu,   DEVICE_MONITOR_ITEM, monitorAlarmList},
         {&pSetPrioSwitchAlarmMenu,    DEVICE_SWITCH_STATE, switchAlarmList}
     };
-	    const uint8_t prioMapSize = sizeof(prioMap) / sizeof(prioMap[0]); // è‡ªåŠ¨è®¡ç®—æ•°ç»„é•¿åº¦
+	    const uint8_t prioMapSize = sizeof(prioMap) / sizeof(prioMap[0]); // ×Ô¶¯¼ÆËãÊı×é³¤¶È
 
-	    // ========== 3. å¤šå±‚æŒ‡é’ˆéç©ºæ ¡éªŒï¼ˆæ ¸å¿ƒå¥å£®æ€§ä¿éšœï¼‰ ==========
+	    // ========== 3. ¶à²ãÖ¸Õë·Ç¿ÕĞ£Ñé£¨ºËĞÄ½¡×³ĞÔ±£ÕÏ£© ==========
     if (_display->m_layer == NULL || 
         _display->m_layer[currLay].curScreen == NULL )
 		{
         return 0;
     }
 
-	    // æå–ç›®æ ‡æŒ‡é’ˆå¹¶å¼ºè½¬ä¸ºItem**ï¼Œä¿è¯ç±»å‹åŒ¹é…
+	    // ÌáÈ¡Ä¿±êÖ¸Õë²¢Ç¿×ªÎªItem**£¬±£Ö¤ÀàĞÍÆ¥Åä
   //  Item** targetItem = (Item**)(*_display->m_layer[currLay].curScreen)->st_pParaLimitFun;
 
-	    // ========== 4. æŸ¥æ‰¾åŒ¹é…çš„è®¾å¤‡ç±»å‹ï¼ˆä¿®å¤æ— ç¬¦å·ç±»å‹+éå†æ•ˆç‡é—®é¢˜ï¼‰ ==========
-	    int8_t currDevIdx = -1; // ç”¨intå­˜å‚¨ç´¢å¼•ï¼Œé¿å…æ— ç¬¦å·ç±»å‹èµ‹å€¼-1å¼‚å¸¸
+	    // ========== 4. ²éÕÒÆ¥ÅäµÄÉè±¸ÀàĞÍ£¨ĞŞ¸´ÎŞ·ûºÅÀàĞÍ+±éÀúĞ§ÂÊÎÊÌâ£© ==========
+	    int8_t currDevIdx = -1; // ÓÃint´æ´¢Ë÷Òı£¬±ÜÃâÎŞ·ûºÅÀàĞÍ¸³Öµ-1Òì³£
     for (uint8_t i = 0; i < prioMapSize; i++) {
         if (targetItem == prioMap[i].pItem) {
-	            currDevIdx = i; // è®°å½•åŒ¹é…åˆ°çš„æ•°ç»„ç´¢å¼•ï¼ˆè€ŒédevType-1ï¼‰ï¼Œæ›´å®‰å…¨
-	            break; // åŒ¹é…åˆ°åç«‹å³é€€å‡ºå¾ªç¯ï¼Œæå‡æ•ˆç‡
+	            currDevIdx = i; // ¼ÇÂ¼Æ¥Åäµ½µÄÊı×éË÷Òı£¨¶ø·ÇdevType-1£©£¬¸ü°²È«
+	            break; // Æ¥Åäµ½ºóÁ¢¼´ÍË³öÑ­»·£¬ÌáÉıĞ§ÂÊ
         }
     }
 
-	    // æœªåŒ¹é…åˆ°ç›®æ ‡ï¼šç›´æ¥è¿”å›å¤±è´¥
+	    // Î´Æ¥Åäµ½Ä¿±ê£ºÖ±½Ó·µ»ØÊ§°Ü
     if (currDevIdx < 0 || currDevIdx >= (int8_t)prioMapSize) {
         return 0;
     }
 
-	    // ========== 5. å¤„ç†ä¼˜å…ˆçº§é…ç½®é€»è¾‘ï¼ˆä»…åŒ¹é…æˆåŠŸåæ‰§è¡Œï¼‰ ==========
-	    // 4.1 è®¾ç½®è®¾å¤‡åˆ—è¡¨åˆ°æ˜¾ç¤ºç¼“å†²åŒºï¼ˆé€‚é…VOID_VALUçš„void**ç±»å‹ï¼‰
+	    // ========== 5. ´¦ÀíÓÅÏÈ¼¶ÅäÖÃÂß¼­£¨½öÆ¥Åä³É¹¦ºóÖ´ĞĞ£© ==========
+	    // 4.1 ÉèÖÃÉè±¸ÁĞ±íµ½ÏÔÊ¾»º³åÇø£¨ÊÊÅäVOID_VALUµÄvoid**ÀàĞÍ£©
     VOID_VALU(DISPLAY_BUFF(10)) = (void*)prioMap[currDevIdx].devList;
 
-	    // 4.2 å¤„ç†ç¬¬ä¸€è¡Œæ•°æ®ï¼ˆDISPLAY_BUFF(0)ï¼‰
+	    // 4.2 ´¦ÀíµÚÒ»ĞĞÊı¾İ£¨DISPLAY_BUFF(0)£©
     if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0)))) {
         DISPLAY_ENTER_FLAG = 0;
     }
 
-	    // 4.3 å¤„ç†ç¬¬äºŒè¡Œæ•°æ®ï¼ˆDISPLAY_BUFF(1)ï¼‰ï¼šè®¾ç½®ä¼˜å…ˆçº§è¡¨
+	    // 4.3 ´¦ÀíµÚ¶şĞĞÊı¾İ£¨DISPLAY_BUFF(1)£©£ºÉèÖÃÓÅÏÈ¼¶±í
     if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(1)))) {
-	        // ä¸¥æ ¼æ ¡éªŒå‚æ•°åˆæ³•æ€§ï¼Œé˜²æ­¢éæ³•å€¼ä¼ å…¥
+	        // ÑÏ¸ñĞ£Ñé²ÎÊıºÏ·¨ĞÔ£¬·ÀÖ¹·Ç·¨Öµ´«Èë
         if (DISPLAY_BUFF(0) > 0 && 
             DISPLAY_BUFF(1) >= PRIORITY_DISABLED && 
             DISPLAY_BUFF(1) < PRIORITY_MAX) {
@@ -884,17 +884,17 @@ uint8_t SetAlarmPrioActiv(Display * _display, Item** targetItem)
         DISPLAY_ENTER_FLAG = 0;
     }
 
-	    // 4.4 éç¼–è¾‘çŠ¶æ€ï¼šåˆ·æ–°ä¼˜å…ˆçº§æ•°æ®
+	    // 4.4 ·Ç±à¼­×´Ì¬£ºË¢ĞÂÓÅÏÈ¼¶Êı¾İ
     if (!isEditStatus(_display)) {
-	        PriorityLevel level = PRIORITY_DISABLED; // åˆå§‹åŒ–é»˜è®¤å€¼ï¼Œé¿å…è„æ•°æ®
-	        // è·å–å½“å‰ä¼˜å…ˆçº§å¹¶æ›´æ–°æ˜¾ç¤ºç¼“å†²åŒº		
+	        PriorityLevel level = PRIORITY_DISABLED; // ³õÊ¼»¯Ä¬ÈÏÖµ£¬±ÜÃâÔàÊı¾İ
+	        // »ñÈ¡µ±Ç°ÓÅÏÈ¼¶²¢¸üĞÂÏÔÊ¾»º³åÇø		
         if (gAlarmManager.GetPriorityTable(prioMap[currDevIdx].devType, DISPLAY_BUFF(0), &level)) {
             DISPLAY_BUFF(1) = level;
         }
     }
 
-	    // ========== 6. è¿”å›æ‰§è¡Œç»“æœ ==========
-	    return 1; // 1=æ‰§è¡ŒæˆåŠŸï¼Œ0=å¤±è´¥/æœªåŒ¹é…
+	    // ========== 6. ·µ»ØÖ´ĞĞ½á¹û ==========
+	    return 1; // 1=Ö´ĞĞ³É¹¦£¬0=Ê§°Ü/Î´Æ¥Åä
 }
 
 
@@ -947,52 +947,52 @@ uint8_t wrapper_SetPrioSwitchAlarm(Display * _display)
 
 
 
-	uint8_t ShowRealTimeAlarm(Display * _display,Item** targetItem)//å®æ—¶å‘Šè­¦å±•ç¤º
+	uint8_t ShowRealTimeAlarm(Display * _display,Item** targetItem)//ÊµÊ±¸æ¾¯Õ¹Ê¾
 {
 	 
-	 // 1. å…¥å‚æ ¡éªŒï¼šæ ¸å¿ƒæŒ‡é’ˆéç©ºåˆ¤æ–­
+	 // 1. Èë²ÎĞ£Ñé£ººËĞÄÖ¸Õë·Ç¿ÕÅĞ¶Ï
     if (_display == NULL) {
         return 0;
     }
 
-	    const uint8_t currLay = _display->m_LayerCount; // å–å¾—å½“å‰å±‚
+	    const uint8_t currLay = _display->m_LayerCount; // È¡µÃµ±Ç°²ã
 
-	    // 2. å®šä¹‰å‘Šè­¦è®¾å¤‡åˆ—è¡¨ï¼ˆè¡¥å……constï¼Œé¿å…æ„å¤–ä¿®æ”¹ï¼‰
+	    // 2. ¶¨Òå¸æ¾¯Éè±¸ÁĞ±í£¨²¹³äconst£¬±ÜÃâÒâÍâĞŞ¸Ä£©
     void* DeviceList[] = {
         acAlarmList, dcAlarmList, batAlarmList,
         moduleAlarmList, monitorAlarmList, switchAlarmList
     };
 
-		 // å®šä¹‰æ˜ å°„è¡¨ï¼šå‡½æ•°æŒ‡é’ˆ â†’ æšä¸¾æ ‡è¯†
+		 // ¶¨ÒåÓ³Éä±í£ºº¯ÊıÖ¸Õë ¡ú Ã¶¾Ù±êÊ¶
 		typedef struct {
 				Item  ** pItem;
 				PriorityLevel  level;
 		} MapItem;
 				
 		
-	    // 3. ä¼˜å…ˆçº§æ˜ å°„è¡¨ï¼ˆä¿®æ­£å­—æ®µåï¼Œç»Ÿä¸€ç”¨idï¼‰
+	    // 3. ÓÅÏÈ¼¶Ó³Éä±í£¨ĞŞÕı×Ö¶ÎÃû£¬Í³Ò»ÓÃid£©
     const MapItem itemMap[] = {
         {&pPrio1AlarmMenu, PRIORITY_NORMAL},
         {&pPrio2AlarmMenu, PRIORITY_SECONDARY},
         {&pPrio3AlarmMenu, PRIORITY_IMPORTANT},
-	        {NULL, PRIORITY_MAX} // ç»“æŸæ ‡è®°
+	        {NULL, PRIORITY_MAX} // ½áÊø±ê¼Ç
     };
 
-	    // 4. å˜é‡åˆå§‹åŒ–ï¼ˆä¿®å¤æ— ç¬¦å·ç±»å‹èµ‹å€¼-1çš„é—®é¢˜ï¼‰
+	    // 4. ±äÁ¿³õÊ¼»¯£¨ĞŞ¸´ÎŞ·ûºÅÀàĞÍ¸³Öµ-1µÄÎÊÌâ£©
     PriorityLevel currItemLevel =PRIORITY_DISABLED; // 
-	    static PriorityLevel lastItemLevel = PRIORITY_DISABLED; // é™æ€å˜é‡åˆå§‹åŒ–ä¸º0ï¼ˆä¼˜å…ˆçº§ä»1å¼€å§‹ï¼‰
-	    static Alarm* Alarmbuff = NULL;   // é™æ€æŒ‡é’ˆåˆå§‹åŒ–ä¸ºNULL
+	    static PriorityLevel lastItemLevel = PRIORITY_DISABLED; // ¾²Ì¬±äÁ¿³õÊ¼»¯Îª0£¨ÓÅÏÈ¼¶´Ó1¿ªÊ¼£©
+	    static Alarm* Alarmbuff = NULL;   // ¾²Ì¬Ö¸Õë³õÊ¼»¯ÎªNULL
     static uint8_t alarmCount = 0;
     Alarm tmpAlarm ; 
-	    memset(&tmpAlarm, 0, sizeof(tmpAlarm));// åˆå§‹åŒ–å‘Šè­¦ç»“æ„ä½“ï¼Œé¿å…è„æ•°æ®
-	    // 5. éç©ºæ ¡éªŒï¼šé˜²æ­¢è®¿é—®ç©ºæŒ‡é’ˆ
+	    memset(&tmpAlarm, 0, sizeof(tmpAlarm));// ³õÊ¼»¯¸æ¾¯½á¹¹Ìå£¬±ÜÃâÔàÊı¾İ
+	    // 5. ·Ç¿ÕĞ£Ñé£º·ÀÖ¹·ÃÎÊ¿ÕÖ¸Õë
     if (_display->m_layer == NULL || 
         _display->m_layer[currLay].curScreen == NULL)
 		{
         return 0;
     }
 
-	    // 6. æŸ¥æ‰¾å½“å‰ç•Œé¢æ‰€å±çš„å‘Šè­¦ä¼˜å…ˆçº§
+	    // 6. ²éÕÒµ±Ç°½çÃæËùÊôµÄ¸æ¾¯ÓÅÏÈ¼¶
     // Item** targetItem = (Item**)(*_display->m_layer[currLay].curScreen)->st_pParaLimitFun;
     for (int i = 0; itemMap[i].pItem != NULL; i++) {
         if (itemMap[i].pItem == targetItem) {
@@ -1001,71 +1001,71 @@ uint8_t wrapper_SetPrioSwitchAlarm(Display * _display)
         }
     }
 
-	    // 7. ä¼˜å…ˆçº§åˆæ³•æ€§æ ¡éªŒ
-	    if (currItemLevel == PRIORITY_DISABLED  || currItemLevel >= PRIORITY_MAX) { // PRIORITY_MAXéœ€å®šä¹‰
+	    // 7. ÓÅÏÈ¼¶ºÏ·¨ĞÔĞ£Ñé
+	    if (currItemLevel == PRIORITY_DISABLED  || currItemLevel >= PRIORITY_MAX) { // PRIORITY_MAXĞè¶¨Òå
         return 0;
     }
 
-	    // 8. ä¼˜å…ˆçº§å˜åŒ–æˆ–å‘Šè­¦å‘ç”Ÿå˜åŒ–æ—¶ï¼Œé‡æ–°è·å–å‘Šè­¦æ•°æ®
+	    // 8. ÓÅÏÈ¼¶±ä»¯»ò¸æ¾¯·¢Éú±ä»¯Ê±£¬ÖØĞÂ»ñÈ¡¸æ¾¯Êı¾İ
     if ((lastItemLevel != (uint8_t)currItemLevel)||(gAlarmManager.alarmShowFresh == 1)) {
-	        // è°ƒç”¨ExtractAlarmByPriority,å–å‡ºå¯¹åº”ä¼˜å…ˆçº§å‘Šè­¦å­˜åˆ°æ˜¾ç¤ºbuffä¸­ã€‚
+	        // µ÷ÓÃExtractAlarmByPriority,È¡³ö¶ÔÓ¦ÓÅÏÈ¼¶¸æ¾¯´æµ½ÏÔÊ¾buffÖĞ¡£
         Alarmbuff = gAlarmManager.ExtractAlarmByPriority(
             currItemLevel, 
-	            &alarmCount // DISPLAY_BUFF(1)å­˜å‚¨å‘Šè­¦æ€»æ•°
+	            &alarmCount // DISPLAY_BUFF(1)´æ´¢¸æ¾¯×ÜÊı
         );
-	        lastItemLevel = currItemLevel; // æ›´æ–°ä¸Šæ¬¡ä¼˜å…ˆçº§
+	        lastItemLevel = currItemLevel; // ¸üĞÂÉÏ´ÎÓÅÏÈ¼¶
 			  gAlarmManager.alarmShowFresh = 0;
     }
 
 		
-	    // 9. å‘Šè­¦æ•°é‡æ ¡éªŒ
+	    // 9. ¸æ¾¯ÊıÁ¿Ğ£Ñé
     if (alarmCount == 0 || Alarmbuff == NULL) {
-	       // return 0; // æ— å‘Šè­¦æˆ–æ•°æ®ä¸ºç©ºï¼Œç›´æ¥è¿”å›
+	       // return 0; // ÎŞ¸æ¾¯»òÊı¾İÎª¿Õ£¬Ö±½Ó·µ»Ø
 				DISPLAY_BUFF(0) =1;
 				DISPLAY_BUFF(1) =0;
 				VOID_VALU(DISPLAY_BUFF(10)) = NULL;
 				VOID_VALU(DISPLAY_BUFF(14)) = NULL;
 				VOID_VALU(DISPLAY_BUFF(18)) = NULL;
 			
-				 DISPLAY_BUFF(2) = 0;                    // å‘Šè­¦å·ï¼ˆé‡ç½®ï¼‰
-	       DISPLAY_BUFF(3) = 0;  // å‘Šè­¦å­ç±»å‹
-	       DISPLAY_BUFF(4) = 0;    // å‘Šè­¦è¡Œä¸º
+				 DISPLAY_BUFF(2) = 0;                    // ¸æ¾¯ºÅ£¨ÖØÖÃ£©
+	       DISPLAY_BUFF(3) = 0;  // ¸æ¾¯×ÓÀàĞÍ
+	       DISPLAY_BUFF(4) = 0;    // ¸æ¾¯ĞĞÎª
 			
 			
     }
 		else{
         DISPLAY_BUFF(1)=alarmCount;
 		   
-	    // 10. å‘Šè­¦ç´¢å¼•è¾¹ç•Œä¿®æ­£ï¼ˆDISPLAY_BUFF(0)æ˜¯å½“å‰æ˜¾ç¤ºçš„å‘Šè­¦ç´¢å¼•ï¼‰
-	    if (DISPLAY_BUFF(0) < 1) {            // å°äºæœ€å°è¾¹ç•Œï¼ˆ1ï¼‰ï¼Œè½¬åˆ°æœ€å¤§è¾¹ç•Œ
+	    // 10. ¸æ¾¯Ë÷Òı±ß½çĞŞÕı£¨DISPLAY_BUFF(0)ÊÇµ±Ç°ÏÔÊ¾µÄ¸æ¾¯Ë÷Òı£©
+	    if (DISPLAY_BUFF(0) < 1) {            // Ğ¡ÓÚ×îĞ¡±ß½ç£¨1£©£¬×ªµ½×î´ó±ß½ç
         DISPLAY_BUFF(0) = DISPLAY_BUFF(1);
     }
-	    if (DISPLAY_BUFF(0) > DISPLAY_BUFF(1)) { // è¶…è¿‡æœ€å¤§è¾¹ç•Œï¼Œè½¬åˆ°æœ€å°è¾¹ç•Œ
+	    if (DISPLAY_BUFF(0) > DISPLAY_BUFF(1)) { // ³¬¹ı×î´ó±ß½ç£¬×ªµ½×îĞ¡±ß½ç
         DISPLAY_BUFF(0) = 1;
     }
 
-	    // 11. è¯»å–å•æ¡å‘Šè­¦æ•°æ®
+	    // 11. ¶ÁÈ¡µ¥Ìõ¸æ¾¯Êı¾İ
     if (gAlarmManager.ReadRealTimeAlarm(DISPLAY_BUFF(0), Alarmbuff, &tmpAlarm) == false) {
         return 0;
     }
 
-	    // 12. æ ¡éªŒå‘Šè­¦ä¸»ç±»å‹ï¼Œé˜²æ­¢DeviceListæ•°ç»„è¶Šç•Œ
+	    // 12. Ğ£Ñé¸æ¾¯Ö÷ÀàĞÍ£¬·ÀÖ¹DeviceListÊı×éÔ½½ç
     if (tmpAlarm.mainType < 1 || tmpAlarm.mainType > sizeof(DeviceList)/sizeof(DeviceList[0])) {
         return 0;
     }
 
-	    // 13. å¡«å……å‘Šè­¦æ˜¾ç¤ºæ•°æ®
-	    VOID_VALU(DISPLAY_BUFF(10)) = ChangeAlarmNumText(&tmpAlarm); // å‘Šè­¦ç¼–å·
-	    VOID_VALU(DISPLAY_BUFF(14)) = DeviceList[tmpAlarm.mainType - 1]; // å‘Šè­¦è®¾å¤‡
-	    VOID_VALU(DISPLAY_BUFF(18)) = alarmBehaviorList; // å‘Šè­¦è¡Œä¸ºåˆ—è¡¨
+	    // 13. Ìî³ä¸æ¾¯ÏÔÊ¾Êı¾İ
+	    VOID_VALU(DISPLAY_BUFF(10)) = ChangeAlarmNumText(&tmpAlarm); // ¸æ¾¯±àºÅ
+	    VOID_VALU(DISPLAY_BUFF(14)) = DeviceList[tmpAlarm.mainType - 1]; // ¸æ¾¯Éè±¸
+	    VOID_VALU(DISPLAY_BUFF(18)) = alarmBehaviorList; // ¸æ¾¯ĞĞÎªÁĞ±í
 
-	    DISPLAY_BUFF(2) = 0;                    // å‘Šè­¦å·ï¼ˆé‡ç½®ï¼‰
-	    DISPLAY_BUFF(3) = tmpAlarm.secondType;  // å‘Šè­¦å­ç±»å‹
-	    DISPLAY_BUFF(4) = tmpAlarm.behavior;    // å‘Šè­¦è¡Œä¸º
+	    DISPLAY_BUFF(2) = 0;                    // ¸æ¾¯ºÅ£¨ÖØÖÃ£©
+	    DISPLAY_BUFF(3) = tmpAlarm.secondType;  // ¸æ¾¯×ÓÀàĞÍ
+	    DISPLAY_BUFF(4) = tmpAlarm.behavior;    // ¸æ¾¯ĞĞÎª
 	}
 
-	    // 14. å‡½æ•°è¿”å›å€¼ï¼ˆè¡¥å……ç¼ºå¤±çš„returnï¼‰
-	    return 1; // è¿”å›1è¡¨ç¤ºæ‰§è¡ŒæˆåŠŸï¼Œ0è¡¨ç¤ºæ— æ•°æ®/å¤±è´¥
+	    // 14. º¯Êı·µ»ØÖµ£¨²¹³äÈ±Ê§µÄreturn£©
+	    return 1; // ·µ»Ø1±íÊ¾Ö´ĞĞ³É¹¦£¬0±íÊ¾ÎŞÊı¾İ/Ê§°Ü
 	
 }
 
@@ -1093,58 +1093,58 @@ uint8_t wrapper_Prio3ShowRealTimeAlarm(Display * _display)
 
 
 
-	uint8_t  ShowHistoryAlarm(Display * _display)//å†å²å‘Šè­¦å±•ç¤º
+	uint8_t  ShowHistoryAlarm(Display * _display)//ÀúÊ·¸æ¾¯Õ¹Ê¾
 {
-		 // 1. å…¥å‚æ ¡éªŒï¼šæ ¸å¿ƒæŒ‡é’ˆéç©ºåˆ¤æ–­
+		 // 1. Èë²ÎĞ£Ñé£ººËĞÄÖ¸Õë·Ç¿ÕÅĞ¶Ï
     if (_display == NULL) {
         return 0;
     }
 
-	    const uint8_t currLay = _display->m_LayerCount; // å–å¾—å½“å‰å±‚
+	    const uint8_t currLay = _display->m_LayerCount; // È¡µÃµ±Ç°²ã
 
-	    // 2. å®šä¹‰å‘Šè­¦è®¾å¤‡åˆ—è¡¨ï¼ˆè¡¥å……constï¼Œé¿å…æ„å¤–ä¿®æ”¹ï¼‰
+	    // 2. ¶¨Òå¸æ¾¯Éè±¸ÁĞ±í£¨²¹³äconst£¬±ÜÃâÒâÍâĞŞ¸Ä£©
     void* DeviceList[] = {
         acAlarmList, dcAlarmList, batAlarmList,
         moduleAlarmList, monitorAlarmList, switchAlarmList
     };
 
-		 // å®šä¹‰æ˜ å°„è¡¨ï¼šå‡½æ•°æŒ‡é’ˆ â†’ æšä¸¾æ ‡è¯†
+		 // ¶¨ÒåÓ³Éä±í£ºº¯ÊıÖ¸Õë ¡ú Ã¶¾Ù±êÊ¶
 		typedef struct {
 				Item  ** pItem;
 				PriorityLevel  level;
 		} MapItem;
 				
 		
-	    // 3. ä¼˜å…ˆçº§æ˜ å°„è¡¨ï¼ˆä¿®æ­£å­—æ®µåï¼Œç»Ÿä¸€ç”¨idï¼‰
+	    // 3. ÓÅÏÈ¼¶Ó³Éä±í£¨ĞŞÕı×Ö¶ÎÃû£¬Í³Ò»ÓÃid£©
     const MapItem itemMap[] = {
         {&pPrio1AlarmMenu, PRIORITY_NORMAL},
         {&pPrio2AlarmMenu, PRIORITY_SECONDARY},
         {&pPrio3AlarmMenu, PRIORITY_IMPORTANT},
-	        {NULL, PRIORITY_MAX} // ç»“æŸæ ‡è®°
+	        {NULL, PRIORITY_MAX} // ½áÊø±ê¼Ç
     };
 
-	    // 4. å˜é‡åˆå§‹åŒ–ï¼ˆä¿®å¤æ— ç¬¦å·ç±»å‹èµ‹å€¼-1çš„é—®é¢˜ï¼‰
+	    // 4. ±äÁ¿³õÊ¼»¯£¨ĞŞ¸´ÎŞ·ûºÅÀàĞÍ¸³Öµ-1µÄÎÊÌâ£©
 //    PriorityLevel currItemLevel =PRIORITY_DISABLED; // 
-	//    static PriorityLevel lastItemLevel = PRIORITY_DISABLED; // é™æ€å˜é‡åˆå§‹åŒ–ä¸º0ï¼ˆä¼˜å…ˆçº§ä»1å¼€å§‹ï¼‰
-	    static Alarm* Alarmbuff = NULL;   // é™æ€æŒ‡é’ˆåˆå§‹åŒ–ä¸ºNULL
+	//    static PriorityLevel lastItemLevel = PRIORITY_DISABLED; // ¾²Ì¬±äÁ¿³õÊ¼»¯Îª0£¨ÓÅÏÈ¼¶´Ó1¿ªÊ¼£©
+	    static Alarm* Alarmbuff = NULL;   // ¾²Ì¬Ö¸Õë³õÊ¼»¯ÎªNULL
     static uint8_t alarmCount = 0;
     Alarm tmpAlarm ; 
-	    memset(&tmpAlarm, 0, sizeof(tmpAlarm));// åˆå§‹åŒ–å‘Šè­¦ç»“æ„ä½“ï¼Œé¿å…è„æ•°æ®
+	    memset(&tmpAlarm, 0, sizeof(tmpAlarm));// ³õÊ¼»¯¸æ¾¯½á¹¹Ìå£¬±ÜÃâÔàÊı¾İ
 		
-			VALU16( DISPLAY_BUFF(2))=warnLog.GetLogNum();//è·å–å‘Šè­¦æ•°
+			VALU16( DISPLAY_BUFF(2))=warnLog.GetLogNum();//»ñÈ¡¸æ¾¯Êı
 		
 		if(VALU16( DISPLAY_BUFF(0)) > VALU16( DISPLAY_BUFF(2) )) {
 			 VALU16( DISPLAY_BUFF(0)) = 1;
 		}
 		
-			if(VALU16( DISPLAY_BUFF(0)) == VALU16( DISPLAY_BUFF(4) )&&(gAlarmManager.alarmShowFresh == 0)){//è®¿é—®è®°å½•æ— å˜åŒ–ä¸”å‘Šè­¦æ²¡æœ‰åˆ·æ–°ï¼Œç›´æ¥é€€å‡º
+			if(VALU16( DISPLAY_BUFF(0)) == VALU16( DISPLAY_BUFF(4) )&&(gAlarmManager.alarmShowFresh == 0)){//·ÃÎÊ¼ÇÂ¼ÎŞ±ä»¯ÇÒ¸æ¾¯Ã»ÓĞË¢ĞÂ£¬Ö±½ÓÍË³ö
 			return 0;
 		}
-			gAlarmManager.alarmShowFresh = 0;//æ¸…é™¤åˆ·æ–°æ ‡å¿—
+			gAlarmManager.alarmShowFresh = 0;//Çå³ıË¢ĞÂ±êÖ¾
 		
-			VALU16( DISPLAY_BUFF(4)) = VALU16( DISPLAY_BUFF(0)); //æ›´æ–°è®°å½•è®¿é—®ä½ç½®,ä»¥ä¾¿ä¸‹æ¬¡æ¯”è¾ƒ
+			VALU16( DISPLAY_BUFF(4)) = VALU16( DISPLAY_BUFF(0)); //¸üĞÂ¼ÇÂ¼·ÃÎÊÎ»ÖÃ,ÒÔ±ãÏÂ´Î±È½Ï
 		
-		  void * NoRecord[]={ recordUnvail1,recordUnvail2 };//æ˜¾ç¤ºæ•°æ®æ— æ•ˆ
+		  void * NoRecord[]={ recordUnvail1,recordUnvail2 };//ÏÔÊ¾Êı¾İÎŞĞ§
 		
 		if(gAlarmManager.readAlarmLog(VALU16( DISPLAY_BUFF(0))-1, &tmpAlarm)==false){
 			
@@ -1166,32 +1166,32 @@ uint8_t wrapper_Prio3ShowRealTimeAlarm(Display * _display)
 		}
 		
 		
-	    // 12. æ ¡éªŒå‘Šè­¦ä¸»ç±»å‹ï¼Œé˜²æ­¢DeviceListæ•°ç»„è¶Šç•Œ
+	    // 12. Ğ£Ñé¸æ¾¯Ö÷ÀàĞÍ£¬·ÀÖ¹DeviceListÊı×éÔ½½ç
     if (tmpAlarm.mainType < 1 || tmpAlarm.mainType > sizeof(DeviceList)/sizeof(DeviceList[0])) {
         return 0;
     }
 
-	    // 13. å¡«å……å‘Šè­¦æ˜¾ç¤ºæ•°æ®
-	    VOID_VALU(DISPLAY_BUFF(10)) = ChangeAlarmNumText(&tmpAlarm); // å‘Šè­¦ç¼–å·
-	    VOID_VALU(DISPLAY_BUFF(14)) = DeviceList[tmpAlarm.mainType - 1]; // å‘Šè­¦è®¾å¤‡
-	    VOID_VALU(DISPLAY_BUFF(18)) = alarmBehaviorList; // å‘Šè­¦è¡Œä¸ºåˆ—è¡¨
+	    // 13. Ìî³ä¸æ¾¯ÏÔÊ¾Êı¾İ
+	    VOID_VALU(DISPLAY_BUFF(10)) = ChangeAlarmNumText(&tmpAlarm); // ¸æ¾¯±àºÅ
+	    VOID_VALU(DISPLAY_BUFF(14)) = DeviceList[tmpAlarm.mainType - 1]; // ¸æ¾¯Éè±¸
+	    VOID_VALU(DISPLAY_BUFF(18)) = alarmBehaviorList; // ¸æ¾¯ĞĞÎªÁĞ±í
 		VOID_VALU(DISPLAY_BUFF(22)) = ShowTimeText(tmpAlarm.timestamp);
 		VOID_VALU(DISPLAY_BUFF(26)) = ShowAlarmStatu(&tmpAlarm);
 
-	    DISPLAY_BUFF(6) = 0;                    // å‘Šè­¦å·ï¼ˆé‡ç½®ï¼‰
-	    DISPLAY_BUFF(7) = tmpAlarm.secondType;  // å‘Šè­¦å­ç±»å‹
-	    DISPLAY_BUFF(8) = tmpAlarm.behavior;    // å‘Šè­¦è¡Œä¸º
+	    DISPLAY_BUFF(6) = 0;                    // ¸æ¾¯ºÅ£¨ÖØÖÃ£©
+	    DISPLAY_BUFF(7) = tmpAlarm.secondType;  // ¸æ¾¯×ÓÀàĞÍ
+	    DISPLAY_BUFF(8) = tmpAlarm.behavior;    // ¸æ¾¯ĞĞÎª
 		DISPLAY_BUFF(9) = 0; 
 		DISPLAY_BUFF(30) = 0;
 	//}
 
-	    // 14. å‡½æ•°è¿”å›å€¼ï¼ˆè¡¥å……ç¼ºå¤±çš„returnï¼‰
-	    return 1; // è¿”å›1è¡¨ç¤ºæ‰§è¡ŒæˆåŠŸï¼Œ0è¡¨ç¤ºæ— æ•°æ®/å¤±è´¥
+	    // 14. º¯Êı·µ»ØÖµ£¨²¹³äÈ±Ê§µÄreturn£©
+	    return 1; // ·µ»Ø1±íÊ¾Ö´ĞĞ³É¹¦£¬0±íÊ¾ÎŞÊı¾İ/Ê§°Ü
 }
 
-// ========== å‚æ•°æ“ä½œæ—¥å¿— ==========
+// ========== ²ÎÊı²Ù×÷ÈÕÖ¾ ==========
 
-// æ ¼å¼åŒ– uint32_t ä¸ºå­—ç¬¦ä¸²åˆ—è¡¨ï¼ˆä¾› %l æ˜¾ç¤ºï¼‰
+// ¸ñÊ½»¯ uint32_t Îª×Ö·û´®ÁĞ±í£¨¹© %l ÏÔÊ¾£©
 static uint8_t **paraOpLogValText(uint32_t val, uint8_t val_type, uint8_t position, uint8_t id, const char *prefix)
 {
    static uint8_t bufA[24], bufB[24];
@@ -1201,7 +1201,7 @@ static uint8_t **paraOpLogValText(uint32_t val, uint8_t val_type, uint8_t positi
     uint8_t **list = (toggle ^= 1) ? listA : listB;
     uint8_t *buf = list[0];
 
-    // é‡‡æ ·é—´éš”(PARA_RUNMON_INTERVAL_S=62)å§‹ç»ˆç”¨åè¿›åˆ¶
+    // ²ÉÑù¼ä¸ô(PARA_RUNMON_INTERVAL_S=62)Ê¼ÖÕÓÃÊ®½øÖÆ
     if (id == PARA_RUNMON_INTERVAL_S) {
         snprintf((char *)buf, 24, "%s:%lu", prefix, (unsigned long)val);
         return list;
@@ -1217,7 +1217,7 @@ static uint8_t **paraOpLogValText(uint32_t val, uint8_t val_type, uint8_t positi
     return list;
 }
 
-#define TS_2000_TO_2026_SEC  820540800UL   // 2000-01-01 â†’ 2026-01-01 ç§’æ•°
+#define TS_2000_TO_2026_SEC  820540800UL   // 2000-01-01 ¡ú 2026-01-01 ÃëÊı
 uint8_t ShowParaOpLog(Display *_display)
 {
    if (_display == NULL) return 0;
@@ -1226,20 +1226,20 @@ uint8_t ShowParaOpLog(Display *_display)
     if (rawCount == 0) return 0;
     VALU16(DISPLAY_BUFF(2)) = (uint16_t)rawCount;
 
-    // è¾¹ç•Œæ£€æŸ¥
+    // ±ß½ç¼ì²é
     if (VALU16(DISPLAY_BUFF(0)) > VALU16(DISPLAY_BUFF(2)))
         VALU16(DISPLAY_BUFF(0)) = VALU16(DISPLAY_BUFF(2));
     if (VALU16(DISPLAY_BUFF(0)) < 1)
         VALU16(DISPLAY_BUFF(0)) = 1;
 
-    // å»é‡ï¼ˆstatic å˜é‡ï¼Œä¸å— itemParaOpLogMenu ä¸­ memset å½±å“ï¼‰
+    // È¥ÖØ£¨static ±äÁ¿£¬²»ÊÜ itemParaOpLogMenu ÖĞ memset Ó°Ïì£©
     if (VALU16(DISPLAY_BUFF(0)) == VALU16(DISPLAY_BUFF(26))
         && VALU16(DISPLAY_BUFF(2)) == VALU16(DISPLAY_BUFF(28)))
         return 0;
     VALU16(DISPLAY_BUFF(26)) = VALU16(DISPLAY_BUFF(0));
     VALU16(DISPLAY_BUFF(28)) = VALU16(DISPLAY_BUFF(2));
 
-    // è¯»å–ï¼šindex 0 = æœ€æ–°
+    // ¶ÁÈ¡£ºindex 0 = ×îĞÂ
     uint32_t readIdx = VALU16(DISPLAY_BUFF(0)) - 1;
     extern const uint8_t *recordUnvail1[];
     extern const uint8_t *recordUnvail2[];
@@ -1253,12 +1253,12 @@ uint8_t ShowParaOpLog(Display *_display)
         return 0;
     }
 
-    // Line 2: æ—¶é—´æˆ³ï¼ˆæ¢å¤ä¸º 2000 åŸºç‚¹ç§’ â†’ ShowTimeTextï¼‰
+    // Line 2: Ê±¼ä´Á£¨»Ö¸´Îª 2000 »ùµãÃë ¡ú ShowTimeText£©
     uint32_t ts_sec = record.timestamp_min * 60 +  YearToOffset(G_TS_BASE_YEAR);
     VOID_VALU(DISPLAY_BUFF(4)) = ShowTimeText(ts_sec);
     DISPLAY_BUFF(8) = 0;
 
-    // Line 3: å­æ®µä¸­æ–‡åï¼ˆæŒ‰å‘½åç©ºé—´ ns è·¯ç”±åˆ°å¯¹åº”åè¡¨ï¼‰
+    // Line 3: ×Ó¶ÎÖĞÎÄÃû£¨°´ÃüÃû¿Õ¼ä ns Â·ÓÉµ½¶ÔÓ¦Ãû±í£©
     uint8_t id = record.paraname;
     const uint8_t *subName = ParaOpLog_GetName(record.ns, id, record.position);
     if (subName) {
@@ -1271,7 +1271,7 @@ uint8_t ShowParaOpLog(Display *_display)
     }
     DISPLAY_BUFF(9) = 0;
 
-    // Line 4: Old / Newï¼ˆæŒ‰ val_type æ ¼å¼åŒ–ï¼‰
+    // Line 4: Old / New£¨°´ val_type ¸ñÊ½»¯£©
     VOID_VALU(DISPLAY_BUFF(16)) = paraOpLogValText(record.old_value, record.val_type,record.position,record.paraname,(const char *)"Old");
     VOID_VALU(DISPLAY_BUFF(22)) = paraOpLogValText(record.new_value, record.val_type,record.position,record.paraname,(const char *)"New");
     DISPLAY_BUFF(14) = 0;
@@ -1280,7 +1280,7 @@ uint8_t ShowParaOpLog(Display *_display)
     return 1;
 }
 
-// ==================== Uç›˜å¯¼å‡ºç±»å‹é€‰æ‹© ====================
+// ==================== UÅÌµ¼³öÀàĞÍÑ¡Ôñ ====================
 uint8_t ShowUsbExportSelect(Display *_display)
 {
     if (_display == NULL) return 0;
@@ -1293,42 +1293,42 @@ uint8_t ShowUsbExportSelect(Display *_display)
     extern volatile uint32_t g_pf_export_valid;
     extern volatile uint32_t g_pf_export_invalid;
     
-    // å¯¼å‡ºè¿›è¡Œä¸­ï¼šåˆ·æ–°è¿›åº¦æ˜¾ç¤ºï¼Œå¿½ç•¥æŒ‰é”®
+    // µ¼³ö½øĞĞÖĞ£ºË¢ĞÂ½ø¶ÈÏÔÊ¾£¬ºöÂÔ°´¼ü
     if (g_export_in_progress) {
         *(uint16_t*)ADDR8(DISPLAY_BUFF(1)) = (uint16_t)g_export_cur;
         *(uint16_t*)ADDR8(DISPLAY_BUFF(3)) = (uint16_t)g_export_total;
         *(uint16_t*)ADDR8(DISPLAY_BUFF(5)) = (uint16_t)((g_export_total > 0)
             ? ((g_export_cur * 1000ULL) / g_export_total) : 0U);
-        DISPLAY_BUFF(7) = 1;  // "å¯¼å‡ºä¸­..."
+        DISPLAY_BUFF(7) = 1;  // "µ¼³öÖĞ..."
         if (DISPLAY_ENTER_FLAG) DISPLAY_ENTER_FLAG = 0;
         return 0;
     }
     
-    // Enterç¡®è®¤åå¤„ç†
+    // EnterÈ·ÈÏºó´¦Àí
     if (DISPLAY_ENTER_FLAG == 1) {
         if (_display->m_coursItem == 3) {
-            // å¼€å§‹å¯¼å‡ºï¼šè®¾ç½®è§¦å‘æ ‡å¿—ï¼ŒUSBä»»åŠ¡æ¶ˆè´¹åè‡ªåŠ¨æ¸…é›¶
+            // ¿ªÊ¼µ¼³ö£ºÉèÖÃ´¥·¢±êÖ¾£¬USBÈÎÎñÏû·Ñºó×Ô¶¯ÇåÁã
             g_usb_export_trigger = 1;
         } else if (_display->m_coursItem == 0) {
-            // å¯¼å‡ºç±»å‹é€‰æ‹©
+            // µ¼³öÀàĞÍÑ¡Ôñ
             g_usb_export_type = DISPLAY_BUFF(0);
         }
         DISPLAY_ENTER_FLAG = 0;
     }
     
-    // éç¼–è¾‘çŠ¶æ€æ—¶åˆ·æ–°æ˜¾ç¤ºç¼“å­˜
+    // ·Ç±à¼­×´Ì¬Ê±Ë¢ĞÂÏÔÊ¾»º´æ
     if (!IS_EDIT_STATUS) {
         DISPLAY_BUFF(0) = g_usb_export_type;
-        DISPLAY_BUFF(7) = (g_usb_need_replug ? 2U : 0U);  // 2=è¯·é‡æ’Uç›˜, 0=å¼€å§‹å¯¼å‡º
+        DISPLAY_BUFF(7) = (g_usb_need_replug ? 2U : 0U);  // 2=ÇëÖØ²åUÅÌ, 0=¿ªÊ¼µ¼³ö
 
-        // Parafat å¯¼å‡ºç»Ÿè®¡ (ä»… type==4 æ—¶æœ‰æ•ˆ)
+        // Parafat µ¼³öÍ³¼Æ (½ö type==4 Ê±ÓĞĞ§)
         *(uint16_t*)ADDR8(DISPLAY_BUFF(9))  = (uint16_t)g_pf_export_valid;
         *(uint16_t*)ADDR8(DISPLAY_BUFF(11)) = (uint16_t)g_pf_export_invalid;
     }
     return 0;
 }
 
-// æ ¹æ® MonValueType æ ¼å¼åŒ– uint32_t ä¸ºå­—ç¬¦ä¸²åˆ—è¡¨
+// ¸ù¾İ MonValueType ¸ñÊ½»¯ uint32_t Îª×Ö·û´®ÁĞ±í
 static uint8_t **runMonValText(uint32_t val, uint8_t val_type)
 {
     static uint8_t bufA[24], bufB[24];
@@ -1342,7 +1342,7 @@ static uint8_t **runMonValText(uint32_t val, uint8_t val_type)
         case 0:  snprintf((char *)buf, 24, "Val:%d",   (int16_t)val);  break;
         case 1:  snprintf((char *)buf, 24, "Val:%u",   (uint16_t)val); break;
         case 2:  snprintf((char *)buf, 24, "Val:%ld",  (long) val);  break;
-			  case 4:  snprintf((char *)buf, 24, "Val:%u",   (uint8_t)val);  break;  // æ–°å¢
+			  case 4:  snprintf((char *)buf, 24, "Val:%u",   (uint8_t)val);  break;  // ĞÂÔö
         default: snprintf((char *)buf, 24, "Val:%lu",  (unsigned long)val);           break;
     }
     return list;
@@ -1362,7 +1362,7 @@ uint8_t ShowRunLog(Display *_display)
     if (VALU16(DISPLAY_BUFF(0)) < 1)
         VALU16(DISPLAY_BUFF(0)) = 1;
 
-    // å»é‡
+    // È¥ÖØ
     if (VALU16(DISPLAY_BUFF(0)) == VALU16(DISPLAY_BUFF(20))
         && VALU16(DISPLAY_BUFF(2)) == VALU16(DISPLAY_BUFF(22)))
         return 0;
@@ -1382,12 +1382,12 @@ uint8_t ShowRunLog(Display *_display)
         return 0;
     }
 
-    // Line 2: æ—¶é—´æˆ³
+    // Line 2: Ê±¼ä´Á
     uint32_t ts_sec = rec.ts_min * 60;
     VOID_VALU(DISPLAY_BUFF(4)) = ShowTimeText(ts_sec);
     DISPLAY_BUFF(8) = 0;
 
-    // Line 3: å˜é‡å
+    // Line 3: ±äÁ¿Ãû
     if (rec.mon_id < g_monVarCount && runMonNameTable[rec.mon_id][0] != '\0') {
         static const uint8_t *list[2];
         list[0] = runMonNameTable[rec.mon_id];
@@ -1398,7 +1398,7 @@ uint8_t ShowRunLog(Display *_display)
     }
     DISPLAY_BUFF(9) = 0;
 
-    // Line 4: å€¼
+    // Line 4: Öµ
     VOID_VALU(DISPLAY_BUFF(16)) = runMonValText(rec.value, rec.val_type);
     DISPLAY_BUFF(14) = 0;
 
@@ -1410,7 +1410,7 @@ uint8_t ShowEventLog(Display *_display)
 {
     if (_display == NULL) return 0;
 
-    uint32_t rawCount = eventLog_GetValidCount();//æ”¹åŠ¨1
+    uint32_t rawCount = eventLog_GetValidCount();//¸Ä¶¯1
     if (rawCount == 0) return 0;
     VALU16(DISPLAY_BUFF(2)) = (uint16_t)rawCount;
 
@@ -1419,7 +1419,7 @@ uint8_t ShowEventLog(Display *_display)
     if (VALU16(DISPLAY_BUFF(0)) < 1)
         VALU16(DISPLAY_BUFF(0)) = 1;
 
-    // å»é‡
+    // È¥ÖØ
     if (VALU16(DISPLAY_BUFF(0)) == VALU16(DISPLAY_BUFF(20))
         && VALU16(DISPLAY_BUFF(2)) == VALU16(DISPLAY_BUFF(22)))
         return 0;
@@ -1439,12 +1439,12 @@ uint8_t ShowEventLog(Display *_display)
         return 0;
     }
 
-    // Line 2: æ—¶é—´æˆ³
+    // Line 2: Ê±¼ä´Á
     uint32_t ts_sec = rec.ts_min * 60;
     VOID_VALU(DISPLAY_BUFF(4)) = ShowTimeText(ts_sec);
     DISPLAY_BUFF(8) = 0;
 
-    // Line 3: å˜é‡å
+    // Line 3: ±äÁ¿Ãû
     if (rec.mon_id < g_eventMonCount && eventMonNameTable[rec.mon_id][0] != '\0') {
         static const uint8_t *list[2];
         list[0] = eventMonNameTable[rec.mon_id];
@@ -1455,7 +1455,7 @@ uint8_t ShowEventLog(Display *_display)
     }
     DISPLAY_BUFF(9) = 0;
 
-    // Line 4: å€¼
+    // Line 4: Öµ
     extern const uint8_t *chargeStatusText[];
     extern const uint8_t *commStatusText[];
     extern const uint8_t *onoffText[];
@@ -1463,7 +1463,7 @@ uint8_t ShowEventLog(Display *_display)
     static const uint8_t *eventValList[2];
 
     if (rec.mon_id == 0 && rec.value < 7) {
-        // ç³»ç»ŸçŠ¶æ€ï¼šé”™å³°æ”¾ç”µæ—¶å°† TestStatus æ˜ å°„ä¸º DisChargeStatus æ˜¾ç¤º
+        // ÏµÍ³×´Ì¬£º´í·å·ÅµçÊ±½« TestStatus Ó³ÉäÎª DisChargeStatus ÏÔÊ¾
         uint8_t displayVal = rec.value;
         if (gPeakShaving.IsEnabled() &&
             gPeakShaving.GetCurrentAction() == PEAK_ACT_DISCHG &&
@@ -1475,7 +1475,7 @@ uint8_t ShowEventLog(Display *_display)
         VOID_VALU(DISPLAY_BUFF(16)) = (void *)eventValList;
     }
     else if (rec.mon_id == 1 || rec.mon_id == 2) {
-        // æ¨¡å—å¼€å…³æœº: value = (idx<<8) | onoff
+        // Ä£¿é¿ª¹Ø»ú: value = (idx<<8) | onoff
         uint8_t modIdx  = (rec.value >> 8) & 0xFF;
         uint8_t onoff   = rec.value & 0xFF;
         uint8_t src     = rec.source;
@@ -1490,14 +1490,14 @@ uint8_t ShowEventLog(Display *_display)
         VOID_VALU(DISPLAY_BUFF(16)) = (void *)modList;
     }
     else if (rec.mon_id == 3 || rec.mon_id == 4) {
-        // é€šä¿¡çŠ¶æ€: value = 0/1
+        // Í¨ĞÅ×´Ì¬: value = 0/1
         eventValList[0] = (rec.value <= 1) ? commStatusText[rec.value]
                                            : MODULE_TYPE_UNKNOWN;
         eventValList[1] = NULL;
         VOID_VALU(DISPLAY_BUFF(16)) = (void *)eventValList;
     }
     else if (rec.mon_id == 5) {
-        // ä¼‘çœ é˜²æŒ¯è¡è·³è¿‡: value = (å½“å‰å¸¦è½½ç‡ << 16) | åç¡çœ å¸¦è½½ç‡
+        // ĞİÃß·ÀÕñµ´Ìø¹ı: value = (µ±Ç°´øÔØÂÊ << 16) | ºóË¯Ãß´øÔØÂÊ
         uint16_t curRatio  = (rec.value >> 16) & 0xFFFF;
         uint16_t postRatio = rec.value & 0xFFFF;
         static uint8_t sleepSkipBuf[24];
@@ -1508,7 +1508,7 @@ uint8_t ShowEventLog(Display *_display)
         VOID_VALU(DISPLAY_BUFF(16)) = (void *)skipList;
     }
     else if (rec.mon_id == 6) {
-        // CANæ€»çº¿é”™è¯¯: value = (port << 8) | err
+        // CAN×ÜÏß´íÎó: value = (port << 8) | err
         uint8_t port = (rec.value >> 8) & 0xFF;
         uint8_t err  = rec.value & 0xFF;
         static uint8_t canErrBuf[20];
@@ -1519,7 +1519,7 @@ uint8_t ShowEventLog(Display *_display)
         VOID_VALU(DISPLAY_BUFF(16)) = (void *)canErrList;
     }
     else if (rec.mon_id == EVENT_MON_PDU_OC_SYNC_FAIL) {
-        // é…ç”µå•å…ƒè¿‡æµé˜ˆå€¼åŒæ­¥å¤±è´¥: value = (unit<<28) | (è¯»å›å€¼<<14) | è®¾å®šå€¼ï¼Œå•ä½ 0.01A
+        // Åäµçµ¥Ôª¹ıÁ÷ãĞÖµÍ¬²½Ê§°Ü: value = (unit<<28) | (¶Á»ØÖµ<<14) | Éè¶¨Öµ£¬µ¥Î» 0.01A
         uint8_t  unit = (uint8_t)((rec.value >> 28) & 0x0F);
         uint16_t rd   = (uint16_t)((rec.value >> 14) & 0x3FFF);
         uint16_t set  = (uint16_t)( rec.value        & 0x3FFF);
@@ -1545,7 +1545,7 @@ uint8_t ShowEventLog(Display *_display)
     return 1;
 }
 
-// ==================== æµ‹è¯•è®°å½•é¡µåˆ·æ–° ====================
+// ==================== ²âÊÔ¼ÇÂ¼Ò³Ë¢ĞÂ ====================
 uint8_t ShowBatTestLog(Display *_display)
 {
     if (_display == NULL) return 0;
@@ -1559,7 +1559,7 @@ uint8_t ShowBatTestLog(Display *_display)
     if (VALU16(DISPLAY_BUFF(0)) < 1)
         VALU16(DISPLAY_BUFF(0)) = 1;
 
-    // å»é‡
+    // È¥ÖØ
     if (VALU16(DISPLAY_BUFF(0)) == VALU16(DISPLAY_BUFF(20))
         && VALU16(DISPLAY_BUFF(2)) == VALU16(DISPLAY_BUFF(22)))
         return 0;
@@ -1583,8 +1583,8 @@ uint8_t ShowBatTestLog(Display *_display)
     uint16_t capX10      = *(uint16_t *)(buf + 6);
     uint8_t  complete    = buf[8];
 
-    // ä¸šåŠ¡åˆç†æ€§æ ¡éªŒï¼šè¿‡æ»¤ BuileLog åˆå§‹åŒ–å ä½è®°å½•(" H52A0_Intital")åŠæŸåæ•°æ®
-    // ç»“æŸç”µå‹(0.01V)åº”åœ¨ 10.00V~100.00Vï¼›æµ‹è¯•æ—¶é•¿(åˆ†é’Ÿ)åº” >=1
+    // ÒµÎñºÏÀíĞÔĞ£Ñé£º¹ıÂË BuileLog ³õÊ¼»¯Õ¼Î»¼ÇÂ¼(" H52A0_Intital")¼°Ëğ»µÊı¾İ
+    // ½áÊøµçÑ¹(0.01V)Ó¦ÔÚ 10.00V~100.00V£»²âÊÔÊ±³¤(·ÖÖÓ)Ó¦ >=1
     if (endVolX100 < 1000 || endVolX100 > 10000 || durMin < 1) {
         extern const uint8_t *recordUnvail1[];
         extern const uint8_t *recordUnvail2[];
@@ -1594,15 +1594,15 @@ uint8_t ShowBatTestLog(Display *_display)
         return 0;
     }
 
-    // Line 2: è®°å½•æ—¶é—´
+    // Line 2: ¼ÇÂ¼Ê±¼ä
     uint32_t ts_sec = (uint32_t)recTsMin * 60;
     VOID_VALU(DISPLAY_BUFF(4)) = ShowTimeText(ts_sec);
     DISPLAY_BUFF(8) = 0;
 
-    // Line 3: ç»“æŸç”µå‹ + å®Œæˆæ ‡å¿—
+    // Line 3: ½áÊøµçÑ¹ + Íê³É±êÖ¾
     static uint8_t lineVol[24];
     const char *suffix = complete ? "" : " noEnd";
-    snprintf((char *)lineVol, sizeof(lineVol), "ç”µå‹:%u.%02uV%s",
+    snprintf((char *)lineVol, sizeof(lineVol), "µçÑ¹:%u.%02uV%s",
              endVolX100 / 100, endVolX100 % 100, suffix);
     static const uint8_t *volList[2];
     volList[0] = lineVol;
@@ -1610,9 +1610,9 @@ uint8_t ShowBatTestLog(Display *_display)
     VOID_VALU(DISPLAY_BUFF(10)) = (void *)volList;
     DISPLAY_BUFF(9) = 0;
 
-    // Line 4: æ—¶é•¿ + æ”¾ç”µå®¹é‡
+    // Line 4: Ê±³¤ + ·ÅµçÈİÁ¿
     static uint8_t lineCap[24];
-    snprintf((char *)lineCap, sizeof(lineCap), "æ—¶é•¿:%uåˆ† å®¹é‡:%u.%uAH",
+    snprintf((char *)lineCap, sizeof(lineCap), "Ê±³¤:%u·Ö ÈİÁ¿:%u.%uAH",
              durMin, capX10 / 10, capX10 % 10);
     static const uint8_t *capList[2];
     capList[0] = lineCap;
@@ -1623,8 +1623,8 @@ uint8_t ShowBatTestLog(Display *_display)
     return 1;
 }
 
-// ==================== ç³»ç»Ÿä¿¡æ¯é¡µåˆ·æ–° ====================
-// çº¯åªè¯»ä¿¡æ¯é¡µï¼Œé‡å»ºèœå•é¡¹ï¼ˆè½¯ä»¶ç‰ˆæœ¬ä¸²ç”± itemSysInfoMenu å†… snprintf ç”Ÿæˆï¼‰
+// ==================== ÏµÍ³ĞÅÏ¢Ò³Ë¢ĞÂ ====================
+// ´¿Ö»¶ÁĞÅÏ¢Ò³£¬ÖØ½¨²Ëµ¥Ïî£¨Èí¼ş°æ±¾´®ÓÉ itemSysInfoMenu ÄÚ snprintf Éú³É£©
 uint8_t ShowSysInfo(Display *_display)
 {
     if (_display == NULL) return 0;
@@ -1634,7 +1634,7 @@ uint8_t ShowSysInfo(Display *_display)
 
 uint8_t SetRunMonPara(Display *_display)
 {
-    // é‡‡æ ·é—´éš”èŒƒå›´çº¦æŸï¼ˆ5~3600 ç§’ï¼‰
+    // ²ÉÑù¼ä¸ô·¶Î§Ô¼Êø£¨5~3600 Ãë£©
     if (g_sample_interval_s < 5)   g_sample_interval_s = 5;
     if (g_sample_interval_s > 3600) g_sample_interval_s = 3600;
 	      if (DISPLAY_ENTER_FLAG == 1) {
@@ -1659,7 +1659,7 @@ uint8_t ShowMonVarSel(Display *_display)
     extern const uint8_t *runMonNameTable[];
     extern const uint8_t *recordUnvail2[];
 
-    // Line 2: å˜é‡å
+    // Line 2: ±äÁ¿Ãû
     if (runMonNameTable[idx][0] != '\0') {
         static const uint8_t *list[2];
         list[0] = runMonNameTable[idx];
@@ -1670,8 +1670,8 @@ uint8_t ShowMonVarSel(Display *_display)
     }
     DISPLAY_BUFF(8) = 0;
 
-    // Line 3: ä½¿èƒ½/ç¦ç”¨ â€” ä»…å½“å…‰æ ‡åœ¨"ä½¿èƒ½"è¡Œ(å…¶ st_plink == ADDR8(DISPLAY_BUFF(10)))çš„ Enter ç¡®è®¤æ‰å†™ Flash
-    // è¡Œ0(ç´¢å¼• %O/$O)ä¹Ÿæ˜¯ MODIFI_PARAï¼ŒEnter åŒæ ·ç½® DISPLAY_ENTER_FLAGï¼Œå¿…é¡»åŒºåˆ†ï¼Œå¦åˆ™ä¼šè¯¯å†™ä½¿èƒ½
+    // Line 3: Ê¹ÄÜ/½ûÓÃ ¡ª ½öµ±¹â±êÔÚ"Ê¹ÄÜ"ĞĞ(Æä st_plink == ADDR8(DISPLAY_BUFF(10)))µÄ Enter È·ÈÏ²ÅĞ´ Flash
+    // ĞĞ0(Ë÷Òı %O/$O)Ò²ÊÇ MODIFI_PARA£¬Enter Í¬ÑùÖÃ DISPLAY_ENTER_FLAG£¬±ØĞëÇø·Ö£¬·ñÔò»áÎóĞ´Ê¹ÄÜ
     if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(10)))) {
         uint8_t newEn = DISPLAY_BUFF(10);
         if (newEn != g_monVarTable[idx].enabled) {
@@ -1680,7 +1680,7 @@ uint8_t ShowMonVarSel(Display *_display)
         DISPLAY_ENTER_FLAG = 0;
     }
 
-    // éç¼–è¾‘çŠ¶æ€æ—¶ä»å˜é‡åŠ è½½æ˜¾ç¤ºç¼“å­˜
+    // ·Ç±à¼­×´Ì¬Ê±´Ó±äÁ¿¼ÓÔØÏÔÊ¾»º´æ
     if (!isEditStatus(_display)) {
         DISPLAY_BUFF(10) = g_monVarTable[idx].enabled;
     }
@@ -1704,7 +1704,7 @@ uint8_t ShowEventVarSel(Display *_display)
     extern const uint8_t *eventMonNameTable[];
     extern const uint8_t *recordUnvail2[];
 
-    // Line 2: äº‹ä»¶å
+    // Line 2: ÊÂ¼şÃû
     if (eventMonNameTable[idx][0] != '\0') {
         static const uint8_t *list[2];
         list[0] = eventMonNameTable[idx];
@@ -1715,8 +1715,8 @@ uint8_t ShowEventVarSel(Display *_display)
     }
     DISPLAY_BUFF(8) = 0;
 
-    // Line 3: ä½¿èƒ½/ç¦ç”¨ â€” ä»…å½“å…‰æ ‡åœ¨"ä½¿èƒ½"è¡Œ(å…¶ st_plink == ADDR8(DISPLAY_BUFF(10)))çš„ Enter ç¡®è®¤æ‰å†™ Flash
-    // è¡Œ0(ç´¢å¼• %O/$O)ä¹Ÿæ˜¯ MODIFI_PARAï¼ŒEnter åŒæ ·ç½® DISPLAY_ENTER_FLAGï¼Œå¿…é¡»åŒºåˆ†ï¼Œå¦åˆ™ä¼šè¯¯å†™ä½¿èƒ½
+    // Line 3: Ê¹ÄÜ/½ûÓÃ ¡ª ½öµ±¹â±êÔÚ"Ê¹ÄÜ"ĞĞ(Æä st_plink == ADDR8(DISPLAY_BUFF(10)))µÄ Enter È·ÈÏ²ÅĞ´ Flash
+    // ĞĞ0(Ë÷Òı %O/$O)Ò²ÊÇ MODIFI_PARA£¬Enter Í¬ÑùÖÃ DISPLAY_ENTER_FLAG£¬±ØĞëÇø·Ö£¬·ñÔò»áÎóĞ´Ê¹ÄÜ
     if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(10)))) {
         uint8_t newEn = DISPLAY_BUFF(10);
         if (newEn != g_eventMonTable[idx].enabled) {
@@ -1725,7 +1725,7 @@ uint8_t ShowEventVarSel(Display *_display)
         DISPLAY_ENTER_FLAG = 0;
     }
 
-    // éç¼–è¾‘çŠ¶æ€æ—¶ä»å˜é‡åŠ è½½æ˜¾ç¤ºç¼“å­˜
+    // ·Ç±à¼­×´Ì¬Ê±´Ó±äÁ¿¼ÓÔØÏÔÊ¾»º´æ
     if (!isEditStatus(_display)) {
         DISPLAY_BUFF(10) = g_eventMonTable[idx].enabled;
     }
@@ -1742,62 +1742,62 @@ uint8_t ShowEventVarSel(Display *_display)
 typedef struct ParaMapItem ParaMapItem;
 
 typedef enum { DATA_U8, DATA_U16, DATA_BOOL } DataType;
-	// åˆ·æ–°é˜¶æ®µç‰¹æ®Šå¤„ç†å‡½æ•°ç±»å‹ï¼ˆé€šç”¨åŒ–è®¾è®¡ï¼‰
+	// Ë¢ĞÂ½×¶ÎÌØÊâ´¦Àíº¯ÊıÀàĞÍ£¨Í¨ÓÃ»¯Éè¼Æ£©
 typedef void (*RefreshSpecialHandler)(Display * _display, const ParaMapItem *item, void *para_val);
 
-	// 6. å®šä¹‰è®¾ç½®é˜¶æ®µç‰¹æ®Šå¤„ç†å‡½æ•°ç±»å‹
+	// 6. ¶¨ÒåÉèÖÃ½×¶ÎÌØÊâ´¦Àíº¯ÊıÀàĞÍ
 typedef void (*SetSpecialHandler)(Display * _display, uint8_t buff_val);
 
 
 typedef struct ParaMapItem {
-	    uint8_t                buff_idx;          // æ˜¾ç¤ºç¼“å†²åŒºç´¢å¼•
-	    DataType               data_type;         // æ•°æ®ç±»å‹
-	    SetSpecialHandler      special_handler;   // è®¾ç½®é˜¶æ®µç‰¹æ®Šå¤„ç†ï¼ˆNULL=æ— ï¼‰
-	    RefreshSpecialHandler  refresh_handler;   // åˆ·æ–°é˜¶æ®µç‰¹æ®Šå¤„ç†ï¼ˆNULL=æ— ï¼‰
-	    uint32_t               custom_tag;        // ç›´æ¥å¡«å…¥åŸæœ‰ SetParaId å€¼
+	    uint8_t                buff_idx;          // ÏÔÊ¾»º³åÇøË÷Òı
+	    DataType               data_type;         // Êı¾İÀàĞÍ
+	    SetSpecialHandler      special_handler;   // ÉèÖÃ½×¶ÎÌØÊâ´¦Àí£¨NULL=ÎŞ£©
+	    RefreshSpecialHandler  refresh_handler;   // Ë¢ĞÂ½×¶ÎÌØÊâ´¦Àí£¨NULL=ÎŞ£©
+	    uint32_t               custom_tag;        // Ö±½ÓÌîÈëÔ­ÓĞ SetParaId Öµ
 } ParaMapItem;
 
 
 
 	
 
-	// å®šä¹‰å‚æ•°è®¾ç½®å›è°ƒï¼ˆæ›¿ä»£ gBatteryManager.SetPbBatteryManagerParaï¼‰
+	// ¶¨Òå²ÎÊıÉèÖÃ»Øµ÷£¨Ìæ´ú gBatteryManager.SetPbBatteryManagerPara£©
 typedef void (*ParaSetCallback)(uint32_t custom_tag, void *pPara);
 
-	// å®šä¹‰å‚æ•°è·å–å›è°ƒï¼ˆæ›¿ä»£ gBatteryManager.GetPbBatteryManagerParaï¼‰
+	// ¶¨Òå²ÎÊı»ñÈ¡»Øµ÷£¨Ìæ´ú gBatteryManager.GetPbBatteryManagerPara£©
 typedef void *(*ParaGetCallback)(uint32_t custom_tag);
 
-	// æ–°å¢ï¼šé€šç”¨å‚æ•°æ“ä½œç»“æ„ä½“ï¼ˆå°è£…ä¸¤ä¸ªå›è°ƒï¼‰
+	// ĞÂÔö£ºÍ¨ÓÃ²ÎÊı²Ù×÷½á¹¹Ìå£¨·â×°Á½¸ö»Øµ÷£©
 typedef struct {
-	    ParaSetCallback set_para; // å‚æ•°è®¾ç½®å‡½æ•°
-	    ParaGetCallback get_para; // å‚æ•°è·å–å‡½æ•°
+	    ParaSetCallback set_para; // ²ÎÊıÉèÖÃº¯Êı
+	    ParaGetCallback get_para; // ²ÎÊı»ñÈ¡º¯Êı
 } ParaOperateHandler;
 
 
-	// æ ¸å¿ƒå‡½æ•°
-	// å‡½æ•°å‚æ•°æ–°å¢ï¼šé€šç”¨å‚æ•°æ“ä½œå›è°ƒ + æ˜ å°„è¡¨ + é•¿åº¦ï¼ˆå½»åº•è§£è€¦ï¼‰
+	// ºËĞÄº¯Êı
+	// º¯Êı²ÎÊıĞÂÔö£ºÍ¨ÓÃ²ÎÊı²Ù×÷»Øµ÷ + Ó³Éä±í + ³¤¶È£¨³¹µ×½âñî£©
 uint8_t MenuActiveFun(Display * _display, 
                       const ParaMapItem * para_map,
                       uint8_t MapLen,
                       const ParaOperateHandler *para_handler) {
-	    // ç©ºæŒ‡é’ˆä¿æŠ¤ï¼ˆæ–°å¢para_handleræ ¡éªŒï¼‰
+	    // ¿ÕÖ¸Õë±£»¤£¨ĞÂÔöpara_handlerĞ£Ñé£©
     if (_display == NULL || para_map == NULL || para_handler == NULL) return 1;
     if (para_handler->set_para == NULL || para_handler->get_para == NULL) return 2;
 
 
-	    // ========== ç¬¬ä¸€æ­¥ï¼šå¤„ç†å‚æ•°è®¾ç½®åˆ†æ”¯ï¼ˆç»Ÿä¸€ DATA_U8 å¤„ç†ï¼‰ ==========
+	    // ========== µÚÒ»²½£º´¦Àí²ÎÊıÉèÖÃ·ÖÖ§£¨Í³Ò» DATA_U8 ´¦Àí£© ==========
     for (uint8_t i = 0; i < MapLen; i++) {
         const ParaMapItem *item = &para_map[i];
-	        // åŒ¹é…å½“å‰ç¼“å†²åŒºé¡¹
+	        // Æ¥Åäµ±Ç°»º³åÇøÏî
         if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(item->buff_idx)))) {
-	            DISPLAY_ENTER_FLAG = 0; // ç»Ÿä¸€è®¾ç½®æ ‡å¿—ä½
+	            DISPLAY_ENTER_FLAG = 0; // Í³Ò»ÉèÖÃ±êÖ¾Î»
             
-	            // å¤„ç†è®¾ç½®é˜¶æ®µç‰¹æ®Šé€»è¾‘ï¼ˆä»…å·¥ä½œæ¨¡å¼ï¼‰
+	            // ´¦ÀíÉèÖÃ½×¶ÎÌØÊâÂß¼­£¨½ö¹¤×÷Ä£Ê½£©
             if (item->special_handler != NULL) {
                 item->special_handler(_display, VALU8(DISPLAY_BUFF(item->buff_idx)));
             }
-	            // å¤„ç†æ™®é€šå‚æ•°è®¾ç½®ï¼ˆU8/U16 ç»Ÿä¸€é€»è¾‘ï¼‰
-	        // å¤„ç†æ™®é€šå‚æ•°è®¾ç½®ï¼ˆæ— ç‰¹æ®Šé€»è¾‘ï¼‰
+	            // ´¦ÀíÆÕÍ¨²ÎÊıÉèÖÃ£¨U8/U16 Í³Ò»Âß¼­£©
+	        // ´¦ÀíÆÕÍ¨²ÎÊıÉèÖÃ£¨ÎŞÌØÊâÂß¼­£©
             else {
                 void *pPara = NULL;
                 if (item->data_type == DATA_U8 ) {
@@ -1810,24 +1810,24 @@ uint8_t MenuActiveFun(Display * _display,
 									 para_handler->set_para(item->custom_tag, pPara);
                 }
             }
-	            break; // åŒ¹é…åˆ°ä¸€ä¸ªåé€€å‡ºå¾ªç¯
+	            break; // Æ¥Åäµ½Ò»¸öºóÍË³öÑ­»·
         }
     }
 
-	    // ========== ç¬¬äºŒæ­¥ï¼šå¤„ç†éç¼–è¾‘çŠ¶æ€çš„ç¼“å†²åŒºåˆ·æ–°ï¼ˆè§£è€¦ç‰¹æ®Šå¤„ç†ï¼‰ ==========
+	    // ========== µÚ¶ş²½£º´¦Àí·Ç±à¼­×´Ì¬µÄ»º³åÇøË¢ĞÂ£¨½âñîÌØÊâ´¦Àí£© ==========
     if (!isEditStatus(_display)) {
         for (uint8_t i = 0; i < MapLen; i++) {
             const ParaMapItem *item = &para_map[i];
     
-					  // é€šç”¨åŒ–ï¼šé€šè¿‡å›è°ƒè·å–å‚æ•°ï¼ˆä¸å†ç›´æ¥è°ƒç”¨gBatteryManagerï¼‰
+					  // Í¨ÓÃ»¯£ºÍ¨¹ı»Øµ÷»ñÈ¡²ÎÊı£¨²»ÔÙÖ±½Óµ÷ÓÃgBatteryManager£©
             void *para_val = para_handler->get_para(item->custom_tag);
             if (para_val == NULL) continue;
 
-	            // ä¼˜å…ˆè°ƒç”¨åˆ·æ–°é˜¶æ®µç‰¹æ®Šå¤„ç†ï¼ˆå¦‚å»¶æ—¶å‚æ•°ç¼©æ”¾ï¼‰
+	            // ÓÅÏÈµ÷ÓÃË¢ĞÂ½×¶ÎÌØÊâ´¦Àí£¨ÈçÑÓÊ±²ÎÊıËõ·Å£©
             if (item->refresh_handler != NULL) {
                 item->refresh_handler(_display, item, para_val);
             }
-	            // æ™®é€šå‚æ•°é»˜è®¤åˆ·æ–°é€»è¾‘
+	            // ÆÕÍ¨²ÎÊıÄ¬ÈÏË¢ĞÂÂß¼­
             else {
                 switch (item->data_type) {
                     case DATA_BOOL:
@@ -1849,59 +1849,59 @@ uint8_t MenuActiveFun(Display * _display,
 }
 		
 
-	// å·¥ä½œæ¨¡å¼è®¾ç½®é˜¶æ®µç‰¹æ®Šå¤„ç†å‡½æ•°
+	// ¹¤×÷Ä£Ê½ÉèÖÃ½×¶ÎÌØÊâ´¦Àíº¯Êı
 static void handle_work_mode(Display * _display, uint8_t buff_val) {
     ChargeStatus_E status = gBatteryManager.GetPbBatteryManagerChargeStatus();
     switch (buff_val) {
-	        case 1: // è½¬æµ®å……
+	        case 1: // ×ª¸¡³ä
             if (status == EqualStatus) gBatteryManager.ChangeWorkMode(ExitFromEqual);
             else if (status == TestStatus) gBatteryManager.ChangeWorkMode(ExitFromTest);
             break;
-	        case 2: gBatteryManager.ChangeWorkMode(EnterToEqual); break; // è½¬å‡å……
-	        case 3: gBatteryManager.ChangeWorkMode(EnterToTest); break;  // è½¬æµ‹è¯•
+	        case 2: gBatteryManager.ChangeWorkMode(EnterToEqual); break; // ×ª¾ù³ä
+	        case 3: gBatteryManager.ChangeWorkMode(EnterToTest); break;  // ×ª²âÊÔ
         default: break;
     }
-	    VALU8(DISPLAY_BUFF(1)) = 0; // é‡ç½®ç¼“å†²åŒºå€¼
+	    VALU8(DISPLAY_BUFF(1)) = 0; // ÖØÖÃ»º³åÇøÖµ
 }
 
 
-	// å»¶æ—¶å‚æ•°åˆ·æ–°é˜¶æ®µç‰¹æ®Šå¤„ç†å‡½æ•°
+	// ÑÓÊ±²ÎÊıË¢ĞÂ½×¶ÎÌØÊâ´¦Àíº¯Êı
 static void refresh_delay_param(Display * _display, const ParaMapItem *item, void *para_val) {
     if (para_val == NULL || item == NULL) return;
-	    // å»¶æ—¶å‚æ•°ï¼š32ä½å®é™…å€¼ è½¬ 8ä½æ˜¾ç¤ºå€¼ï¼ˆé™¤ä»¥ç¼©æ”¾ç³»æ•°ï¼‰
+	    // ÑÓÊ±²ÎÊı£º32Î»Êµ¼ÊÖµ ×ª 8Î»ÏÔÊ¾Öµ£¨³ıÒÔËõ·ÅÏµÊı£©
     VALU8(DISPLAY_BUFF(item->buff_idx)) = (*(uint32_t*)para_val) / DELAY_SCALE;
 }
 
-// æ³¨ï¼šå‡å……å¯åŠ¨/é€€å‡ºç”µæµå·²æ”¹ä¸º 0.01C å•å­—èŠ‚ç³»æ•°ï¼ˆPB_SET_THDï¼ŒID 22ï¼‰ï¼Œæ˜¾ç¤ºå€¼å³å­˜å‚¨å€¼ï¼Œ
-//     åŸ refresh_equal_cur_pctï¼ˆå­˜å‚¨ 0.01A Ã· æ€»å®¹é‡ â†’ åç®— 0.01C æ˜¾ç¤ºï¼‰å·²ä¸å†éœ€è¦ã€‚
+// ×¢£º¾ù³äÆô¶¯/ÍË³öµçÁ÷ÒÑ¸ÄÎª 0.01C µ¥×Ö½ÚÏµÊı£¨PB_SET_THD£¬ID 22£©£¬ÏÔÊ¾Öµ¼´´æ´¢Öµ£¬
+//     Ô­ refresh_equal_cur_pct£¨´æ´¢ 0.01A ¡Â ×ÜÈİÁ¿ ¡ú ·´Ëã 0.01C ÏÔÊ¾£©ÒÑ²»ÔÙĞèÒª¡£
 
 /*
-	// æ˜ å°„è¡¨åˆå§‹åŒ–ï¼ˆæ‰€æœ‰å‡½æ•°å·²å®šä¹‰ï¼‰
+	// Ó³Éä±í³õÊ¼»¯£¨ËùÓĞº¯ÊıÒÑ¶¨Òå£©
 static const ParaMapItem PbParaMap[] = {
-	    // ç¼“å†²åŒºç´¢å¼• | æ•°æ®ç±»å‹   | è®¾ç½®é˜¶æ®µç‰¹æ®Šå¤„ç†       | åˆ·æ–°é˜¶æ®µç‰¹æ®Šå¤„ç†       | è‡ªå®šä¹‰æ ‡ç­¾ï¼ˆåŸæœ‰ SetParaIdï¼‰
-	    {0,          DATA_U8,    NULL,                  refresh_delay_param,    SetAutoEqualEn},          // è‡ªåŠ¨å‡å……
-	    {1,          DATA_U8,    handle_work_mode,      NULL,                   SetCurLimitCoeff},        // å·¥ä½œæ¨¡å¼ï¼ˆç‰¹æ®Šé¡¹ï¼‰
-	    {2,          DATA_U8,    NULL,                  NULL,                   SetCurLimitCoeff},        // é™æµç³»æ•°
-	    {3,          DATA_U8,    NULL,                  NULL,                   SetTrackMode},            // é™æµè¿½è¸ªæ¨¡å¼
-	    {4,          DATA_U8,    NULL,                  NULL,                   SetIsPbBattery},          // ç”µæ± ç±»å‹ï¼ˆé“…é…¸/é”‚ç”µï¼‰
-	    {5,          DATA_U8,    NULL,                  refresh_delay_param,    SetEqualExitMaxDuration}, // å‡å……æœ€å¤§å»¶æ—¶
-	    {6,          DATA_U8,    NULL,                  refresh_delay_param,    SetEqualExitDuration},    // å‡å……é€€å‡ºæ—¶é•¿
-	    {7,          DATA_U8,    NULL,                  refresh_delay_param,    SetFloatLockDuration},    // æµ®å……é”å®šæ—¶é•¿
-	    {8,          DATA_U8,    NULL,                  refresh_delay_param,    SetBattTestDuration},     // ç”µæ± æµ‹è¯•æ—¶é•¿
-	    {9,          DATA_U8,    NULL,                  NULL,                   SetEqualStartCoef},       // å‡å……å¯åŠ¨ç³»æ•°
-    {11,         DATA_U8,    NULL,                  NULL,                   SetEqualExitCoef},        // å‡å……é€€å‡ºç³»æ•°
-    {15,         DATA_U16,   NULL,                  NULL,                   SetBattRateCap1},         // ç”µæ± å®¹é‡1
-	    {17,         DATA_U16,   NULL,                  NULL,                   SetBattRateCap2},         // ç”µæ± å®¹é‡2
-	    {19,         DATA_U16,   NULL,                  NULL,                   SetBattRateCap3},         // ç”µæ± å®¹é‡3
-	    {21,         DATA_U16,   NULL,                  NULL,                   SetBattRateCap4},         // ç”µæ± å®¹é‡4
-	    {23,         DATA_U8,    NULL,                  NULL,                   SetBattCurEn1},           // ç”µæ± åˆ†è·¯1ä½¿èƒ½
-	    {24,         DATA_U8,    NULL,                  NULL,                   SetBattCurEn2},           // ç”µæ± åˆ†è·¯2ä½¿èƒ½
-	    {25,         DATA_U8,    NULL,                  NULL,                   SetBattCurEn3},           // ç”µæ± åˆ†è·¯3ä½¿èƒ½
-	    {26,         DATA_U8,    NULL,                  NULL,                   SetBattCurEn4},           // ç”µæ± åˆ†è·¯4ä½¿èƒ½
-	    {27,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange1},        // åˆ†è·¯1é‡ç¨‹
-	    {29,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange2},        // åˆ†è·¯2é‡ç¨‹
-	    {31,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange3},        // åˆ†è·¯3é‡ç¨‹
-	    {33,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange4},        // åˆ†è·¯4é‡ç¨‹
+	    // »º³åÇøË÷Òı | Êı¾İÀàĞÍ   | ÉèÖÃ½×¶ÎÌØÊâ´¦Àí       | Ë¢ĞÂ½×¶ÎÌØÊâ´¦Àí       | ×Ô¶¨Òå±êÇ©£¨Ô­ÓĞ SetParaId£©
+	    {0,          DATA_U8,    NULL,                  refresh_delay_param,    SetAutoEqualEn},          // ×Ô¶¯¾ù³ä
+	    {1,          DATA_U8,    handle_work_mode,      NULL,                   SetCurLimitCoeff},        // ¹¤×÷Ä£Ê½£¨ÌØÊâÏî£©
+	    {2,          DATA_U8,    NULL,                  NULL,                   SetCurLimitCoeff},        // ÏŞÁ÷ÏµÊı
+	    {3,          DATA_U8,    NULL,                  NULL,                   SetTrackMode},            // ÏŞÁ÷×·×ÙÄ£Ê½
+	    {4,          DATA_U8,    NULL,                  NULL,                   SetIsPbBattery},          // µç³ØÀàĞÍ£¨Ç¦Ëá/ï®µç£©
+	    {5,          DATA_U8,    NULL,                  refresh_delay_param,    SetEqualExitMaxDuration}, // ¾ù³ä×î´óÑÓÊ±
+	    {6,          DATA_U8,    NULL,                  refresh_delay_param,    SetEqualExitDuration},    // ¾ù³äÍË³öÊ±³¤
+	    {7,          DATA_U8,    NULL,                  refresh_delay_param,    SetFloatLockDuration},    // ¸¡³äËø¶¨Ê±³¤
+	    {8,          DATA_U8,    NULL,                  refresh_delay_param,    SetBattTestDuration},     // µç³Ø²âÊÔÊ±³¤
+	    {9,          DATA_U8,    NULL,                  NULL,                   SetEqualStartCoef},       // ¾ù³äÆô¶¯ÏµÊı
+    {11,         DATA_U8,    NULL,                  NULL,                   SetEqualExitCoef},        // ¾ù³äÍË³öÏµÊı
+    {15,         DATA_U16,   NULL,                  NULL,                   SetBattRateCap1},         // µç³ØÈİÁ¿1
+	    {17,         DATA_U16,   NULL,                  NULL,                   SetBattRateCap2},         // µç³ØÈİÁ¿2
+	    {19,         DATA_U16,   NULL,                  NULL,                   SetBattRateCap3},         // µç³ØÈİÁ¿3
+	    {21,         DATA_U16,   NULL,                  NULL,                   SetBattRateCap4},         // µç³ØÈİÁ¿4
+	    {23,         DATA_U8,    NULL,                  NULL,                   SetBattCurEn1},           // µç³Ø·ÖÂ·1Ê¹ÄÜ
+	    {24,         DATA_U8,    NULL,                  NULL,                   SetBattCurEn2},           // µç³Ø·ÖÂ·2Ê¹ÄÜ
+	    {25,         DATA_U8,    NULL,                  NULL,                   SetBattCurEn3},           // µç³Ø·ÖÂ·3Ê¹ÄÜ
+	    {26,         DATA_U8,    NULL,                  NULL,                   SetBattCurEn4},           // µç³Ø·ÖÂ·4Ê¹ÄÜ
+	    {27,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange1},        // ·ÖÂ·1Á¿³Ì
+	    {29,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange2},        // ·ÖÂ·2Á¿³Ì
+	    {31,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange3},        // ·ÖÂ·3Á¿³Ì
+	    {33,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange4},        // ·ÖÂ·4Á¿³Ì
 };
 #define MAP_LEN (sizeof(PbParaMap)/sizeof(ParaMapItem))
 */
@@ -1910,72 +1910,72 @@ static const ParaMapItem PbParaMap[] = {
 
 
 static const ParaMapItem PbBattParaMap[] = {
-	    // ç¼“å†²åŒºç´¢å¼• | æ•°æ®ç±»å‹   | è®¾ç½®é˜¶æ®µç‰¹æ®Šå¤„ç† | åˆ·æ–°é˜¶æ®µç‰¹æ®Šå¤„ç† | è‡ªå®šä¹‰æ ‡ç­¾ï¼ˆSetParaIdï¼‰
-	    {1,          DATA_U8,    NULL,                  NULL,                   SetBattCurEn1},           // ç”µæ± åˆ†è·¯1ä½¿èƒ½ï¼ˆX=1ï¼‰
-	    {2,          DATA_U8,    NULL,                  NULL,                   SetBattCurEn2},           // ç”µæ± åˆ†è·¯2ä½¿èƒ½ï¼ˆX=2ï¼‰
-	    {3,          DATA_U8,    NULL,                  NULL,                   SetBattCurEn3},           // ç”µæ± åˆ†è·¯3ä½¿èƒ½ï¼ˆX=3ï¼‰
-	    {4,          DATA_U8,    NULL,                  NULL,                   SetBattCurEn4},           // ç”µæ± åˆ†è·¯4ä½¿èƒ½ï¼ˆX=4ï¼‰
-	    {5,          DATA_U16,   NULL,                  NULL,                   SetBattRateCap1},         // ç”µæ± å®¹é‡1ï¼ˆX=5ï¼‰
-	    {7,          DATA_U16,   NULL,                  NULL,                   SetBattRateCap2},         // ç”µæ± å®¹é‡2ï¼ˆX=7ï¼‰
-	    {9,          DATA_U16,   NULL,                  NULL,                   SetBattRateCap3},         // ç”µæ± å®¹é‡3ï¼ˆX=9ï¼‰
-	    {11,         DATA_U16,   NULL,                  NULL,                   SetBattRateCap4},         // ç”µæ± å®¹é‡4ï¼ˆX=11ï¼‰
-	    {13,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange1},        // åˆ†è·¯1é‡ç¨‹ï¼ˆX=13ï¼‰
-	    {15,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange2},        // åˆ†è·¯2é‡ç¨‹ï¼ˆX=15ï¼‰
-	    {17,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange3},        // åˆ†è·¯3é‡ç¨‹ï¼ˆX=17ï¼‰
-	    {19,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange4},        // åˆ†è·¯4é‡ç¨‹ï¼ˆX=19ï¼‰
+	    // »º³åÇøË÷Òı | Êı¾İÀàĞÍ   | ÉèÖÃ½×¶ÎÌØÊâ´¦Àí | Ë¢ĞÂ½×¶ÎÌØÊâ´¦Àí | ×Ô¶¨Òå±êÇ©£¨SetParaId£©
+	    {1,          DATA_U8,    NULL,                  NULL,                   SetBattCurEn1},           // µç³Ø·ÖÂ·1Ê¹ÄÜ£¨X=1£©
+	    {2,          DATA_U8,    NULL,                  NULL,                   SetBattCurEn2},           // µç³Ø·ÖÂ·2Ê¹ÄÜ£¨X=2£©
+	    {3,          DATA_U8,    NULL,                  NULL,                   SetBattCurEn3},           // µç³Ø·ÖÂ·3Ê¹ÄÜ£¨X=3£©
+	    {4,          DATA_U8,    NULL,                  NULL,                   SetBattCurEn4},           // µç³Ø·ÖÂ·4Ê¹ÄÜ£¨X=4£©
+	    {5,          DATA_U16,   NULL,                  NULL,                   SetBattRateCap1},         // µç³ØÈİÁ¿1£¨X=5£©
+	    {7,          DATA_U16,   NULL,                  NULL,                   SetBattRateCap2},         // µç³ØÈİÁ¿2£¨X=7£©
+	    {9,          DATA_U16,   NULL,                  NULL,                   SetBattRateCap3},         // µç³ØÈİÁ¿3£¨X=9£©
+	    {11,         DATA_U16,   NULL,                  NULL,                   SetBattRateCap4},         // µç³ØÈİÁ¿4£¨X=11£©
+	    {13,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange1},        // ·ÖÂ·1Á¿³Ì£¨X=13£©
+	    {15,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange2},        // ·ÖÂ·2Á¿³Ì£¨X=15£©
+	    {17,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange3},        // ·ÖÂ·3Á¿³Ì£¨X=17£©
+	    {19,         DATA_U16,   NULL,                  NULL,                   SetBattCurRange4},        // ·ÖÂ·4Á¿³Ì£¨X=19£©
 };
 #define PbBattParaMap_LEN (sizeof(PbBattParaMap)/sizeof(ParaMapItem))
 
 
 
 static const ParaMapItem PbEqualParaMap[] = {
-	    // ç¼“å†²åŒºç´¢å¼• | æ•°æ®ç±»å‹   | è®¾ç½®é˜¶æ®µç‰¹æ®Šå¤„ç†       | åˆ·æ–°é˜¶æ®µç‰¹æ®Šå¤„ç†       | è‡ªå®šä¹‰æ ‡ç­¾ï¼ˆSetParaIdï¼‰
-	    {0,          DATA_U8,    handle_work_mode,      NULL,                   SetCurLimitCoeff},        // å……ç”µæ¨¡å¼åˆ‡æ¢ï¼ˆX=0ï¼Œå·¥ä½œæ¨¡å¼ç‰¹æ®Šå¤„ç†ï¼‰
-	    {1,          DATA_U8,    NULL,                  NULL,                     SetAutoEqualEn},          // è‡ªåŠ¨å‡å……ï¼ˆX=1ï¼Œå»¶æ—¶å‚æ•°åˆ·æ–°ï¼‰
-			{2,          DATA_U16,   NULL,                  NULL,                   SetBattFloatVolt},        // æµ®å……ç”µå‹
-			{4,          DATA_U16,   NULL,                  NULL,                   SetBattEqualVolt},        // å‡å……ç”µå‹
-	    {6,          DATA_U8,    NULL,                  refresh_delay_param,    SetEqualExitMaxDuration}, // å‡å……æŒç»­æ—¶é•¿ï¼ˆX=6ï¼Œå»¶æ—¶å‚æ•°åˆ·æ–°ï¼‰
-	    {7,          DATA_U8,    NULL,                  refresh_delay_param,    SetEqualExitDuration},    // å‡å……é€€å‡ºå»¶æ—¶ï¼ˆX=7ï¼Œå»¶æ—¶å‚æ•°åˆ·æ–°ï¼‰
-	    {8,          DATA_U8,    NULL,                  refresh_delay_param,    SetFloatLockDuration},    // æµ®å……é”å®šæ—¶é•¿ï¼ˆX=8ï¼Œå»¶æ—¶å‚æ•°åˆ·æ–°ï¼‰
-	    {9,          DATA_U8,    NULL,                  NULL,                   SetEqualStartCoef},       // å‡å……å¯åŠ¨ç³»æ•°(0.01C)ï¼ˆX=9ï¼‰
-	    {11,         DATA_U8,    NULL,                  NULL,                   SetEqualExitCoef},        // å‡å……é€€å‡ºç³»æ•°(0.01C)ï¼ˆX=11ï¼‰
-	    {13,         DATA_U8,    NULL,                  NULL,                   SetAutoEqualPeriodEn},    // å‘¨æœŸå‡å……ä½¿èƒ½ï¼ˆX=13ï¼Œå¼€/å…³ï¼‰
-	    {14,         DATA_U16,   NULL,                  NULL,                   SetAutoEqualPeriod},     // å‡å……å‘¨æœŸ(0.1å¤©ç²¾åº¦)ï¼ˆX=14ï¼‰
-	    // æ³¨ï¼šæµ®å……ç”µå‹/å‡å……ç”µå‹æ— å¯¹åº”SetParaIdï¼Œè‹¥éœ€æ·»åŠ å¯è¡¥å……è‡ªå®šä¹‰æ ‡ç­¾
+	    // »º³åÇøË÷Òı | Êı¾İÀàĞÍ   | ÉèÖÃ½×¶ÎÌØÊâ´¦Àí       | Ë¢ĞÂ½×¶ÎÌØÊâ´¦Àí       | ×Ô¶¨Òå±êÇ©£¨SetParaId£©
+	    {0,          DATA_U8,    handle_work_mode,      NULL,                   SetCurLimitCoeff},        // ³äµçÄ£Ê½ÇĞ»»£¨X=0£¬¹¤×÷Ä£Ê½ÌØÊâ´¦Àí£©
+	    {1,          DATA_U8,    NULL,                  NULL,                     SetAutoEqualEn},          // ×Ô¶¯¾ù³ä£¨X=1£¬ÑÓÊ±²ÎÊıË¢ĞÂ£©
+			{2,          DATA_U16,   NULL,                  NULL,                   SetBattFloatVolt},        // ¸¡³äµçÑ¹
+			{4,          DATA_U16,   NULL,                  NULL,                   SetBattEqualVolt},        // ¾ù³äµçÑ¹
+	    {6,          DATA_U8,    NULL,                  refresh_delay_param,    SetEqualExitMaxDuration}, // ¾ù³ä³ÖĞøÊ±³¤£¨X=6£¬ÑÓÊ±²ÎÊıË¢ĞÂ£©
+	    {7,          DATA_U8,    NULL,                  refresh_delay_param,    SetEqualExitDuration},    // ¾ù³äÍË³öÑÓÊ±£¨X=7£¬ÑÓÊ±²ÎÊıË¢ĞÂ£©
+	    {8,          DATA_U8,    NULL,                  refresh_delay_param,    SetFloatLockDuration},    // ¸¡³äËø¶¨Ê±³¤£¨X=8£¬ÑÓÊ±²ÎÊıË¢ĞÂ£©
+	    {9,          DATA_U8,    NULL,                  NULL,                   SetEqualStartCoef},       // ¾ù³äÆô¶¯ÏµÊı(0.01C)£¨X=9£©
+	    {11,         DATA_U8,    NULL,                  NULL,                   SetEqualExitCoef},        // ¾ù³äÍË³öÏµÊı(0.01C)£¨X=11£©
+	    {13,         DATA_U8,    NULL,                  NULL,                   SetAutoEqualPeriodEn},    // ÖÜÆÚ¾ù³äÊ¹ÄÜ£¨X=13£¬¿ª/¹Ø£©
+	    {14,         DATA_U16,   NULL,                  NULL,                   SetAutoEqualPeriod},     // ¾ù³äÖÜÆÚ(0.1Ìì¾«¶È)£¨X=14£©
+	    // ×¢£º¸¡³äµçÑ¹/¾ù³äµçÑ¹ÎŞ¶ÔÓ¦SetParaId£¬ÈôĞèÌí¼Ó¿É²¹³ä×Ô¶¨Òå±êÇ©
 	    };
 #define PbEqualParaMap_LEN (sizeof(PbEqualParaMap)/sizeof(ParaMapItem))
 
 
 
 static const ParaMapItem PbLimitParaMap[] = {
-	    // ç¼“å†²åŒºç´¢å¼• | æ•°æ®ç±»å‹   | è®¾ç½®é˜¶æ®µç‰¹æ®Šå¤„ç† | åˆ·æ–°é˜¶æ®µç‰¹æ®Šå¤„ç† | è‡ªå®šä¹‰æ ‡ç­¾ï¼ˆSetParaIdï¼‰
-	    {0,          DATA_U8,    NULL,                  NULL,                   SetTrackMode},            // é™æµæ¨¡å¼åˆ‡æ¢ï¼ˆX=0ï¼Œé™æµè¿½è¸ªæ¨¡å¼ï¼‰
-	    {1,          DATA_U8,    NULL,                  NULL,                   SetCurLimitCoeff},        // é™æµç³»æ•°ï¼ˆX=1ï¼‰
-    {2,          DATA_U8,    NULL,                  NULL,                   SetIsPbBattery},          // ç”µæ± ç±»å‹ï¼ˆé“…é…¸/é”‚ç”µ,X=2ï¼‰
-		{5,          DATA_U16,   NULL,                  NULL,                   SetLowLimitVolt},        // æœ€ä½è°ƒèŠ‚ç”µå‹ï¼ˆå®‰å…¨ç”µå‹ï¼‰
-			{7,          DATA_U16,   NULL,                  NULL,                   SetBattTestVolt},        // æµ‹è¯•ç”µå‹
-	    {9,          DATA_U8,    NULL,                  refresh_delay_param,    SetBattTestDuration},     // æµ‹è¯•æŒç»­æ—¶é•¿ï¼ˆX=9ï¼Œå»¶æ—¶å‚æ•°åˆ·æ–°ï¼‰
-	    // æ³¨ï¼šå®‰å…¨ç”µå‹/æµ‹è¯•ç”µå‹æ— å¯¹åº”SetParaIdï¼Œè‹¥éœ€æ·»åŠ å¯è¡¥å……è‡ªå®šä¹‰æ ‡ç­¾
+	    // »º³åÇøË÷Òı | Êı¾İÀàĞÍ   | ÉèÖÃ½×¶ÎÌØÊâ´¦Àí | Ë¢ĞÂ½×¶ÎÌØÊâ´¦Àí | ×Ô¶¨Òå±êÇ©£¨SetParaId£©
+	    {0,          DATA_U8,    NULL,                  NULL,                   SetTrackMode},            // ÏŞÁ÷Ä£Ê½ÇĞ»»£¨X=0£¬ÏŞÁ÷×·×ÙÄ£Ê½£©
+	    {1,          DATA_U8,    NULL,                  NULL,                   SetCurLimitCoeff},        // ÏŞÁ÷ÏµÊı£¨X=1£©
+    {2,          DATA_U8,    NULL,                  NULL,                   SetIsPbBattery},          // µç³ØÀàĞÍ£¨Ç¦Ëá/ï®µç,X=2£©
+		{5,          DATA_U16,   NULL,                  NULL,                   SetLowLimitVolt},        // ×îµÍµ÷½ÚµçÑ¹£¨°²È«µçÑ¹£©
+			{7,          DATA_U16,   NULL,                  NULL,                   SetBattTestVolt},        // ²âÊÔµçÑ¹
+	    {9,          DATA_U8,    NULL,                  refresh_delay_param,    SetBattTestDuration},     // ²âÊÔ³ÖĞøÊ±³¤£¨X=9£¬ÑÓÊ±²ÎÊıË¢ĞÂ£©
+	    // ×¢£º°²È«µçÑ¹/²âÊÔµçÑ¹ÎŞ¶ÔÓ¦SetParaId£¬ÈôĞèÌí¼Ó¿É²¹³ä×Ô¶¨Òå±êÇ©
 };
 #define PbLimitParaMap_LEN (sizeof(PbLimitParaMap)/sizeof(ParaMapItem))
 
 
 
-	// é€‚é…gBatteryManagerçš„å‚æ•°è®¾ç½®å›è°ƒ
+	// ÊÊÅägBatteryManagerµÄ²ÎÊıÉèÖÃ»Øµ÷
 static void pb_para_set_callback(uint32_t custom_tag, void *pPara) {
 	  
-		   SetParaId para_id = (SetParaId)custom_tag; // å¤ç”¨åŸ para_id å€¼
+		   SetParaId para_id = (SetParaId)custom_tag; // ¸´ÓÃÔ­ para_id Öµ
     gBatteryManager.SetPbBatteryManagerPara(para_id, pPara);
 }
 
-	// é€‚é…gBatteryManagerçš„å‚æ•°è·å–å›è°ƒ
+	// ÊÊÅägBatteryManagerµÄ²ÎÊı»ñÈ¡»Øµ÷
 static void *pb_para_get_callback(uint32_t custom_tag) {
 	
-		  SetParaId para_id = (SetParaId)custom_tag; // å¤ç”¨åŸ para_id å€¼
+		  SetParaId para_id = (SetParaId)custom_tag; // ¸´ÓÃÔ­ para_id Öµ
     return gBatteryManager.GetPbBatteryManagerPara(para_id);
 }
 
-	// å®šä¹‰é“…é…¸ç”µæ± çš„å‚æ•°æ“ä½œå¤„ç†å™¨ï¼ˆå¯å¤ç”¨ï¼‰
+	// ¶¨ÒåÇ¦Ëáµç³ØµÄ²ÎÊı²Ù×÷´¦ÀíÆ÷£¨¿É¸´ÓÃ£©
 static const ParaOperateHandler pb_para_handler = {
    pb_para_set_callback,
    pb_para_get_callback
@@ -2005,11 +2005,11 @@ uint8_t SetSocSohMenu(Display * _display)
     if (DISPLAY_ENTER_FLAG == 1) {
         DISPLAY_ENTER_FLAG = 0;
 
-        uint8_t row  = _display->m_coursItem; // 0=åˆ†è·¯, 1=SOC, 2=SOH
-        uint8_t ch   = VALU8(DISPLAY_BUFF(0)); // åˆ†è·¯0-3
+        uint8_t row  = _display->m_coursItem; // 0=·ÖÂ·, 1=SOC, 2=SOH
+        uint8_t ch   = VALU8(DISPLAY_BUFF(0)); // ·ÖÂ·0-3
 
         if (row == 1) {
-            // è®¾ç½®SOCï¼ŒSOHå¡«å½“å‰å€¼ï¼ˆResetSocSohç­¾åè¦æ±‚å››ä¸ªå‚æ•°ï¼‰
+            // ÉèÖÃSOC£¬SOHÌîµ±Ç°Öµ£¨ResetSocSohÇ©ÃûÒªÇóËÄ¸ö²ÎÊı£©
             uint8_t socVal = VALU8(DISPLAY_BUFF(1));
             if (socVal > 100) socVal = 100;
             gBatteryManager.ResetSocSoh(ch, BAT_RESET_SOC_ONLY,
@@ -2017,7 +2017,7 @@ uint8_t SetSocSohMenu(Display * _display)
                                         (int16_t)gBatteryManager.GetBatSoh(ch));
         } 
 //				else if (row == 2) {
-//            // è®¾ç½®SOHï¼ŒSOCå¡«å½“å‰å€¼
+//            // ÉèÖÃSOH£¬SOCÌîµ±Ç°Öµ
 //            uint8_t sohVal = VALU8(DISPLAY_BUFF(2));
 //            if (sohVal > 100) sohVal = 100;
 //            gBatteryManager.ResetSocSoh(ch, BAT_RESET_SOH_ONLY,
@@ -2030,7 +2030,7 @@ uint8_t SetSocSohMenu(Display * _display)
 
 
 static const ParaMapItem AlarmSetParaMap[] = {
-	    // ç¼“å†²åŒºç´¢å¼• | æ•°æ®ç±»å‹   | è®¾ç½®é˜¶æ®µç‰¹æ®Šå¤„ç† | åˆ·æ–°é˜¶æ®µç‰¹æ®Šå¤„ç† | è‡ªå®šä¹‰æ ‡ç­¾ï¼ˆSetParaIdï¼‰
+	    // »º³åÇøË÷Òı | Êı¾İÀàĞÍ   | ÉèÖÃ½×¶ÎÌØÊâ´¦Àí | Ë¢ĞÂ½×¶ÎÌØÊâ´¦Àí | ×Ô¶¨Òå±êÇ©£¨SetParaId£©
     {0,          DATA_U16,    NULL,               NULL,             SET_OVER_AC_VOLT},           
     {2,          DATA_U16,     NULL,               NULL,            SET_LOW_AC_VOLT},       
     {4,          DATA_U16,     NULL,               NULL,            SET_OVER_AC_FRQ},         
@@ -2042,23 +2042,23 @@ static const ParaMapItem AlarmSetParaMap[] = {
     {16,         DATA_U16,     NULL,               NULL,            SET_OVER_DC_VOLT}, 		
 		{18,         DATA_U16,     NULL,               NULL,            SET_LOW_DC_VOLT}, 
 		
-	    // æ³¨ï¼šå®‰å…¨ç”µå‹/æµ‹è¯•ç”µå‹æ— å¯¹åº”SetParaIdï¼Œè‹¥éœ€æ·»åŠ å¯è¡¥å……è‡ªå®šä¹‰æ ‡ç­¾
+	    // ×¢£º°²È«µçÑ¹/²âÊÔµçÑ¹ÎŞ¶ÔÓ¦SetParaId£¬ÈôĞèÌí¼Ó¿É²¹³ä×Ô¶¨Òå±êÇ©
 };
 #define AlarmSetMap_LEN (sizeof(AlarmSetParaMap)/sizeof(ParaMapItem))
 	
 
 static void alarm_para_set_callback(uint32_t custom_tag, void *pPara) {
 	  
-		   AlarmParaIdx para_id = (AlarmParaIdx)custom_tag; // å¤ç”¨åŸ para_id å€¼
+		   AlarmParaIdx para_id = (AlarmParaIdx)custom_tag; // ¸´ÓÃÔ­ para_id Öµ
    
 	   SetAlarmPara(para_id, *(uint16_t *)pPara,0);
 	
 }
 
-	// é€‚é…å‘Šè­¦ç³»ç»Ÿçš„å‚æ•°è·å–å›è°ƒ
+	// ÊÊÅä¸æ¾¯ÏµÍ³µÄ²ÎÊı»ñÈ¡»Øµ÷
 static void *alarm_para_get_callback(uint32_t custom_tag) {
 	static uint16_t dat;
-		  AlarmParaIdx para_id = (AlarmParaIdx)custom_tag; // å¤ç”¨åŸ para_id å€¼
+		  AlarmParaIdx para_id = (AlarmParaIdx)custom_tag; // ¸´ÓÃÔ­ para_id Öµ
 	  ;
 	 if(GetAlarmPara(para_id, dat, 0)){
 		 return &dat;
@@ -2071,7 +2071,7 @@ static void *alarm_para_get_callback(uint32_t custom_tag) {
    
 }
 
-	// å®šä¹‰å‘Šè­¦å‚æ•°æ“ä½œå¤„ç†å™¨ï¼ˆå¯å¤ç”¨ï¼‰
+	// ¶¨Òå¸æ¾¯²ÎÊı²Ù×÷´¦ÀíÆ÷£¨¿É¸´ÓÃ£©
 static const ParaOperateHandler alarm_para_handler = {
    alarm_para_set_callback,
    alarm_para_get_callback
@@ -2087,52 +2087,52 @@ uint8_t  SetAlarmThdMenu(Display *_display)
 
 uint8_t SetDiAlarmThdMenu(Display *_display)
 {
-						// 1. é€‰æ‹©äº†ç¬¬ 0 è¡Œï¼ˆå‘Šè­¦é€šé“/åºå·ï¼‰
+						// 1. Ñ¡ÔñÁËµÚ 0 ĞĞ£¨¸æ¾¯Í¨µÀ/ĞòºÅ£©
 							if (GetItemLineNoEnter(_display, ADDR8(DISPLAY_BUFF(0)))) {
 									uint16_t val;
 									
-									// é€šé“å‘ç”Ÿå˜åŒ– â†’ é‡æ–°åŠ è½½è¯¥é€šé“çš„å‘Šè­¦ç±»å‹ã€è§¦å‘æ–¹å¼
+									// Í¨µÀ·¢Éú±ä»¯ ¡ú ÖØĞÂ¼ÓÔØ¸ÃÍ¨µÀµÄ¸æ¾¯ÀàĞÍ¡¢´¥·¢·½Ê½
 									if (VALU8(DISPLAY_BUFF(10)) != VALU8(DISPLAY_BUFF(0))) {
-											// è¯»å–å‘Šè­¦ç±»å‹
+											// ¶ÁÈ¡¸æ¾¯ÀàĞÍ
 											if (GetAlarmPara(SET_DI_TYPE, val, VALU8(DISPLAY_BUFF(0)) + 1)) {
 													VALU8(DISPLAY_BUFF(1)) = (uint8_t)val;
 											}
-											// è¯»å–è§¦å‘æ–¹å¼
+											// ¶ÁÈ¡´¥·¢·½Ê½
 											if (GetAlarmPara(SET_DI_MODE, val, VALU8(DISPLAY_BUFF(0)) + 1)) {
 													VALU8(DISPLAY_BUFF(2)) = (uint8_t)val;
 											}
 											
-											// æ›´æ–°ç¼“å­˜æ ‡è®°
+											// ¸üĞÂ»º´æ±ê¼Ç
 											VALU8(DISPLAY_BUFF(10)) = VALU8(DISPLAY_BUFF(0));
 									}
 									
 									DISPLAY_ENTER_FLAG = 0;
 							}
-							// 2. ç¼–è¾‘ç¬¬ 1 è¡Œ â†’ ä¿å­˜å‘Šè­¦ç±»å‹
+							// 2. ±à¼­µÚ 1 ĞĞ ¡ú ±£´æ¸æ¾¯ÀàĞÍ
 							else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(1)))) {
 									uint16_t tmp16 = VALU8(DISPLAY_BUFF(1));
 									SetAlarmPara(SET_DI_TYPE, tmp16, VALU8(DISPLAY_BUFF(0)) + 1);
 									DISPLAY_ENTER_FLAG = 0;
 							}
-							// 3. ç¼–è¾‘ç¬¬ 2 è¡Œ â†’ ä¿å­˜è§¦å‘æ–¹å¼ï¼ˆä¿®å¤ï¼šåŸä»£ç é‡å¤åˆ¤æ–­è¡Œ1ï¼‰
+							// 3. ±à¼­µÚ 2 ĞĞ ¡ú ±£´æ´¥·¢·½Ê½£¨ĞŞ¸´£ºÔ­´úÂëÖØ¸´ÅĞ¶ÏĞĞ1£©
 							else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(2)))) {
 									uint16_t tmp16 = VALU8(DISPLAY_BUFF(2));
 									SetAlarmPara(SET_DI_MODE, tmp16, VALU8(DISPLAY_BUFF(0)) + 1);
 									DISPLAY_ENTER_FLAG = 0;
 							}
 							
-						 // éç¼–è¾‘çŠ¶æ€ â†’ åŒæ­¥æ˜¾ç¤ºå‚æ•°ï¼ˆé˜²æ­¢ç•Œé¢ä¸åˆ·æ–°ï¼‰
+						 // ·Ç±à¼­×´Ì¬ ¡ú Í¬²½ÏÔÊ¾²ÎÊı£¨·ÀÖ¹½çÃæ²»Ë¢ĞÂ£©
 							if (!isEditStatus(_display)) {
 									uint16_t val;
 									
-									// åŒæ­¥å‘Šè­¦ç±»å‹æ˜¾ç¤º
+									// Í¬²½¸æ¾¯ÀàĞÍÏÔÊ¾
 									if (VALU8(DISPLAY_BUFF(9)) != VALU8(DISPLAY_BUFF(1))) {
 											GetAlarmPara(SET_DI_TYPE, val, VALU8(DISPLAY_BUFF(0)) + 1);
 											VALU8(DISPLAY_BUFF(1)) = (uint8_t)val;
 											VALU8(DISPLAY_BUFF(9)) = VALU8(DISPLAY_BUFF(1));
 									}
 									
-									// åŒæ­¥è§¦å‘æ–¹å¼æ˜¾ç¤ºï¼ˆä¿®å¤ï¼šåŸä»£ç ç”¨é”™å®ï¼‰
+									// Í¬²½´¥·¢·½Ê½ÏÔÊ¾£¨ĞŞ¸´£ºÔ­´úÂëÓÃ´íºê£©
 									if (VALU8(DISPLAY_BUFF(8)) != VALU8(DISPLAY_BUFF(2))) {
 											GetAlarmPara(SET_DI_MODE, val, VALU8(DISPLAY_BUFF(0)) + 1);
 											VALU8(DISPLAY_BUFF(2)) = (uint8_t)val;
@@ -2140,17 +2140,17 @@ uint8_t SetDiAlarmThdMenu(Display *_display)
 									}
 							}
 
-    // å¿…é¡»æ·»åŠ è¿”å›å€¼
+    // ±ØĞëÌí¼Ó·µ»ØÖµ
     return 0;
 
 }
 
-// ==================== å¹²æ¥ç‚¹ï¼šè§¦å‘ç±»å‹è®¾ç½® ====================
+// ==================== ¸É½Óµã£º´¥·¢ÀàĞÍÉèÖÃ ====================
 extern void FillRuleIndexList(uint8_t node);
 
 uint8_t DryContactTypeActive(Display *_display)
 {
-    // é€šé“åˆ‡æ¢ â†’ è½½å…¥è¯¥é€šé“å·²å­˜ç”µå¹³
+    // Í¨µÀÇĞ»» ¡ú ÔØÈë¸ÃÍ¨µÀÒÑ´æµçÆ½
     if (GetItemLineNoEnter(_display, ADDR8(DISPLAY_BUFF(0)))) {
         uint8_t ch = VALU8(DISPLAY_BUFF(0));
         if (VALU8(DISPLAY_BUFF(8)) != ch) {
@@ -2159,7 +2159,7 @@ uint8_t DryContactTypeActive(Display *_display)
         }
         DISPLAY_ENTER_FLAG = 0;
     }
-    // ç”µå¹³ç¼–è¾‘ä¿å­˜
+    // µçÆ½±à¼­±£´æ
     else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(1)))) {
         uint8_t ch  = VALU8(DISPLAY_BUFF(0));
         uint8_t lvl = VALU8(DISPLAY_BUFF(1));
@@ -2184,7 +2184,7 @@ uint8_t DryContactTypeActive(Display *_display)
         }
         DISPLAY_ENTER_FLAG = 0;
     }
-    // éç¼–è¾‘ â†’ åŒæ­¥æ˜¾ç¤º
+    // ·Ç±à¼­ ¡ú Í¬²½ÏÔÊ¾
     if (!isEditStatus(_display)) {
         uint8_t ch = VALU8(DISPLAY_BUFF(0));
         if (VALU8(DISPLAY_BUFF(8)) != ch) {
@@ -2195,7 +2195,7 @@ uint8_t DryContactTypeActive(Display *_display)
     return 0;
 }
 
-// ==================== å¹²æ¥ç‚¹ï¼šè§„åˆ™è®¾ç½® ====================
+// ==================== ¸É½Óµã£º¹æÔòÉèÖÃ ====================
 static uint8_t RuleIndexCountOf2(uint8_t node) {
     switch (node) {
         case 0: return 9;  case 1: return 11; case 2: return 10;
@@ -2209,7 +2209,7 @@ static void DryContactRuleSave(Display *_display, uint8_t rule)
     uint8_t enable = VALU8(DISPLAY_BUFF(1));
     uint8_t node   = VALU8(DISPLAY_BUFF(2));
     uint8_t index  = VALU8(DISPLAY_BUFF(3));
-    uint8_t doCh   = (uint8_t)(VALU8(DISPLAY_BUFF(4)) + 5); // å¹²æ¥ç‚¹1~5 â†’ 5..9
+    uint8_t doCh   = (uint8_t)(VALU8(DISPLAY_BUFF(4)) + 5); // ¸É½Óµã1~5 ¡ú 5..9
     AlarmDoLink_t *r = &gDryContactRule[rule];
     uint32_t old32 = ((uint32_t)r->enable) | ((uint32_t)r->node<<8) | ((uint32_t)r->index<<16) | ((uint32_t)r->doCh<<24);
     r->enable = enable; r->node = node; r->index = index; r->doCh = doCh;
@@ -2235,7 +2235,7 @@ static void DryContactRuleSave(Display *_display, uint8_t rule)
 
 uint8_t DryContactRuleActive(Display *_display)
 {
-    // è§„åˆ™é€‰æ‹©åˆ‡æ¢ â†’ é‡è½½è¯¥è§„åˆ™å„å­—æ®µ
+    // ¹æÔòÑ¡ÔñÇĞ»» ¡ú ÖØÔØ¸Ã¹æÔò¸÷×Ö¶Î
     if (GetItemLineNoEnter(_display, ADDR8(DISPLAY_BUFF(0)))) {
         uint8_t rule = VALU8(DISPLAY_BUFF(0));
         if (VALU8(DISPLAY_BUFF(8)) != rule) {
@@ -2250,7 +2250,7 @@ uint8_t DryContactRuleActive(Display *_display)
         }
         DISPLAY_ENTER_FLAG = 0;
     }
-    // èŠ‚ç‚¹åˆ‡æ¢ â†’ åˆ·æ–°å‘Šè­¦ä¸‹æ ‡åˆ—è¡¨å¹¶é’³åˆ¶ä¸‹æ ‡
+    // ½ÚµãÇĞ»» ¡ú Ë¢ĞÂ¸æ¾¯ÏÂ±êÁĞ±í²¢Ç¯ÖÆÏÂ±ê
     else if (GetItemLineNoEnter(_display, ADDR8(DISPLAY_BUFF(2)))) {
         uint8_t node = VALU8(DISPLAY_BUFF(2));
         if (VALU8(DISPLAY_BUFF(9)) != node) {
@@ -2261,14 +2261,14 @@ uint8_t DryContactRuleActive(Display *_display)
         }
         DISPLAY_ENTER_FLAG = 0;
     }
-    // å„å€¼å­—æ®µä¿å­˜ï¼ˆä½¿èƒ½/ä¸‹æ ‡/ç›®æ ‡DOï¼‰
+    // ¸÷Öµ×Ö¶Î±£´æ£¨Ê¹ÄÜ/ÏÂ±ê/Ä¿±êDO£©
     else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(1)))) { DryContactRuleSave(_display, VALU8(DISPLAY_BUFF(0))); DISPLAY_ENTER_FLAG = 0; }
     else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(3)))) { DryContactRuleSave(_display, VALU8(DISPLAY_BUFF(0))); DISPLAY_ENTER_FLAG = 0; }
     else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(4)))) { DryContactRuleSave(_display, VALU8(DISPLAY_BUFF(0))); DISPLAY_ENTER_FLAG = 0; }
-    // èŠ‚ç‚¹è¡Œåœ¨ Enter æ—¶ä¹Ÿéœ€ä¿å­˜ï¼ˆä¸ä¸Šæ–¹ NoEnter åˆ†æ”¯å¯åŒæ—¶æˆç«‹ï¼‰
+    // ½ÚµãĞĞÔÚ Enter Ê±Ò²Ğè±£´æ£¨ÓëÉÏ·½ NoEnter ·ÖÖ§¿ÉÍ¬Ê±³ÉÁ¢£©
     if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(2)))) { DryContactRuleSave(_display, VALU8(DISPLAY_BUFF(0))); DISPLAY_ENTER_FLAG = 0; }
 
-    // éç¼–è¾‘ â†’ åŒæ­¥
+    // ·Ç±à¼­ ¡ú Í¬²½
     if (!isEditStatus(_display)) {
         uint8_t rule = VALU8(DISPLAY_BUFF(0));
         if (VALU8(DISPLAY_BUFF(8)) != rule) {
@@ -2286,31 +2286,31 @@ uint8_t DryContactRuleActive(Display *_display)
 }
 
 
-	// ä¸‹ç”µå‚æ•°èœå•æ˜ å°„è¡¨ (ä¸ itemFirstDownElectricParaMenu ä¸€ä¸€å¯¹åº”)
+	// ÏÂµç²ÎÊı²Ëµ¥Ó³Éä±í (Óë itemFirstDownElectricParaMenu Ò»Ò»¶ÔÓ¦)
 static const ParaMapItem FirstDownElectricParaMap[] = {
-	    // ç¼“å†²åŒºç´¢å¼• | æ•°æ®ç±»å‹   | è®¾ç½®é˜¶æ®µç‰¹æ®Šå¤„ç† | åˆ·æ–°é˜¶æ®µç‰¹æ®Šå¤„ç† | è‡ªå®šä¹‰æ ‡ç­¾ï¼ˆSetParaIdï¼‰
-	    {0,          DATA_U8,    NULL,            NULL,            SET_CH1_DOWN_MODE},      // ä¸‹ç”µæ¨¡å¼ (U8ç±»å‹)
-	    {2,          DATA_U16,   NULL,            NULL,            SET_CH1_DOWN_VOLT},      // ä¸‹ç”µç”µå‹ (U16ç±»å‹)
-	    {4,          DATA_U16,   NULL,            NULL,            SET_CH1_DOWN_TIME_DELAY},      // ä¸‹ç”µæ—¶é—´ (U16ç±»å‹)
-	    {6,          DATA_U16,   NULL,            NULL,            SET_CH1_DOWN_RECOVER_V},      //  æ¢å¤ç”µå‹ (U16ç±»å‹)
-	    {8,          DATA_U16,   NULL,            NULL,            SET_CH1_DOWN_ENERGY},      // ä¸‹ç”µç”µé‡ (U16ç±»å‹)
-	    {10,         DATA_U16,   NULL,            NULL,            SET_CH1_DOWN_CAPACITY},      // ä¸‹ç”µå®¹é‡ (U16ç±»å‹)
+	    // »º³åÇøË÷Òı | Êı¾İÀàĞÍ   | ÉèÖÃ½×¶ÎÌØÊâ´¦Àí | Ë¢ĞÂ½×¶ÎÌØÊâ´¦Àí | ×Ô¶¨Òå±êÇ©£¨SetParaId£©
+	    {0,          DATA_U8,    NULL,            NULL,            SET_CH1_DOWN_MODE},      // ÏÂµçÄ£Ê½ (U8ÀàĞÍ)
+	    {2,          DATA_U16,   NULL,            NULL,            SET_CH1_DOWN_VOLT},      // ÏÂµçµçÑ¹ (U16ÀàĞÍ)
+	    {4,          DATA_U16,   NULL,            NULL,            SET_CH1_DOWN_TIME_DELAY},      // ÏÂµçÊ±¼ä (U16ÀàĞÍ)
+	    {6,          DATA_U16,   NULL,            NULL,            SET_CH1_DOWN_RECOVER_V},      //  »Ö¸´µçÑ¹ (U16ÀàĞÍ)
+	    {8,          DATA_U16,   NULL,            NULL,            SET_CH1_DOWN_ENERGY},      // ÏÂµçµçÁ¿ (U16ÀàĞÍ)
+	    {10,         DATA_U16,   NULL,            NULL,            SET_CH1_DOWN_CAPACITY},      // ÏÂµçÈİÁ¿ (U16ÀàĞÍ)
 };
 
-	// æ•°ç»„é•¿åº¦å®å®šä¹‰
+	// Êı×é³¤¶Èºê¶¨Òå
 #define FirstDownElectricParaMap_LEN (sizeof(FirstDownElectricParaMap)/sizeof(ParaMapItem))
 
 static const ParaMapItem SecondDownElectricParaMap[] = {
-	    // ç¼“å†²åŒºç´¢å¼• | æ•°æ®ç±»å‹   | è®¾ç½®é˜¶æ®µç‰¹æ®Šå¤„ç† | åˆ·æ–°é˜¶æ®µç‰¹æ®Šå¤„ç† | è‡ªå®šä¹‰æ ‡ç­¾ï¼ˆSetParaIdï¼‰
-	    {0,          DATA_U8,    NULL,            NULL,            SET_CH2_DOWN_MODE},      // ä¸‹ç”µæ¨¡å¼ (U8ç±»å‹)
-	    {2,          DATA_U16,   NULL,            NULL,            SET_CH2_DOWN_VOLT},      // ä¸‹ç”µç”µå‹ (U16ç±»å‹)
-	    {4,          DATA_U16,   NULL,            NULL,            SET_CH2_DOWN_TIME_DELAY},      // ä¸‹ç”µæ—¶é—´ (U16ç±»å‹)
-	    {6,          DATA_U16,   NULL,            NULL,            SET_CH2_DOWN_RECOVER_V},      //  æ¢å¤ç”µå‹(U16ç±»å‹)
-	    {8,          DATA_U16,   NULL,            NULL,            SET_CH2_DOWN_ENERGY},      // ä¸‹ç”µç”µé‡(U16ç±»å‹)
-	    {10,         DATA_U16,   NULL,            NULL,            SET_CH2_DOWN_CAPACITY},      // ä¸‹ç”µå®¹é‡(U16ç±»å‹)
+	    // »º³åÇøË÷Òı | Êı¾İÀàĞÍ   | ÉèÖÃ½×¶ÎÌØÊâ´¦Àí | Ë¢ĞÂ½×¶ÎÌØÊâ´¦Àí | ×Ô¶¨Òå±êÇ©£¨SetParaId£©
+	    {0,          DATA_U8,    NULL,            NULL,            SET_CH2_DOWN_MODE},      // ÏÂµçÄ£Ê½ (U8ÀàĞÍ)
+	    {2,          DATA_U16,   NULL,            NULL,            SET_CH2_DOWN_VOLT},      // ÏÂµçµçÑ¹ (U16ÀàĞÍ)
+	    {4,          DATA_U16,   NULL,            NULL,            SET_CH2_DOWN_TIME_DELAY},      // ÏÂµçÊ±¼ä (U16ÀàĞÍ)
+	    {6,          DATA_U16,   NULL,            NULL,            SET_CH2_DOWN_RECOVER_V},      //  »Ö¸´µçÑ¹(U16ÀàĞÍ)
+	    {8,          DATA_U16,   NULL,            NULL,            SET_CH2_DOWN_ENERGY},      // ÏÂµçµçÁ¿(U16ÀàĞÍ)
+	    {10,         DATA_U16,   NULL,            NULL,            SET_CH2_DOWN_CAPACITY},      // ÏÂµçÈİÁ¿(U16ÀàĞÍ)
 };
 
-	// æ•°ç»„é•¿åº¦å®å®šä¹‰
+	// Êı×é³¤¶Èºê¶¨Òå
 #define SecondDownElectricParaMap_LEN (sizeof(SecondDownElectricParaMap)/sizeof(ParaMapItem))
 
 static const ParaMapItem ThirdDownElectricParaMap[] = {
@@ -2347,16 +2347,16 @@ static const ParaMapItem FifthDownElectricParaMap[] = {
 
 static void downelectric_para_set_callback(uint32_t custom_tag, void *pPara) {
 	  
-		   DoDownParaIdx para_id = (DoDownParaIdx)custom_tag; // å¤ç”¨åŸ para_id å€¼
+		   DoDownParaIdx para_id = (DoDownParaIdx)custom_tag; // ¸´ÓÃÔ­ para_id Öµ
    
 	   SetDoDownPara(para_id, pPara);
 	
 }
 
-	// é€‚é…ä¸‹ç”µç³»ç»Ÿçš„å‚æ•°è·å–å›è°ƒ
+	// ÊÊÅäÏÂµçÏµÍ³µÄ²ÎÊı»ñÈ¡»Øµ÷
 static void *downelectric_para_get_callback(uint32_t custom_tag) {
 	static uint32_t dat;
-		  DoDownParaIdx para_id = (DoDownParaIdx)custom_tag; // å¤ç”¨åŸ para_id å€¼
+		  DoDownParaIdx para_id = (DoDownParaIdx)custom_tag; // ¸´ÓÃÔ­ para_id Öµ
 	
 	 if(GetDoDownPara(para_id, dat,0)){
 		 return &dat;
@@ -2369,7 +2369,7 @@ static void *downelectric_para_get_callback(uint32_t custom_tag) {
    
 }
 
-	// å®šä¹‰ä¸‹ç”µå‚æ•°æ“ä½œå¤„ç†å™¨ï¼ˆå¯å¤ç”¨ï¼‰
+	// ¶¨ÒåÏÂµç²ÎÊı²Ù×÷´¦ÀíÆ÷£¨¿É¸´ÓÃ£©
 static const ParaOperateHandler downelectric_para_handler = {
    downelectric_para_set_callback,
    downelectric_para_get_callback
@@ -2404,10 +2404,10 @@ uint8_t SetFifthDownActive(Display *_display)
 }
 
 
-// ==================== æ‰©å±•ä¸‹ç”µå‚æ•°ï¼šå®šæ—¶/å…è´£ è§£åŒ…/æ‰“åŒ…å·¥å…· ====================
-// Flash 32ä½æ ¼å¼å®šä¹‰è§ PowerDownManager.h çš„ PackSchedule/UnpackSchedule (Single Source of Truth):
+// ==================== À©Õ¹ÏÂµç²ÎÊı£º¶¨Ê±/ÃâÔğ ½â°ü/´ò°ü¹¤¾ß ====================
+// Flash 32Î»¸ñÊ½¶¨Òå¼û PowerDownManager.h µÄ PackSchedule/UnpackSchedule (Single Source of Truth):
 //   [enable:8bit][startMin:11bit][durationMin:11bit]
-// ç¼“å†²åŒº5å­—èŠ‚æ ¼å¼: [enable][startH][startM][durH][durM]
+// »º³åÇø5×Ö½Ú¸ñÊ½: [enable][startH][startM][durH][durM]
 
 static uint8_t get_extern_group_base(DoDownParaIdx tag) {
     uint32_t base_tag;
@@ -2419,10 +2419,10 @@ static uint8_t get_extern_group_base(DoDownParaIdx tag) {
     return (uint8_t)((tag - base_tag) * 5);
 }
 
-// åœ¨ refresh é˜¶æ®µä¿å­˜ Display æŒ‡é’ˆï¼Œä¾› set_callbackï¼ˆæ—  _display å‚æ•°ï¼‰ä½¿ç”¨
+// ÔÚ refresh ½×¶Î±£´æ Display Ö¸Õë£¬¹© set_callback£¨ÎŞ _display ²ÎÊı£©Ê¹ÓÃ
 static Display *g_pd_extern = NULL;
 
-// åˆ·æ–°å¤„ç†å‡½æ•°ï¼šä»32ä½æ‰“åŒ…å€¼ä¸­æå–å„å­—èŠ‚ (ç»Ÿä¸€ç» UnpackSchedule)
+// Ë¢ĞÂ´¦Àíº¯Êı£º´Ó32Î»´ò°üÖµÖĞÌáÈ¡¸÷×Ö½Ú (Í³Ò»¾­ UnpackSchedule)
 static void refresh_extern_byte_en(Display *_display, const ParaMapItem *item, void *para_val) {
     g_pd_extern = _display;
     uint32_t val = *(uint32_t*)para_val;
@@ -2459,7 +2459,7 @@ static void refresh_extern_byte_dm(Display *_display, const ParaMapItem *item, v
     VALU8(DISPLAY_BUFF(item->buff_idx)) = (uint8_t)(durMin % 60);
 }
 
-// æ‰©å±•ä¸‹ç”µå‚æ•°è·å–å›è°ƒ
+// À©Õ¹ÏÂµç²ÎÊı»ñÈ¡»Øµ÷
 static void *downelectric_extern_para_get_callback(uint32_t custom_tag) {
     static uint32_t dat;
     DoDownParaIdx para_id = (DoDownParaIdx)custom_tag;
@@ -2469,8 +2469,8 @@ static void *downelectric_extern_para_get_callback(uint32_t custom_tag) {
     return NULL;
 }
 
-// æ‰©å±•ä¸‹ç”µå‚æ•°è®¾ç½®å›è°ƒï¼ˆä»ç¼“å†²åŒºè¯»å–5å­—èŠ‚ï¼Œæ‰“åŒ…å†™å›Flashï¼‰
-// æ³¨æ„ï¼šParaSetCallback ç­¾åæ—  _displayï¼Œé€šè¿‡ g_pd_externï¼ˆrefresh_handler ä¿å­˜ï¼‰è·å–ç¼“å†²
+// À©Õ¹ÏÂµç²ÎÊıÉèÖÃ»Øµ÷£¨´Ó»º³åÇø¶ÁÈ¡5×Ö½Ú£¬´ò°üĞ´»ØFlash£©
+// ×¢Òâ£ºParaSetCallback Ç©ÃûÎŞ _display£¬Í¨¹ı g_pd_extern£¨refresh_handler ±£´æ£©»ñÈ¡»º³å
 static void downelectric_extern_para_set_callback(uint32_t custom_tag, void *pPara) {
     Display *_display = g_pd_extern;
     if (!_display) return;
@@ -2490,9 +2490,9 @@ static const ParaOperateHandler downelectric_extern_para_handler = {
     downelectric_extern_para_get_callback
 };
 
-// --- å„é€šé“æ‰©å±•ä¸‹ç”µ ParaMapItem æ•°ç»„ (4ç»„x5å­—æ®µ=20é¡¹) ---
-// å¸ƒå±€: T1[buf0..4] T2[buf5..9] D1[buf10..14] D2[buf15..19]
-// æ¯ç»„: [en=0][startH=1][startM=2][durH=3][durM=4]
+// --- ¸÷Í¨µÀÀ©Õ¹ÏÂµç ParaMapItem Êı×é (4×éx5×Ö¶Î=20Ïî) ---
+// ²¼¾Ö: T1[buf0..4] T2[buf5..9] D1[buf10..14] D2[buf15..19]
+// Ã¿×é: [en=0][startH=1][startM=2][durH=3][durM=4]
 
 static const ParaMapItem FirstExternDownElectricParaMap[] = {
     {0,  DATA_U8, NULL, refresh_extern_byte_en, SET_CH1_DOWN_TIMMING1},
@@ -2647,13 +2647,19 @@ uint8_t SetFifthExternDownActive(Display *_display)
 
 uint8_t  Set4GActive(Display *_display)
 {
-	if(GetItemLine( _display,ADDR8( DISPLAY_BUFF(0) ) ) )//è¿æ¥ä½¿èƒ½
+	if(GetItemLine( _display,ADDR8( DISPLAY_BUFF(0) ) ) )//Á¬½ÓÊ¹ÄÜ
 	{
 		tcpenable=DISPLAY_BUFF(0);
 		parafat.setPara(NET_TCP_ENABLE, tcpenable, 0, 4);
 		DISPLAY_ENTER_FLAG=0;
 	}
-	else if(GetItemLine( _display,ADDR8( DISPLAY_BUFF(2) ) ) )//ç«¯å£å·
+	else if(GetItemLine( _display,ADDR8( DISPLAY_BUFF(1) ) ) )//4GĞÍºÅ
+	{
+		g4GModel = DISPLAY_BUFF(1);
+		parafat.setPara(NET_4G_MODEL, g4GModel, 0, 4);
+		DISPLAY_ENTER_FLAG=0;
+	}
+	else if(GetItemLine( _display,ADDR8( DISPLAY_BUFF(2) ) ) )//¶Ë¿ÚºÅ
 	{
 		tcpport=VALU16(DISPLAY_BUFF(2));
 		parafat.setPara(NET_TCP_PORT, tcpport, 1, 2);
@@ -2670,8 +2676,9 @@ uint8_t  Set4GActive(Display *_display)
 	}
 	
 	 if(!isEditStatus(_display))
-	 {//éç¼–è¾‘çŠ¶æ€æ—¶åˆ·æ–°æ•°æ®
+	 {//·Ç±à¼­×´Ì¬Ê±Ë¢ĞÂÊı¾İ
 			 DISPLAY_BUFF(0) = tcpenable;	
+			 DISPLAY_BUFF(1) = g4GModel;
 			VALU16(DISPLAY_BUFF(2))=tcpport;
 			VALU32(DISPLAY_BUFF(5))=*(u32*)&tcpconfig;
 		 
@@ -2681,34 +2688,34 @@ uint8_t  Set4GActive(Display *_display)
 }
 
 
-// ==================== æœ¬æœºç½‘ç»œè®¾ç½®ï¼ˆIP / æ©ç  / ç½‘å…³ï¼ŒID 139~141ï¼‰====================
-// äº¤äº’ä¸ 4G é¡µä¸€è‡´ï¼šç¼–è¾‘æ€æŒ‰ Enter è½ç›˜ï¼Œéç¼–è¾‘æ€æ¯å¸§ç”¨è¿è¡Œå˜é‡åˆ·æ–°æ˜¾ç¤ºã€‚
-// æ³¨æ„ï¼šIP æ”¹åŠ¨æœ¬æ¬¡ä¸Šç”µä¸ä¼šç«‹å³ç”Ÿæ•ˆï¼ˆW5500 å¯„å­˜å™¨å·²é…ç½®ï¼‰ï¼Œæ–­ç”µé‡å¯åç”±
-//       network::Init() -> setDefault() é‡‡ç”¨æ–°çš„ gIP/gMask/gGW ä¸‹å‘åˆ°èŠ¯ç‰‡ã€‚
+// ==================== ±¾»úÍøÂçÉèÖÃ£¨IP / ÑÚÂë / Íø¹Ø£¬ID 139~141£©====================
+// ½»»¥Óë 4G Ò³Ò»ÖÂ£º±à¼­Ì¬°´ Enter ÂäÅÌ£¬·Ç±à¼­Ì¬Ã¿Ö¡ÓÃÔËĞĞ±äÁ¿Ë¢ĞÂÏÔÊ¾¡£
+// ×¢Òâ£ºIP ¸Ä¶¯±¾´ÎÉÏµç²»»áÁ¢¼´ÉúĞ§£¨W5500 ¼Ä´æÆ÷ÒÑÅäÖÃ£©£¬¶ÏµçÖØÆôºóÓÉ
+//       network::Init() -> setDefault() ²ÉÓÃĞÂµÄ gIP/gMask/gGW ÏÂ·¢µ½Ğ¾Æ¬¡£
 uint8_t SetNetSetActive(Display *_display)
 {
-    extern u8 gIP[4], gGW[4], gMask[4];   // å®šä¹‰äº Drivers/BSP/NET/network.cpp
+    extern u8 gIP[4], gGW[4], gMask[4];   // ¶¨ÒåÓÚ Drivers/BSP/NET/network.cpp
 
-    if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0))))        // æœ¬æœº IP
+    if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0))))        // ±¾»ú IP
     {
         for (uint8_t i = 0; i < 4; i++) gIP[i] = DISPLAY_BUFF(0 + i);
         parafat.setPara(NET_LOCAL_IP, *(uint32_t *)gIP, 0, 4);
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(4))))   // å­ç½‘æ©ç 
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(4))))   // ×ÓÍøÑÚÂë
     {
         for (uint8_t i = 0; i < 4; i++) gMask[i] = DISPLAY_BUFF(4 + i);
         parafat.setPara(NET_LOCAL_MASK, *(uint32_t *)gMask, 0, 4);
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(8))))   // é»˜è®¤ç½‘å…³
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(8))))   // Ä¬ÈÏÍø¹Ø
     {
         for (uint8_t i = 0; i < 4; i++) gGW[i] = DISPLAY_BUFF(8 + i);
         parafat.setPara(NET_LOCAL_GW, *(uint32_t *)gGW, 0, 4);
         DISPLAY_ENTER_FLAG = 0;
     }
 
-    if (!isEditStatus(_display))   // éç¼–è¾‘æ€åˆ·æ–°ï¼ˆç¼–è¾‘æœŸé—´ä¸è¦†ç›–ç”¨æˆ·æ­£åœ¨æ”¹çš„å€¼ï¼‰
+    if (!isEditStatus(_display))   // ·Ç±à¼­Ì¬Ë¢ĞÂ£¨±à¼­ÆÚ¼ä²»¸²¸ÇÓÃ»§ÕıÔÚ¸ÄµÄÖµ£©
     {
         for (uint8_t i = 0; i < 4; i++) {
             DISPLAY_BUFF(0 + i) = gIP[i];
@@ -2720,12 +2727,12 @@ uint8_t SetNetSetActive(Display *_display)
 }
 
 
-// ==================== SNMP è´¦æˆ·è®¾ç½®ï¼ˆtrap ç›®æ ‡ IP + è´¦æˆ·ä½¿èƒ½ï¼ŒID 142~149ï¼‰====================
-// è´¦æˆ·ä¸‹æ‹‰åˆ‡æ¢åªæ”¹"å½“å‰ç¼–è¾‘å“ªä¸ªè´¦æˆ·"ï¼ˆg_snmp_acct_selï¼‰ï¼Œä¸å†™ Flashï¼›
-// åœ¨ Trapç›®æ ‡IP / è´¦æˆ·ä½¿èƒ½ è¡Œç¡®è®¤æ—¶æ‰è½ç›˜ï¼Œè½ç›˜å¯¹è±¡ä¸ºå½“å‰é€‰ä¸­çš„è´¦æˆ·ã€‚
+// ==================== SNMP ÕË»§ÉèÖÃ£¨trap Ä¿±ê IP + ÕË»§Ê¹ÄÜ£¬ID 142~149£©====================
+// ÕË»§ÏÂÀ­ÇĞ»»Ö»¸Ä"µ±Ç°±à¼­ÄÄ¸öÕË»§"£¨g_snmp_acct_sel£©£¬²»Ğ´ Flash£»
+// ÔÚ TrapÄ¿±êIP / ÕË»§Ê¹ÄÜ ĞĞÈ·ÈÏÊ±²ÅÂäÅÌ£¬ÂäÅÌ¶ÔÏóÎªµ±Ç°Ñ¡ÖĞµÄÕË»§¡£
 uint8_t SetSnmpAcctActive(Display *_display)
 {
-    extern uint8_t g_snmp_acct_sel;   // å®šä¹‰äº MenuItem.cpp
+    extern uint8_t g_snmp_acct_sel;   // ¶¨ÒåÓÚ MenuItem.cpp
 
     static const uint8_t trap_id[4] = { SNMP_TRAP_IP1, SNMP_TRAP_IP2, SNMP_TRAP_IP3, SNMP_TRAP_IP4 };
 
@@ -2735,26 +2742,26 @@ uint8_t SetSnmpAcctActive(Display *_display)
     for (uint8_t i = 0; i < 4; i++) aip[i] = DISPLAY_BUFF(1 + i);
     uint8_t aen = (DISPLAY_BUFF(5) != 0) ? 1u : 0u;
 
-    if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(1))))        // Trap ç›®æ ‡ IP ç¡®è®¤
+    if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(1))))        // Trap Ä¿±ê IP È·ÈÏ
     {
         SnmpSetAcctConfig(g_snmp_acct_sel, aip, aen);
         parafat.setPara(trap_id[g_snmp_acct_sel], IP4(aip[0], aip[1], aip[2], aip[3]), 0, 4);
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(5))))   // è´¦æˆ·ä½¿èƒ½ç¡®è®¤
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(5))))   // ÕË»§Ê¹ÄÜÈ·ÈÏ
     {
-        /* ä½¿èƒ½ç”± SnmpSetAcctConfig å†…éƒ¨å†™è¿›æ‰“åŒ…å‚æ•° SNMP_USER_EN çš„å¯¹åº”å­—èŠ‚ï¼Œ
-           å¹¶åŒæ­¥ users[i].enabled / trap_targets[i].enabledï¼Œæ­¤å¤„æ— éœ€å†å†™ã€‚ */
+        /* Ê¹ÄÜÓÉ SnmpSetAcctConfig ÄÚ²¿Ğ´½ø´ò°ü²ÎÊı SNMP_USER_EN µÄ¶ÔÓ¦×Ö½Ú£¬
+           ²¢Í¬²½ users[i].enabled / trap_targets[i].enabled£¬´Ë´¦ÎŞĞèÔÙĞ´¡£ */
         SnmpSetAcctConfig(g_snmp_acct_sel, aip, aen);
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0))))   // è´¦æˆ·åˆ‡æ¢ï¼šä»…è®°å¿†ï¼Œä¸è½ç›˜
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0))))   // ÕË»§ÇĞ»»£º½ö¼ÇÒä£¬²»ÂäÅÌ
     {
         if (DISPLAY_BUFF(0) <= 3) g_snmp_acct_sel = DISPLAY_BUFF(0);
         DISPLAY_ENTER_FLAG = 0;
     }
 
-    if (!isEditStatus(_display))   // éç¼–è¾‘æ€åˆ·æ–°ï¼šè·Ÿéšå½“å‰é€‰ä¸­çš„è´¦æˆ·
+    if (!isEditStatus(_display))   // ·Ç±à¼­Ì¬Ë¢ĞÂ£º¸úËæµ±Ç°Ñ¡ÖĞµÄÕË»§
     {
         SnmpGetAcctConfig(g_snmp_acct_sel, ip, &en);
         DISPLAY_BUFF(0) = g_snmp_acct_sel;
@@ -2765,51 +2772,51 @@ uint8_t SetSnmpAcctActive(Display *_display)
 }
 
 
-// ==================== N15ï¼šSNMP è´¦æˆ·å¯†ç é¡µï¼ˆ12 å­—ç¬¦å›ºå®šï¼‰====================
-// ç•Œé¢ä¸é”®ä½è¯´æ˜è§ MenuItem.cpp çš„ itemSnmpPwdMenu()ã€‚
-// æœ¬æ–‡ä»¶è´Ÿè´£çŠ¶æ€æœºï¼šè£…è½½ â†’ æ”¹å­—ç¬¦/æ¢ä½ â†’ ä¸¤éè¾“å…¥ â†’ æäº¤è½ç›˜ã€‚
+// ==================== N15£ºSNMP ÕË»§ÃÜÂëÒ³£¨12 ×Ö·û¹Ì¶¨£©====================
+// ½çÃæÓë¼üÎ»ËµÃ÷¼û MenuItem.cpp µÄ itemSnmpPwdMenu()¡£
+// ±¾ÎÄ¼ş¸ºÔğ×´Ì¬»ú£º×°ÔØ ¡ú ¸Ä×Ö·û/»»Î» ¡ú Á½±éÊäÈë ¡ú Ìá½»ÂäÅÌ¡£
 #include "./MenuItem/MenuItemCore.h"     /* SNMP_PW_LEN / SNMP_PWD_CHARSET / SNMP_PWD_NCHARS */
-#include "SnmpAcct.h"                    /* SnmpGet/SetAcctPwd ç­‰ï¼ˆP2 æ”¶æ•›ï¼‰ */
+#include "SnmpAcct.h"                    /* SnmpGet/SetAcctPwd µÈ£¨P2 ÊÕÁ²£© */
 
-char    g_snmp_pwd_buf[SNMP_PW_LEN + 1] = {0};   /* å½“å‰ç¼–è¾‘ç¼“å†²ï¼ˆ12 å­—ç¬¦ + NUL âœ“ï¼‰
-                                                   â­ è¿™é‡Œå­˜çš„æ˜¯**å­—ç¬¦æœ¬èº«**ï¼›èœå•å±‚ç”¨å®ƒåš
-                                                      "æ¡†æ¶åˆ—è¡¨ç´¢å¼• â‡„ å­—ç¬¦"çš„åŒå‘åŒæ­¥ âœ“ */
-uint8_t g_snmp_pwd_stage = 0;                    /* 0=ç¬¬ä¸€é 1=å¾…æ¯”å¯¹ 2=å·²å®Œæˆï¼ˆä¸åŒ¹é…ç”± s_mismatch è¡¨è¾¾ âœ“ï¼‰*/
-char    g_snmp_pwd_hint[26] = {0};               /* é¡µé¢ç¬¬ 2 è¡Œæç¤º â­ **æ¯å¸§åˆ·æ–°å†…å®¹** âœ“
-                                                     Item é‡Œå­˜çš„æ˜¯æœ¬æ•°ç»„çš„**åœ°å€** â‡’ æ”¹å†…å®¹å³æ”¹æ˜¾ç¤º âœ“
-                                                     âš ï¸ ä¹‹å‰æŠŠæç¤ºå†™åœ¨ itemSnmpPwdMenu() é‡Œ âœ—ï¼Œè€Œå®ƒåªåœ¨
-                                                        è¿›å…¥é¡µé¢æ—¶è°ƒä¸€æ¬¡ â‡’ æç¤ºæ°¸è¿œä¸æ›´æ–° âœ— */
-static char s_snmp_pwd_first[SNMP_PW_LEN + 1] = {0};   /* ç¬¬ä¸€éçš„å‰¯æœ¬ï¼ˆç”¨äºä¸¤éæ¯”å¯¹ âœ“ï¼‰ */
-static uint8_t s_mismatch     = 0;               /* ä¸¤éä¸ä¸€è‡´ â‡’ æç¤º"ä¸åŒ¹é…" âœ“ */
-static uint8_t s_blankErr     = 0;               /* æäº¤è¢«"æœ‰ç©ºä½"æ‹¦ä¸‹ â‡’ æç¤º"æœ‰ç©ºä½" âœ“ */
-static uint8_t s_forceRealign = 0;               /* è¯·æ±‚ä¸‹ä¸€å¸§å¼ºåˆ¶é‡æ–°å¯¹é½ç´¢å¼• âœ“ */
+char    g_snmp_pwd_buf[SNMP_PW_LEN + 1] = {0};   /* µ±Ç°±à¼­»º³å£¨12 ×Ö·û + NUL 7½7£©
+                                                   8¬2 ÕâÀï´æµÄÊÇ**×Ö·û±¾Éí**£»²Ëµ¥²ãÓÃËü×ö
+                                                      "¿ò¼ÜÁĞ±íË÷Òı 6Ë6 ×Ö·û"µÄË«ÏòÍ¬²½ 7½7 */
+uint8_t g_snmp_pwd_stage = 0;                    /* 0=µÚÒ»±é 1=´ı±È¶Ô 2=ÒÑÍê³É£¨²»Æ¥ÅäÓÉ s_mismatch ±í´ï 7½7£©*/
+char    g_snmp_pwd_hint[26] = {0};               /* Ò³ÃæµÚ 2 ĞĞÌáÊ¾ 8¬2 **Ã¿Ö¡Ë¢ĞÂÄÚÈİ** 7½7
+                                                     Item Àï´æµÄÊÇ±¾Êı×éµÄ**µØÖ·** 6Í0 ¸ÄÄÚÈİ¼´¸ÄÏÔÊ¾ 7½7
+                                                     7²2„1‚5 Ö®Ç°°ÑÌáÊ¾Ğ´ÔÚ itemSnmpPwdMenu() Àï 7¾1£¬¶øËüÖ»ÔÚ
+                                                        ½øÈëÒ³ÃæÊ±µ÷Ò»´Î 6Í0 ÌáÊ¾ÓÀÔ¶²»¸üĞÂ 7¾1 */
+static char s_snmp_pwd_first[SNMP_PW_LEN + 1] = {0};   /* µÚÒ»±éµÄ¸±±¾£¨ÓÃÓÚÁ½±é±È¶Ô 7½7£© */
+static uint8_t s_mismatch     = 0;               /* Á½±é²»Ò»ÖÂ 6Í0 ÌáÊ¾"²»Æ¥Åä" 7½7 */
+static uint8_t s_blankErr     = 0;               /* Ìá½»±»"ÓĞ¿ÕÎ»"À¹ÏÂ 6Í0 ÌáÊ¾"ÓĞ¿ÕÎ»" 7½7 */
+static uint8_t s_forceRealign = 0;               /* ÇëÇóÏÂÒ»Ö¡Ç¿ÖÆÖØĞÂ¶ÔÆëË÷Òı 7½7 */
 
-/* å­—ç¬¦ â†’ åˆ—è¡¨ç´¢å¼•ï¼ˆä¸åœ¨å­—ç¬¦é›†å†…åˆ™è¿”å› 0 = ç©ºä½ âœ“ â‡’ ç´¢å¼•æ’åˆæ³• âœ“ï¼‰
-   âš ï¸ **é static**ï¼šèœå•å±‚ï¼ˆMenuItem.cppï¼‰ä¹Ÿè¦ç”¨å®ƒæŠŠ"è¯¥ä½å½“å‰å­—ç¬¦"é¢„ç½®æˆåˆ—è¡¨é€‰ä¸­é¡¹ âœ“ */
+/* ×Ö·û ¡ú ÁĞ±íË÷Òı£¨²»ÔÚ×Ö·û¼¯ÄÚÔò·µ»Ø 0 = ¿ÕÎ» 7½7 6Í0 Ë÷ÒıºãºÏ·¨ 7½7£©
+   7²2„1‚5 **·Ç static**£º²Ëµ¥²ã£¨MenuItem.cpp£©Ò²ÒªÓÃËü°Ñ"¸ÃÎ»µ±Ç°×Ö·û"Ô¤ÖÃ³ÉÁĞ±íÑ¡ÖĞÏî 7½7 */
 uint8_t snmpPwdCharIdx(uint8_t c)
 {
     const char *p = strchr(SNMP_PWD_CHARSET, (int)c);
     return (p == NULL) ? SNMP_PWD_BLANK : (uint8_t)(p - SNMP_PWD_CHARSET);
 }
 
-/* æŠŠæ•´ä¸ªç¼“å†²æ¸…æˆ"ç©ºä½"ï¼ˆ= å­—ç¬¦é›†ç¬¬ 0 é¡¹ "*" âœ“ï¼‰â‡’ é¡µé¢ 12 ä½å…¨æ˜¾ç¤º * âœ“ */
+/* °ÑÕû¸ö»º³åÇå³É"¿ÕÎ»"£¨= ×Ö·û¼¯µÚ 0 Ïî "*" 7½7£©6Í0 Ò³Ãæ 12 Î»È«ÏÔÊ¾ * 7½7 */
 static void snmpPwdBufClear(void)
 {
     for (uint8_t i = 0; i < SNMP_PW_LEN; i++) g_snmp_pwd_buf[i] = SNMP_PWD_CHARSET[SNMP_PWD_BLANK];
     g_snmp_pwd_buf[SNMP_PW_LEN] = 0;
 }
 
-/* ==================== å¯†ç é¡µ"è§†å›¾"æ•°æ® ====================
-   â­ ç…§å®˜æ–¹å¯†ç è¾“å…¥é¡µï¼ˆMenuItemCore.cpp çš„ PassWordList / PassList âœ“ï¼‰ï¼š
-      **ä¸€å¼ å­—ç¬¦è¡¨ + æ¯ä½ä¸€ä¸ªç´¢å¼•** â€”â€” ç´¢å¼•æŒ‡å‘ "*" å°±æ˜¾ç¤º *ï¼ŒæŒ‡å‘æ•°å­—/å­—æ¯å°±æ˜¾ç¤ºå­—ç¬¦æœ¬èº« âœ“
-   âš ï¸ æ›¾ç”¨"å½“å‰ä½é•¿è¡¨ + å…¶å®ƒä½çŸ­è¡¨ï¼ˆåªå« *ï¼‰"âœ— â‡’ çŸ­è¡¨é‡Œæ²¡æœ‰çœŸå®å­—ç¬¦ â‡’ è¯¥ä½åªèƒ½æ˜¾ç¤º * âœ— */
-static uint8_t        s_pwdChar[SNMP_PWD_NCHARS][2];             /* æ¯ä¸ªå­—ç¬¦ 2 å­—èŠ‚ï¼šå­—ç¬¦ + NUL */
-static const uint8_t *s_pwdCharsetInner[SNMP_PWD_NCHARS + 1];    /* å†…å±‚ï¼š64 ä¸ªé€‰é¡¹ï¼ˆNULL ç»“å°¾ï¼‰*/
-static void          *s_pwdGroupsList[SNMP_PW_LEN];             /* å¤–å±‚ï¼š12 ä¸ªç»„ï¼ˆå…¨æŒ‡å‘åŒä¸€å¼ è¡¨ï¼‰*/
-uint8_t               g_snmp_pwd_sel[SNMP_PW_LEN];               /* 12 ä½ç´¢å¼•ï¼ˆ= st_pListPara âœ“ï¼‰*/
+/* ==================== ÃÜÂëÒ³"ÊÓÍ¼"Êı¾İ ====================
+   8¬2 ÕÕ¹Ù·½ÃÜÂëÊäÈëÒ³£¨MenuItemCore.cpp µÄ PassWordList / PassList 7½7£©£º
+      **Ò»ÕÅ×Ö·û±í + Ã¿Î»Ò»¸öË÷Òı** ¡ª¡ª Ë÷ÒıÖ¸Ïò "*" ¾ÍÏÔÊ¾ *£¬Ö¸ÏòÊı×Ö/×ÖÄ¸¾ÍÏÔÊ¾×Ö·û±¾Éí 7½7
+   7²2„1‚5 ÔøÓÃ"µ±Ç°Î»³¤±í + ÆäËüÎ»¶Ì±í£¨Ö»º¬ *£©"7¾1 6Í0 ¶Ì±íÀïÃ»ÓĞÕæÊµ×Ö·û 6Í0 ¸ÃÎ»Ö»ÄÜÏÔÊ¾ * 7¾1 */
+static uint8_t        s_pwdChar[SNMP_PWD_NCHARS][2];             /* Ã¿¸ö×Ö·û 2 ×Ö½Ú£º×Ö·û + NUL */
+static const uint8_t *s_pwdCharsetInner[SNMP_PWD_NCHARS + 1];    /* ÄÚ²ã£º64 ¸öÑ¡Ïî£¨NULL ½áÎ²£©*/
+static void          *s_pwdGroupsList[SNMP_PW_LEN];             /* Íâ²ã£º12 ¸ö×é£¨È«Ö¸ÏòÍ¬Ò»ÕÅ±í£©*/
+uint8_t               g_snmp_pwd_sel[SNMP_PW_LEN];               /* 12 Î»Ë÷Òı£¨= st_pListPara 7½7£©*/
 static uint8_t        s_pwdViewReady = 0;
 
-/* å¹‚ç­‰åˆå§‹åŒ–ï¼ˆMenuActive.cpp æ¯å¸§è°ƒï¼›MenuItem.cpp æ¸²æŸ“æ—¶ä¹Ÿè°ƒ â‡’ è°å…ˆè·‘éƒ½å®‰å…¨ âœ“ï¼‰ */
+/* ÃİµÈ³õÊ¼»¯£¨MenuActive.cpp Ã¿Ö¡µ÷£»MenuItem.cpp äÖÈ¾Ê±Ò²µ÷ 6Í0 Ë­ÏÈÅÜ¶¼°²È« 7½7£© */
 void snmpPwdViewInit(void)
 {
     if (s_pwdViewReady) return;
@@ -2820,8 +2827,8 @@ void snmpPwdViewInit(void)
     }
     s_pwdCharsetInner[SNMP_PWD_NCHARS] = NULL;
     for (uint8_t i = 0; i < SNMP_PW_LEN; i++) {
-        s_pwdGroupsList[i] = (void *)s_pwdCharsetInner;   /* â­ 12 ä½åŒä¸€å¼ è¡¨ï¼ˆç…§ PassList âœ“ï¼‰*/
-        g_snmp_pwd_sel[i]  = SNMP_PWD_BLANK;              /* æœªè®¾ç½® = "*" âœ“ */
+        s_pwdGroupsList[i] = (void *)s_pwdCharsetInner;   /* 8¬2 12 Î»Í¬Ò»ÕÅ±í£¨ÕÕ PassList 7½7£©*/
+        g_snmp_pwd_sel[i]  = SNMP_PWD_BLANK;              /* Î´ÉèÖÃ = "*" 7½7 */
     }
     s_pwdViewReady = 1;
 }
@@ -2830,49 +2837,49 @@ void *snmpPwdGroupsGet(void) { snmpPwdViewInit(); return (void *)s_pwdGroupsList
 
 uint8_t SetSnmpPwdActive(Display *_display)
 {
-    extern uint8_t g_snmp_acct_sel;   // å®šä¹‰äº MenuItem.cppï¼ˆä¸Šä¸€é¡µé€‰ä¸­çš„è´¦æˆ· 0~3ï¼‰
+    extern uint8_t g_snmp_acct_sel;   // ¶¨ÒåÓÚ MenuItem.cpp£¨ÉÏÒ»Ò³Ñ¡ÖĞµÄÕË»§ 0~3£©
 
     static uint8_t s_loaded_acct = 0xFF;
     uint8_t acct = (g_snmp_acct_sel <= 3) ? g_snmp_acct_sel : 0;
 
-    /* è¿›å…¥æœ¬é¡µ / æ¢è´¦æˆ· â‡’ **ä¸€å¾‹æ¸…ç©º**ï¼ˆç»ä¸æ˜¾ç¤ºåŸå¯†ç  âœ— ç”¨æˆ·æ˜ç¡®è¦æ±‚ âœ“ï¼‰
-       â€”â€” æ”¹å¯†ç åªéœ€"è¾“ä¸¤éæ–°å¯†ç " âœ“
-       âš ï¸ æ¡†æ¶çš„åˆ—è¡¨ç´¢å¼•ç”±ä¸‹é¢çš„æ¯å¸§åŒæ­¥è´Ÿè´£ âœ“ è¿™é‡Œåªæ¸…å­—ç¬¦ç¼“å†² + è¯·æ±‚é‡æ–°å¯¹é½ âœ“ */
+    /* ½øÈë±¾Ò³ / »»ÕË»§ 6Í0 **Ò»ÂÉÇå¿Õ**£¨¾ø²»ÏÔÊ¾Ô­ÃÜÂë 7¾1 ÓÃ»§Ã÷È·ÒªÇó 7½7£©
+       ¡ª¡ª ¸ÄÃÜÂëÖ»Ğè"ÊäÁ½±éĞÂÃÜÂë" 7½7
+       7²2„1‚5 ¿ò¼ÜµÄÁĞ±íË÷ÒıÓÉÏÂÃæµÄÃ¿Ö¡Í¬²½¸ºÔğ 7½7 ÕâÀïÖ»Çå×Ö·û»º³å + ÇëÇóÖØĞÂ¶ÔÆë 7½7 */
     if (s_loaded_acct != acct) {
         s_loaded_acct      = acct;
-        snmpPwdBufClear();                 /* 12 ä½å…¨ç©ºä½ï¼ˆ"*"ï¼Œä¸ä¼šè¢«å†™å…¥å¯†ç  âœ“ï¼‰*/
+        snmpPwdBufClear();                 /* 12 Î»È«¿ÕÎ»£¨"*"£¬²»»á±»Ğ´ÈëÃÜÂë 7½7£©*/
         g_snmp_pwd_stage   = 0;
         s_mismatch         = 0;
         s_blankErr         = 0;
-        s_forceRealign     = 1;            /* å¼ºåˆ¶ä¸‹ä¸€å¸§é‡æ–°å¯¹é½ç´¢å¼• âœ“ */
+        s_forceRealign     = 1;            /* Ç¿ÖÆÏÂÒ»Ö¡ÖØĞÂ¶ÔÆëË÷Òı 7½7 */
         DISPLAY_ENTER_FLAG = 0;
     }
 
-    /* â”€â”€ â­ æ¯å¸§ï¼šç´¢å¼• â‡„ å­—ç¬¦ åŒå‘åŒæ­¥ï¼ˆå¿…é¡»åœ¨è¿™é‡Œåš âœ“ æœ¬å‡½æ•°æ¯å¸§è°ƒç”¨ï¼‰
-       è§„åˆ™ï¼šâ‘  æ­£åœ¨ç¼–è¾‘çš„é‚£ä¸€ä½ â‡’ ç´¢å¼• = å®ƒå½“å‰å­—ç¬¦çš„ä¸‹æ ‡ â‡’ **æ˜¾ç¤ºçœŸå®å†…å®¹** âœ“
-             â‘¡ å…¶ä½™ 11 ä½ï¼ˆä»¥åŠéç¼–è¾‘æ€å…¨éƒ¨ï¼‰â‡’ ç´¢å¼• = "*" â‡’ æ˜¾ç¤º * âœ“
-       ä¸¤æ¡"å¿…é¡»"ï¼š
-         â€¢ ä½åˆ‡æ¢æ—¶**å…ˆæŠŠä¸Šä¸€ä½å­—ç¬¦å­˜å› buf** â€”â€” å®ƒçš„ç´¢å¼•é©¬ä¸Šä¼šè¢«æ¸… 0ï¼Œä¸å­˜å°±ä¸¢å­—ç¬¦ âœ—
-         â€¢ ä½åˆ‡æ¢æ—¶æŠŠ st_keyEnter å½’ 0 â€”â€” å¦åˆ™å³ç§»ä¸€æ¬¡åå¡åœ¨ 1 â‡’ Enter æ— æ³•è¿æŒ‰å³ç§» âœ— */
+    /* ©¤©¤ 8¬2 Ã¿Ö¡£ºË÷Òı 6Ë6 ×Ö·û Ë«ÏòÍ¬²½£¨±ØĞëÔÚÕâÀï×ö 7½7 ±¾º¯ÊıÃ¿Ö¡µ÷ÓÃ£©
+       ¹æÔò£º¢Ù ÕıÔÚ±à¼­µÄÄÇÒ»Î» 6Í0 Ë÷Òı = Ëüµ±Ç°×Ö·ûµÄÏÂ±ê 6Í0 **ÏÔÊ¾ÕæÊµÄÚÈİ** 7½7
+             ¢Ú ÆäÓà 11 Î»£¨ÒÔ¼°·Ç±à¼­Ì¬È«²¿£©6Í0 Ë÷Òı = "*" 6Í0 ÏÔÊ¾ * 7½7
+       Á½Ìõ"±ØĞë"£º
+         6¦1 Î»ÇĞ»»Ê±**ÏÈ°ÑÉÏÒ»Î»×Ö·û´æ»Ø buf** ¡ª¡ª ËüµÄË÷ÒıÂíÉÏ»á±»Çå 0£¬²»´æ¾Í¶ª×Ö·û 7¾1
+         6¦1 Î»ÇĞ»»Ê±°Ñ st_keyEnter ¹é 0 ¡ª¡ª ·ñÔòÓÒÒÆÒ»´Îºó¿¨ÔÚ 1 6Í0 Enter ÎŞ·¨Á¬°´ÓÒÒÆ 7¾1 */
     {
         static uint8_t s_lastSlot  = 0;
         static uint8_t s_lastStage = 0xFF;
         uint8_t slot = 0;
 
-        snmpPwdViewInit();                       /* å¹‚ç­‰ âœ“ */
+        snmpPwdViewInit();                       /* ÃİµÈ 7½7 */
 
-        if (s_lastStage != g_snmp_pwd_stage || s_forceRealign) {   /* è£…è½½/æ¸…ç©º/å·²å®Œæˆ â‡’ é‡æ–°å¯¹é½ */
+        if (s_lastStage != g_snmp_pwd_stage || s_forceRealign) {   /* ×°ÔØ/Çå¿Õ/ÒÑÍê³É 6Í0 ÖØĞÂ¶ÔÆë */
             s_lastStage    = g_snmp_pwd_stage;
             s_lastSlot     = 0;
             s_forceRealign = 0;
         }
 
-        if (_display->m_EnterStatus == 3) {      /* ç¼–è¾‘æ€ â‡’ äº®å‡ºå½“å‰ä½ */
+        if (_display->m_EnterStatus == 3) {      /* ±à¼­Ì¬ 6Í0 ÁÁ³öµ±Ç°Î» */
             slot = _display->m_CoursLine.st_locate;
             if (slot > SNMP_PW_LEN) slot = 0;
         }
 
-        if (slot != s_lastSlot) {                /* ä½åˆ‡æ¢ï¼ˆå«è¿›å‡ºç¼–è¾‘æ€ï¼‰*/
+        if (slot != s_lastSlot) {                /* Î»ÇĞ»»£¨º¬½ø³ö±à¼­Ì¬£©*/
             if (s_lastSlot >= 1U && s_lastSlot <= SNMP_PW_LEN) {
                 uint8_t k = g_snmp_pwd_sel[s_lastSlot - 1U];
                 if (k < SNMP_PWD_NCHARS) {
@@ -2887,21 +2894,21 @@ uint8_t SetSnmpPwdActive(Display *_display)
         }
 
         for (uint8_t i = 0; i < SNMP_PW_LEN; i++) {
-            if (slot != (uint8_t)(i + 1U)) g_snmp_pwd_sel[i] = SNMP_PWD_BLANK;   /* é®æŒ¡ âœ“ */
+            if (slot != (uint8_t)(i + 1U)) g_snmp_pwd_sel[i] = SNMP_PWD_BLANK;   /* ÕÚµ² 7½7 */
         }
     }
 
-    /* â”€â”€ â­ æ¯å¸§ï¼šåˆ·æ–°ç¬¬ 2 è¡Œæç¤ºï¼ˆåªæ”¹å†…å®¹ âœ“ Item é‡Œå­˜çš„æ˜¯ g_snmp_pwd_hint çš„åœ°å€ â‡’ å³æ”¹å³æ˜¾ âœ“ï¼‰*/
+    /* ©¤©¤ 8¬2 Ã¿Ö¡£ºË¢ĞÂµÚ 2 ĞĞÌáÊ¾£¨Ö»¸ÄÄÚÈİ 7½7 Item Àï´æµÄÊÇ g_snmp_pwd_hint µÄµØÖ· 6Í0 ¼´¸Ä¼´ÏÔ 7½7£©*/
     {
         uint8_t nFilled = 0;
         for (uint8_t i = 0; i < SNMP_PW_LEN; i++) {
             if (g_snmp_pwd_buf[i] != SNMP_PWD_CHARSET[SNMP_PWD_BLANK]) nFilled++;
         }
-        if (nFilled > 0)              s_mismatch = 0;   /* å·²å¼€å§‹é‡è¾“ â‡’ æ’¤æ‰"ä¸åŒ¹é…"æç¤ºï¼Œæ¢å¤æ“ä½œæç¤º âœ“ */
-        if (nFilled == SNMP_PW_LEN)   s_blankErr = 0;   /* 12 ä½è¡¥é½ â‡’ æ’¤æ‰"æœ‰ç©ºä½"æç¤º âœ“ */
+        if (nFilled > 0)              s_mismatch = 0;   /* ÒÑ¿ªÊ¼ÖØÊä 6Í0 ³·µô"²»Æ¥Åä"ÌáÊ¾£¬»Ö¸´²Ù×÷ÌáÊ¾ 7½7 */
+        if (nFilled == SNMP_PW_LEN)   s_blankErr = 0;   /* 12 Î»²¹Æë 6Í0 ³·µô"ÓĞ¿ÕÎ»"ÌáÊ¾ 7½7 */
 
         {
-            /* ä¸­æ–‡ä¸²ä» MenuItem.cppï¼ˆGBKï¼‰å– âœ“ â€”â€” æœ¬æ–‡ä»¶æ˜¯ UTF-8ï¼Œä¸­æ–‡å­—é¢é‡ä¼šè¢«ç¼–è¯‘å™¨è¯¯è¯» âœ— */
+            /* ÖĞÎÄ´®´Ó MenuItem.cpp£¨GBK£©È¡ 7½7 ¡ª¡ª ±¾ÎÄ¼şÊÇ UTF-8£¬ÖĞÎÄ×ÖÃæÁ¿»á±»±àÒëÆ÷Îó¶Á 7¾1 */
             const char *t = snmpPwdHintText(g_snmp_pwd_stage, s_mismatch, s_blankErr);
 
             uint8_t k = 0;
@@ -2910,44 +2917,44 @@ uint8_t SetSnmpPwdActive(Display *_display)
         }
     }
 
-    /* â­ æäº¤ä¿¡å· = æ¡†æ¶åœ¨"ç¬¬ 12 ä½å†æŒ‰ Enter"æ—¶ç½®çš„ genterflag=1
-          ï¼ˆdisplay.cpp:2102 `st_locate > st_locateCount` â‡’ m_EnterStatus=0 + genterflag=1 âœ“ï¼‰
-          â€”â€” è¿™å°±æ˜¯"Enter åˆ°æœ€åä¸€ä½ä¿å­˜æ‰€æœ‰å­—ç¬¦" âœ“ */
+    /* 8¬2 Ìá½»ĞÅºÅ = ¿ò¼ÜÔÚ"µÚ 12 Î»ÔÙ°´ Enter"Ê±ÖÃµÄ genterflag=1
+          £¨display.cpp:2102 `st_locate > st_locateCount` 6Í0 m_EnterStatus=0 + genterflag=1 7½7£©
+          ¡ª¡ª Õâ¾ÍÊÇ"Enter µ½×îºóÒ»Î»±£´æËùÓĞ×Ö·û" 7½7 */
     if (DISPLAY_ENTER_FLAG == 1)
     {
         DISPLAY_ENTER_FLAG = 0;
 
-        /* â‘  ç©ºä½æ‹¦æˆªï¼šä»»ä¸€ä½ä»ä¸º "*"ï¼ˆç©ºä½ï¼‰â‡’ æ‹’ç»æäº¤ï¼Œä¸”**ä¸åŠ¨ stage**ï¼ˆç”¨æˆ·ç»§ç»­è¡¥å³å¯ âœ“ï¼‰
-              ï¼ˆé˜²"æ¼æ”¹æŸä½" â‡’ å¯†ç ä¸ NMS ä¾§å¯¹ä¸ä¸Š â‡’ è´¦æˆ·é”æ­» âœ“ï¼‰ */
+        /* ¢Ù ¿ÕÎ»À¹½Ø£ºÈÎÒ»Î»ÈÔÎª "*"£¨¿ÕÎ»£©6Í0 ¾Ü¾øÌá½»£¬ÇÒ**²»¶¯ stage**£¨ÓÃ»§¼ÌĞø²¹¼´¿É 7½7£©
+              £¨·À"Â©¸ÄÄ³Î»" 6Í0 ÃÜÂëÓë NMS ²à¶Ô²»ÉÏ 6Í0 ÕË»§ËøËÀ 7½7£© */
         for (uint8_t i = 0; i < SNMP_PW_LEN; i++) {
             if (g_snmp_pwd_buf[i] == SNMP_PWD_CHARSET[SNMP_PWD_BLANK]) {
-                s_blankErr = 1;                       /* æç¤º"æœ‰ç©ºä½!è¯·è¡¥é½12ä½" âœ“ */
+                s_blankErr = 1;                       /* ÌáÊ¾"ÓĞ¿ÕÎ»!Çë²¹Æë12Î»" 7½7 */
                 return 0;
             }
         }
 
         if (g_snmp_pwd_stage == 1U) {
-            /* ç¬¬äºŒé â‡’ æ¯”å¯¹ âœ“ */
+            /* µÚ¶ş±é 6Í0 ±È¶Ô 7½7 */
             s_mismatch = 0;
             if (memcmp(s_snmp_pwd_first, g_snmp_pwd_buf, SNMP_PW_LEN) == 0) {
-                /* ä¸¤éä¸€è‡´ â‡’ æäº¤ï¼šauth ä¸ priv **æˆå¯¹å†™å…¥åŒå€¼** âœ“ + é‡ç®— Ku ç«‹å³ç”Ÿæ•ˆ âœ“ */
+                /* Á½±éÒ»ÖÂ 6Í0 Ìá½»£ºauth Óë priv **³É¶ÔĞ´ÈëÍ¬Öµ** 7½7 + ÖØËã Ku Á¢¼´ÉúĞ§ 7½7 */
                 if (SnmpSetAcctPwd(acct, (const uint8_t *)g_snmp_pwd_buf,
                                         (const uint8_t *)g_snmp_pwd_buf) == 0)
-                    g_snmp_pwd_stage = 2;             /* æç¤º"ä¿®æ”¹å®Œæˆ!åŒæ­¥æ”¹NMS" âœ“ */
+                    g_snmp_pwd_stage = 2;             /* ÌáÊ¾"ĞŞ¸ÄÍê³É!Í¬²½¸ÄNMS" 7½7 */
             } else {
-                /* ä¸ä¸€è‡´ â‡’ æç¤º"ä¸åŒ¹é…!è¯·é‡æ–°è¾“å…¥" + æ¸…ç©ºé‡æ¥ï¼ˆä¸ç»™"éƒ¨åˆ†å†™å…¥"çš„æœºä¼š âœ“ï¼‰ */
+                /* ²»Ò»ÖÂ 6Í0 ÌáÊ¾"²»Æ¥Åä!ÇëÖØĞÂÊäÈë" + Çå¿ÕÖØÀ´£¨²»¸ø"²¿·ÖĞ´Èë"µÄ»ú»á 7½7£© */
                 s_mismatch       = 1;
                 g_snmp_pwd_stage = 0;
                 snmpPwdBufClear();
             }
         } else if (g_snmp_pwd_stage == 0U) {
-            /* ç¬¬ä¸€é â‡’ å­˜åº• + æ¸…ç©ºï¼Œæç¤º"è¯·å†è¾“ä¸€æ¬¡" âœ“ï¼ˆé˜²æ‰‹è¯¯ = é˜²è´¦æˆ·é”æ­» âœ“ï¼‰ */
+            /* µÚÒ»±é 6Í0 ´æµ× + Çå¿Õ£¬ÌáÊ¾"ÇëÔÙÊäÒ»´Î" 7½7£¨·ÀÊÖÎó = ·ÀÕË»§ËøËÀ 7½7£© */
             memcpy(s_snmp_pwd_first, g_snmp_pwd_buf, SNMP_PW_LEN);
             g_snmp_pwd_stage = 1;
             s_mismatch       = 0;
-            snmpPwdBufClear();                        /* â‡’ é¡µé¢ 12 ä½å…¨å˜ "*" âœ“ */
+            snmpPwdBufClear();                        /* 6Í0 Ò³Ãæ 12 Î»È«±ä "*" 7½7 */
         } else {
-            /* stage 2ï¼ˆå·²å®Œæˆï¼‰â‡’ å†ç¡®è®¤ä¸€æ¬¡ = é‡æ–°å¼€å§‹ä¸€è½®ç¼–è¾‘ âœ“ */
+            /* stage 2£¨ÒÑÍê³É£©6Í0 ÔÙÈ·ÈÏÒ»´Î = ÖØĞÂ¿ªÊ¼Ò»ÂÖ±à¼­ 7½7 */
             g_snmp_pwd_stage = 0;
             s_mismatch       = 0;
             snmpPwdBufClear();
@@ -2958,35 +2965,35 @@ uint8_t SetSnmpPwdActive(Display *_display)
 }
 
 
-/* ==================== N16ï¼šv1/v2c å¸æˆ·è®¾ç½®ï¼ˆè¯»/å†™å›¢ä½“å­—åŒè¡Œï¼Œæ˜æ–‡å•æ¬¡è¾“å…¥ï¼‰====================
-   ç•Œé¢ï¼ˆMenuItem.cpp çš„ itemSnmpCommMenuï¼‰ï¼šæ ‡é¢˜è¡Œ + "è¯»ï¼š" + "å†™ï¼š" ä¸¤è¡Œ 12 ä½æ˜æ–‡ + æç¤ºè¡Œã€‚
-   åè®®ç‰ˆæœ¬å¼€å…³å·²ä¸Šç§»è‡³ SNMPè®¾ç½®ä¸»é¡µï¼ˆSetSnmpSetMenuActiveï¼‰ã€‚
-   2026-09-28 ä¿®è®¢ï¼ˆéœ€æ±‚å˜æ›´ï¼‰ï¼š
-     â‘  å–æ¶ˆ"é»˜è®¤å›¢ä½“å­—ç¦å¼€å¯"é—¸é—¨â€”â€”åè®®ç‰ˆæœ¬é€‰ v1/v2c å³å¯ç”¨ï¼ˆSnmpSetV1v2c ä¸å†æ£€æŸ¥ 179 ä½å›¾ï¼‰ï¼›
-     â‘¡ è¯»/å†™ä¸¤è¡Œ**åŒå±æ˜æ–‡**æ˜¾ç¤ºï¼ˆä¸å†ç”¨ä¸‹æ‹‰åˆ‡æ¢ã€ä¸å†ç”¨ '*' å ä½ï¼‰ï¼›
-     â‘¢ ç©ºä½æ˜¾ç¤º**ç©ºæ ¼**ï¼ˆSNMP_COMM_CHARSET[0] = ç©ºå­—ç¬¦ï¼‰ï¼›é¦–ä¸ªç©ºæ ¼ = ä¸²å°¾ï¼Œæäº¤æ—¶è½¬ '\0'ï¼›
-        å…¨éƒ¨ä¸ºç©ºæ ¼ï¼ˆç©ºä¸²ï¼‰æ‹’ç»æäº¤ã€‚é•¿åº¦ 1~12ï¼Œå³æ”¹å³ç”Ÿæ•ˆï¼ˆæ— éœ€é‡å¯ï¼‰ã€‚
-     â‘£ å•æ¬¡è¾“å…¥ç›´æ¥æäº¤ï¼ˆæœ«ä½ Enterï¼‰ï¼›è¿›å…¥é¡µé¢å·²æœ‰ç®¡ç†å‘˜æƒé™é—¨ï¼ˆcurScreen åˆ¤å®šï¼‰ã€‚
-   è¡Œåˆ¤å®šï¼šæŒ‰æ¡†æ¶ Item çš„ st_pListPara æŒ‡é’ˆå¯¹å·ï¼ˆm_pItem[m_head + m_coursItem]ï¼‰ï¼Œ
-   ä¸ä¾èµ–è¡Œå·ç¡¬ç¼–ç ã€‚æ“ä½œæ—¥å¿—ï¼šè½ç›˜æˆåŠŸåé€æ®µå†™ paraOpLog
-  ï¼ˆSNMP_COMM_RO0..2 / RW0..2ï¼ŒOPLOG_NS_MAINï¼Œåè¡¨è§ paraSubNameTable 172~179ï¼‰ã€‚ */
-char    g_snmp_comm_ro[SNMP_PW_LEN + 1] = {0};    /* è¯»å›¢ä½“å­—ç¼–è¾‘ç¼“å†²ï¼ˆæ˜æ–‡ï¼›' '=ç©ºå­—ç¬¦/ä¸²å°¾ï¼‰*/
-char    g_snmp_comm_rw[SNMP_PW_LEN + 1] = {0};    /* å†™å›¢ä½“å­—ç¼–è¾‘ç¼“å†² */
-uint8_t g_snmp_comm_sel_ro[SNMP_PW_LEN];          /* è¯»è¡Œ 12 ä½ç´¢å¼•ï¼ˆ= st_pListParaï¼‰*/
-uint8_t g_snmp_comm_sel_rw[SNMP_PW_LEN];          /* å†™è¡Œ 12 ä½ç´¢å¼• */
-char    g_snmp_comm_hint[26] = {0};               /* é¡µé¢æç¤ºè¡Œï¼ˆæ¯å¸§åˆ·æ–°å†…å®¹ï¼‰*/
-static uint8_t s_comm_done     = 0;               /* æäº¤æˆåŠŸ â‡’ æç¤º"ä¿®æ”¹å®Œæˆ"ï¼ˆä¸‹æ¬¡ç¼–è¾‘æ¸…é™¤ï¼‰*/
-static uint8_t s_comm_blankErr = 0;               /* ç©ºä¸²è¢«æ‹’ */
-static uint8_t s_comm_sameErr  = 0;               /* è¯»å†™å›¢ä½“å­—ç›¸åŒè¢«æ‹’ */
-static uint8_t s_comm_failErr  = 0;               /* è½ç›˜å¤±è´¥ */
+/* ==================== N16£ºv1/v2c ÕÊ»§ÉèÖÃ£¨¶Á/Ğ´ÍÅÌå×ÖË«ĞĞ£¬Ã÷ÎÄµ¥´ÎÊäÈë£©====================
+   ½çÃæ£¨MenuItem.cpp µÄ itemSnmpCommMenu£©£º±êÌâĞĞ + "¶Á£º" + "Ğ´£º" Á½ĞĞ 12 Î»Ã÷ÎÄ + ÌáÊ¾ĞĞ¡£
+   Ğ­Òé°æ±¾¿ª¹ØÒÑÉÏÒÆÖÁ SNMPÉèÖÃÖ÷Ò³£¨SetSnmpSetMenuActive£©¡£
+   2026-09-28 ĞŞ¶©£¨ĞèÇó±ä¸ü£©£º
+     ¢Ù È¡Ïû"Ä¬ÈÏÍÅÌå×Ö½û¿ªÆô"Õ¢ÃÅ¡ª¡ªĞ­Òé°æ±¾Ñ¡ v1/v2c ¼´ÆôÓÃ£¨SnmpSetV1v2c ²»ÔÙ¼ì²é 179 Î»Í¼£©£»
+     ¢Ú ¶Á/Ğ´Á½ĞĞ**Í¬ÆÁÃ÷ÎÄ**ÏÔÊ¾£¨²»ÔÙÓÃÏÂÀ­ÇĞ»»¡¢²»ÔÙÓÃ '*' Õ¼Î»£©£»
+     ¢Û ¿ÕÎ»ÏÔÊ¾**¿Õ¸ñ**£¨SNMP_COMM_CHARSET[0] = ¿Õ×Ö·û£©£»Ê×¸ö¿Õ¸ñ = ´®Î²£¬Ìá½»Ê±×ª '\0'£»
+        È«²¿Îª¿Õ¸ñ£¨¿Õ´®£©¾Ü¾øÌá½»¡£³¤¶È 1~12£¬¼´¸Ä¼´ÉúĞ§£¨ÎŞĞèÖØÆô£©¡£
+     ¢Ü µ¥´ÎÊäÈëÖ±½ÓÌá½»£¨Ä©Î» Enter£©£»½øÈëÒ³ÃæÒÑÓĞ¹ÜÀíÔ±È¨ÏŞÃÅ£¨curScreen ÅĞ¶¨£©¡£
+   ĞĞÅĞ¶¨£º°´¿ò¼Ü Item µÄ st_pListPara Ö¸Õë¶ÔºÅ£¨m_pItem[m_head + m_coursItem]£©£¬
+   ²»ÒÀÀµĞĞºÅÓ²±àÂë¡£²Ù×÷ÈÕÖ¾£ºÂäÅÌ³É¹¦ºóÖğ¶ÎĞ´ paraOpLog
+  £¨SNMP_COMM_RO0..2 / RW0..2£¬OPLOG_NS_MAIN£¬Ãû±í¼û paraSubNameTable 172~179£©¡£ */
+char    g_snmp_comm_ro[SNMP_PW_LEN + 1] = {0};    /* ¶ÁÍÅÌå×Ö±à¼­»º³å£¨Ã÷ÎÄ£»' '=¿Õ×Ö·û/´®Î²£©*/
+char    g_snmp_comm_rw[SNMP_PW_LEN + 1] = {0};    /* Ğ´ÍÅÌå×Ö±à¼­»º³å */
+uint8_t g_snmp_comm_sel_ro[SNMP_PW_LEN];          /* ¶ÁĞĞ 12 Î»Ë÷Òı£¨= st_pListPara£©*/
+uint8_t g_snmp_comm_sel_rw[SNMP_PW_LEN];          /* Ğ´ĞĞ 12 Î»Ë÷Òı */
+char    g_snmp_comm_hint[26] = {0};               /* Ò³ÃæÌáÊ¾ĞĞ£¨Ã¿Ö¡Ë¢ĞÂÄÚÈİ£©*/
+static uint8_t s_comm_done     = 0;               /* Ìá½»³É¹¦ 6Í0 ÌáÊ¾"ĞŞ¸ÄÍê³É"£¨ÏÂ´Î±à¼­Çå³ı£©*/
+static uint8_t s_comm_blankErr = 0;               /* ¿Õ´®±»¾Ü */
+static uint8_t s_comm_sameErr  = 0;               /* ¶ÁĞ´ÍÅÌå×ÖÏàÍ¬±»¾Ü */
+static uint8_t s_comm_failErr  = 0;               /* ÂäÅÌÊ§°Ü */
 
-static uint8_t        s_commChar[SNMP_COMM_NCHARS][2];          /* æ¯å­—ç¬¦ 2 å­—èŠ‚ï¼šå­—ç¬¦ + NUL */
-static const uint8_t *s_commCharsetInner[SNMP_COMM_NCHARS + 1]; /* å†…å±‚ï¼šå­—ç¬¦é€‰é¡¹ï¼ˆNULL ç»“å°¾ï¼‰*/
-static void          *s_commGroupsRO[SNMP_PW_LEN];             /* è¯»è¡Œï¼š12 ä¸ªç»„ï¼ˆåŒä¸€å¼ è¡¨ï¼‰*/
-static void          *s_commGroupsRW[SNMP_PW_LEN];             /* å†™è¡Œï¼š12 ä¸ªç»„ */
+static uint8_t        s_commChar[SNMP_COMM_NCHARS][2];          /* Ã¿×Ö·û 2 ×Ö½Ú£º×Ö·û + NUL */
+static const uint8_t *s_commCharsetInner[SNMP_COMM_NCHARS + 1]; /* ÄÚ²ã£º×Ö·ûÑ¡Ïî£¨NULL ½áÎ²£©*/
+static void          *s_commGroupsRO[SNMP_PW_LEN];             /* ¶ÁĞĞ£º12 ¸ö×é£¨Í¬Ò»ÕÅ±í£©*/
+static void          *s_commGroupsRW[SNMP_PW_LEN];             /* Ğ´ĞĞ£º12 ¸ö×é */
 static uint8_t        s_commViewReady = 0;
 
-/* å­—ç¬¦ â†’ åˆ—è¡¨ç´¢å¼•ï¼ˆN16 ä¸“ç”¨å­—ç¬¦é›†ï¼šç©ºæ ¼ = ç©ºå­—ç¬¦ï¼›ä¸åœ¨è¡¨å†…/'\0' â†’ ç©ºæ ¼ä½ï¼‰*/
+/* ×Ö·û ¡ú ÁĞ±íË÷Òı£¨N16 ×¨ÓÃ×Ö·û¼¯£º¿Õ¸ñ = ¿Õ×Ö·û£»²»ÔÚ±íÄÚ/'\0' ¡ú ¿Õ¸ñÎ»£©*/
 static uint8_t snmpCommCharIdx(uint8_t c)
 {
     if (c == '\0') return SNMP_COMM_BLANK;
@@ -2994,7 +3001,7 @@ static uint8_t snmpCommCharIdx(uint8_t c)
     return (p == NULL) ? SNMP_COMM_BLANK : (uint8_t)(p - SNMP_COMM_CHARSET);
 }
 
-/* è¿›å…¥é¡µé¢è£…è½½ï¼ˆMenuItem.cpp çš„ itemSnmpCommMenu è°ƒç”¨ï¼‰ï¼šæ˜æ–‡å›æ˜¾å½“å‰å€¼ + æ¸…çŠ¶æ€ */
+/* ½øÈëÒ³Ãæ×°ÔØ£¨MenuItem.cpp µÄ itemSnmpCommMenu µ÷ÓÃ£©£ºÃ÷ÎÄ»ØÏÔµ±Ç°Öµ + Çå×´Ì¬ */
 void snmpCommPageLoad(void)
 {
     char ro[SNMP_PW_LEN + 1];
@@ -3008,7 +3015,7 @@ void snmpCommPageLoad(void)
     s_comm_done = 0; s_comm_blankErr = 0; s_comm_sameErr = 0; s_comm_failErr = 0;
 }
 
-/* å¹‚ç­‰åˆå§‹åŒ–ï¼ˆMenuActive.cpp æ¯å¸§è°ƒï¼›MenuItem.cpp æ¸²æŸ“æ—¶ä¹Ÿè°ƒ â‡’ è°å…ˆè·‘éƒ½å®‰å…¨ï¼‰ */
+/* ÃİµÈ³õÊ¼»¯£¨MenuActive.cpp Ã¿Ö¡µ÷£»MenuItem.cpp äÖÈ¾Ê±Ò²µ÷ 6Í0 Ë­ÏÈÅÜ¶¼°²È«£© */
 void snmpCommViewInit(void)
 {
     if (s_commViewReady) return;
@@ -3030,7 +3037,7 @@ void snmpCommViewInit(void)
 void *snmpCommGroupsRoGet(void) { snmpCommViewInit(); return (void *)s_commGroupsRO; }
 void *snmpCommGroupsRwGet(void) { snmpCommViewInit(); return (void *)s_commGroupsRW; }
 
-/* æ“ä½œæ—¥å¿—æ—¶é—´æˆ³ï¼ˆåˆ†é’Ÿï¼Œè‡ª G_TS_BASE_YEAR åŸºç‚¹ï¼›RTC æœªè®¾æ—¶è¿”å› 0ï¼‰â€”â€”ç…§å¹²æ¥ç‚¹é¡µå†™æ³• */
+/* ²Ù×÷ÈÕÖ¾Ê±¼ä´Á£¨·ÖÖÓ£¬×Ô G_TS_BASE_YEAR »ùµã£»RTC Î´ÉèÊ±·µ»Ø 0£©¡ª¡ªÕÕ¸É½ÓµãÒ³Ğ´·¨ */
 static uint32_t SnmpOpLogTsMin(void)
 {
     DateTimeStruct dt = {0};
@@ -3047,13 +3054,13 @@ static uint32_t SnmpOpLogTsMin(void)
     return ts_min;
 }
 
-/* æäº¤ä¸€è¡Œå›¢ä½“å­—ï¼ˆisWrite: 0=è¯» 1=å†™ï¼‰ï¼šé¦–ä¸ªç©ºæ ¼æˆªæ–­ â†’ æ ¡éªŒ â†’ è½ç›˜ + æ“ä½œæ—¥å¿—ã€‚
-   è¿”å› 0 = æˆåŠŸï¼ˆs_comm_done ç½®ä½ï¼‰ï¼›é 0 = å¤±è´¥ï¼ˆé”™è¯¯æç¤ºå·²ç½®ä½ï¼‰ã€‚ */
+/* Ìá½»Ò»ĞĞÍÅÌå×Ö£¨isWrite: 0=¶Á 1=Ğ´£©£ºÊ×¸ö¿Õ¸ñ½Ø¶Ï ¡ú Ğ£Ñé ¡ú ÂäÅÌ + ²Ù×÷ÈÕÖ¾¡£
+   ·µ»Ø 0 = ³É¹¦£¨s_comm_done ÖÃÎ»£©£»·Ç 0 = Ê§°Ü£¨´íÎóÌáÊ¾ÒÑÖÃÎ»£©¡£ */
 static uint8_t snmpCommSubmitLine(uint8_t isWrite)
 {
     const char *srcbuf = (isWrite != 0) ? g_snmp_comm_rw : g_snmp_comm_ro;
 
-    /* æ˜æ–‡æäº¤ï¼šé¦–ä¸ª ' 'ï¼ˆç©ºå­—ç¬¦ï¼‰= ä¸²å°¾ï¼Œå…¶åä¸¢å¼ƒï¼›'\0' å¡«å……æˆ 12 å­—èŠ‚ï¼ˆ1~12 å­—ç¬¦ï¼‰ */
+    /* Ã÷ÎÄÌá½»£ºÊ×¸ö ' '£¨¿Õ×Ö·û£©= ´®Î²£¬Æäºó¶ªÆú£»'\0' Ìî³ä³É 12 ×Ö½Ú£¨1~12 ×Ö·û£© */
     char comm[SNMP_PW_LEN + 1];
     uint8_t len = 0;
     for (uint8_t i = 0; i < SNMP_PW_LEN; i++) {
@@ -3064,12 +3071,12 @@ static uint8_t snmpCommSubmitLine(uint8_t isWrite)
     for (uint8_t i = len; i < SNMP_PW_LEN; i++) comm[i] = '\0';
     comm[SNMP_PW_LEN] = 0;
 
-    if (len == 0) {                          /* å…¨ç©ºæ ¼ = ç©ºä¸² â‡’ æ‹’ç» */
+    if (len == 0) {                          /* È«¿Õ¸ñ = ¿Õ´® 6Í0 ¾Ü¾ø */
         s_comm_blankErr = 1;
         return 1;
     }
 
-    /* æäº¤å‰å…ˆå–æ—§å€¼ï¼ˆä¾›æ“ä½œæ—¥å¿—é€æ®µæ¯”å¯¹æ—§â†’æ–°ï¼‰ */
+    /* Ìá½»Ç°ÏÈÈ¡¾ÉÖµ£¨¹©²Ù×÷ÈÕÖ¾Öğ¶Î±È¶Ô¾É¡úĞÂ£© */
     char roOld[SNMP_PW_LEN + 1];
     char rwOld[SNMP_PW_LEN + 1];
     SnmpGetCommConfig(roOld, rwOld, NULL);
@@ -3077,7 +3084,7 @@ static uint8_t snmpCommSubmitLine(uint8_t isWrite)
 
     int r = SnmpSetCommField(isWrite, comm);
     if (r == 0) {
-        /* æ“ä½œæ—¥å¿—ï¼šé€æ®µè®°å½•ï¼ˆä»…è®°å½•å‘ç”Ÿå˜åŒ–çš„æ®µï¼›'\0' å¡«å……æ®µéšå†…å®¹ä¸€èµ·è®°ï¼‰ */
+        /* ²Ù×÷ÈÕÖ¾£ºÖğ¶Î¼ÇÂ¼£¨½ö¼ÇÂ¼·¢Éú±ä»¯µÄ¶Î£»'\0' Ìî³ä¶ÎËæÄÚÈİÒ»Æğ¼Ç£© */
         static const uint16_t comm_log_id[2][3] = {
             { SNMP_COMM_RO0, SNMP_COMM_RO1, SNMP_COMM_RO2 },
             { SNMP_COMM_RW0, SNMP_COMM_RW1, SNMP_COMM_RW2 },
@@ -3094,22 +3101,22 @@ static uint8_t snmpCommSubmitLine(uint8_t isWrite)
             }
         }
         s_comm_sameErr = 0; s_comm_failErr = 0; s_comm_blankErr = 0;
-        s_comm_done = 1;                     /* æç¤º"ä¿®æ”¹å®Œæˆ!ç«‹å³ç”Ÿæ•ˆ" */
+        s_comm_done = 1;                     /* ÌáÊ¾"ĞŞ¸ÄÍê³É!Á¢¼´ÉúĞ§" */
         return 0;
     } else if (r == -3) {
-        s_comm_sameErr = 1;                  /* è¯»å†™å›¢ä½“å­—ä¸èƒ½ç›¸åŒ */
+        s_comm_sameErr = 1;                  /* ¶ÁĞ´ÍÅÌå×Ö²»ÄÜÏàÍ¬ */
     } else {
-        s_comm_failErr = 1;                  /* è½ç›˜å¤±è´¥ */
+        s_comm_failErr = 1;                  /* ÂäÅÌÊ§°Ü */
     }
     return 1;
 }
 
 uint8_t SetSnmpCommActive(Display *_display)
 {
-    /* â”€â”€ æ¯å¸§ï¼šåŒè¡Œæ˜æ–‡åŒæ­¥ + ä¸²å°¾ Enter æäº¤æ£€æµ‹ã€‚
-       éç¼–è¾‘è¡Œï¼šbuf â†’ selï¼ˆé•œåƒæ˜¾ç¤ºçœŸå®å­—ç¬¦ï¼‰ï¼›
-       ç¼–è¾‘è¡Œï¼šsel â†’ bufï¼ˆUP/DOWN çš„ä¿®æ”¹å³æ—¶å…¥ bufï¼Œä¾›æäº¤ä¸æç¤ºä½¿ç”¨ï¼‰ã€‚
-       è¡Œåˆ¤å®šæŒ‰ Item çš„ st_pListPara æŒ‡é’ˆå¯¹å·ï¼Œä¸ä¾èµ–è¡Œå·ç¡¬ç¼–ç ã€‚ */
+    /* ©¤©¤ Ã¿Ö¡£ºË«ĞĞÃ÷ÎÄÍ¬²½ + ´®Î² Enter Ìá½»¼ì²â¡£
+       ·Ç±à¼­ĞĞ£ºbuf ¡ú sel£¨¾µÏñÏÔÊ¾ÕæÊµ×Ö·û£©£»
+       ±à¼­ĞĞ£ºsel ¡ú buf£¨UP/DOWN µÄĞŞ¸Ä¼´Ê±Èë buf£¬¹©Ìá½»ÓëÌáÊ¾Ê¹ÓÃ£©¡£
+       ĞĞÅĞ¶¨°´ Item µÄ st_pListPara Ö¸Õë¶ÔºÅ£¬²»ÒÀÀµĞĞºÅÓ²±àÂë¡£ */
     {
         snmpCommViewInit();
         uint8_t editing = (_display->m_EnterStatus == 3) ? 1u : 0u;
@@ -3117,10 +3124,10 @@ uint8_t SetSnmpCommActive(Display *_display)
         uint8_t onRo = (cur->st_pListPara == g_snmp_comm_sel_ro) ? 1u : 0u;
         uint8_t onRw = (cur->st_pListPara == g_snmp_comm_sel_rw) ? 1u : 0u;
 
-        /* ä¸²å°¾ Enter æäº¤ï¼šç¼–è¾‘æ€å†…å…‰æ ‡å³ç§»ä¸€ä½ = ä¸Šä¸€ä½è¢« Enter ç¡®è®¤ï¼›
-           è‹¥ä¸Šä¸€ä½å­—ç¬¦æ˜¯ç©ºæ ¼ï¼ˆä¸²å°¾ï¼‰â‡’ ç«‹å³æäº¤è¯¥è¡Œå¹¶é€€å‡ºç¼–è¾‘æ€ã€‚
-           ï¼ˆæ¡†æ¶çš„ Enter åœ¨ç¼–è¾‘æ€åªåšå³ç§»ï¼Œèµ°åˆ°ç¬¬ 12 ä½è¶Šç•Œæ‰ç½® genterflagï¼›
-             æ­¤æ£€æµ‹è®©"æ”¹åˆ°ä¸²å°¾å³å¯æäº¤"ï¼Œä¸å¿…èµ°æ»¡ 12 ä½ã€‚ï¼‰ */
+        /* ´®Î² Enter Ìá½»£º±à¼­Ì¬ÄÚ¹â±êÓÒÒÆÒ»Î» = ÉÏÒ»Î»±» Enter È·ÈÏ£»
+           ÈôÉÏÒ»Î»×Ö·ûÊÇ¿Õ¸ñ£¨´®Î²£©6Í0 Á¢¼´Ìá½»¸ÃĞĞ²¢ÍË³ö±à¼­Ì¬¡£
+           £¨¿ò¼ÜµÄ Enter ÔÚ±à¼­Ì¬Ö»×öÓÒÒÆ£¬×ßµ½µÚ 12 Î»Ô½½ç²ÅÖÃ genterflag£»
+             ´Ë¼ì²âÈÃ"¸Äµ½´®Î²¼´¿ÉÌá½»"£¬²»±Ø×ßÂú 12 Î»¡££© */
         static uint8_t s_prevEdit = 0, s_prevOnRo = 0, s_prevOnRw = 0, s_prevLoc = 0;
         if (editing && s_prevEdit &&
             ((onRo && s_prevOnRo) || (onRw && s_prevOnRw)) &&
@@ -3131,13 +3138,13 @@ uint8_t SetSnmpCommActive(Display *_display)
             const char *b = isW ? g_snmp_comm_rw : g_snmp_comm_ro;
             if (b[s_prevLoc - 1U] == ' ') {
                 uint8_t err = snmpCommSubmitLine(isW);
-                if (err == 0) {              /* æˆåŠŸ â‡’ é€€å‡ºç¼–è¾‘æ€ï¼Œå›åˆ°æ˜æ–‡æ˜¾ç¤º */
+                if (err == 0) {              /* ³É¹¦ 6Í0 ÍË³ö±à¼­Ì¬£¬»Øµ½Ã÷ÎÄÏÔÊ¾ */
                     _display->m_EnterStatus = 0;
                     _display->m_CoursLine.st_keyEnter = 0;
                     _display->m_CoursLine.st_locate = 1;
                     editing = 0;
                 }
-                /* å¤±è´¥ï¼ˆç©ºä¸²/ç›¸åŒ/è½ç›˜å¤±è´¥ï¼‰â‡’ ä¿æŒç¼–è¾‘æ€ï¼Œæç¤ºè¡Œæ˜¾ç¤ºåŸå›  */
+                /* Ê§°Ü£¨¿Õ´®/ÏàÍ¬/ÂäÅÌÊ§°Ü£©6Í0 ±£³Ö±à¼­Ì¬£¬ÌáÊ¾ĞĞÏÔÊ¾Ô­Òò */
             }
         }
         s_prevEdit = editing;
@@ -3162,13 +3169,13 @@ uint8_t SetSnmpCommActive(Display *_display)
             }
         }
 
-        if (editing) {                               /* ç¼–è¾‘ä¸­ â‡’ æ’¤ä¸Šæ¬¡æäº¤çš„çŠ¶æ€æç¤º */
+        if (editing) {                               /* ±à¼­ÖĞ 6Í0 ³·ÉÏ´ÎÌá½»µÄ×´Ì¬ÌáÊ¾ */
             s_comm_done = 0; s_comm_blankErr = 0;
             s_comm_sameErr = 0; s_comm_failErr = 0;
         }
     }
 
-    /* â”€â”€ æ¯å¸§ï¼šåˆ·æ–°æç¤ºè¡Œï¼ˆItem é‡Œå­˜çš„æ˜¯ g_snmp_comm_hint çš„åœ°å€ â‡’ æ”¹å†…å®¹å³æ”¹æ˜¾ç¤ºï¼‰*/
+    /* ©¤©¤ Ã¿Ö¡£ºË¢ĞÂÌáÊ¾ĞĞ£¨Item Àï´æµÄÊÇ g_snmp_comm_hint µÄµØÖ· 6Í0 ¸ÄÄÚÈİ¼´¸ÄÏÔÊ¾£©*/
     {
         const char *t = snmpCommHintText(s_comm_done, s_comm_sameErr, s_comm_failErr, s_comm_blankErr);
         uint8_t k = 0;
@@ -3176,11 +3183,11 @@ uint8_t SetSnmpCommActive(Display *_display)
         g_snmp_comm_hint[k] = 0;
     }
 
-    if (DISPLAY_ENTER_FLAG == 1)                     /* è¯»/å†™è¡Œï¼šèµ°æ»¡ 12 ä½è¶Šç•Œ = æäº¤è¯¥è¡Œ */
+    if (DISPLAY_ENTER_FLAG == 1)                     /* ¶Á/Ğ´ĞĞ£º×ßÂú 12 Î»Ô½½ç = Ìá½»¸ÃĞĞ */
     {
         DISPLAY_ENTER_FLAG = 0;
 
-        /* åˆ¤å®šæäº¤çš„æ˜¯å“ªä¸€è¡Œï¼šæŒ‰ Item çš„ st_pListPara æŒ‡é’ˆå¯¹å· */
+        /* ÅĞ¶¨Ìá½»µÄÊÇÄÄÒ»ĞĞ£º°´ Item µÄ st_pListPara Ö¸Õë¶ÔºÅ */
         Item  *cur = &_display->m_pItem[_display->m_head + _display->m_coursItem];
         uint8_t isWrite = (cur->st_pListPara == g_snmp_comm_sel_rw) ? 1u : 0u;
         (void)snmpCommSubmitLine(isWrite);
@@ -3189,12 +3196,12 @@ uint8_t SetSnmpCommActive(Display *_display)
     return 0;
 }
 
-/* ==================== SNMP è®¾ç½®ä¸»é¡µï¼ˆåè®®ç‰ˆæœ¬ + å­èœå•å…¥å£ï¼‰====================
-   åè®®ç‰ˆæœ¬ä¸‹æ‹‰ï¼šv3 = ä»… v3ï¼ˆenable_v1v2c=0ï¼‰ï¼›v1/v2c = åŒæ—¶å¯ç”¨ v1/v2c å…¼å®¹é€šé“
-   ï¼ˆv3 ä¸»é€šé“æ’å¼€ï¼‰ã€‚ç¡®è®¤å³å†™ SNMP_V1V2C_EN(172) å¹¶è®°æ“ä½œæ—¥å¿—ï¼ˆçŠ¶æ€å˜åŒ–æ‰è®°ï¼‰ã€‚ */
+/* ==================== SNMP ÉèÖÃÖ÷Ò³£¨Ğ­Òé°æ±¾ + ×Ó²Ëµ¥Èë¿Ú£©====================
+   Ğ­Òé°æ±¾ÏÂÀ­£ºv3 = ½ö v3£¨enable_v1v2c=0£©£»v1/v2c = Í¬Ê±ÆôÓÃ v1/v2c ¼æÈİÍ¨µÀ
+   £¨v3 Ö÷Í¨µÀºã¿ª£©¡£È·ÈÏ¼´Ğ´ SNMP_V1V2C_EN(172) ²¢¼Ç²Ù×÷ÈÕÖ¾£¨×´Ì¬±ä»¯²Å¼Ç£©¡£ */
 uint8_t SetSnmpSetMenuActive(Display *_display)
 {
-    if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0))))          /* åè®®ç‰ˆæœ¬ç¡®è®¤ */
+    if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0))))          /* Ğ­Òé°æ±¾È·ÈÏ */
     {
         uint8_t want = (DISPLAY_BUFF(0) != 0) ? 1u : 0u;
         uint8_t old  = 0;
@@ -3207,7 +3214,7 @@ uint8_t SetSnmpSetMenuActive(Display *_display)
         DISPLAY_ENTER_FLAG = 0;
     }
 
-    if (!isEditStatus(_display)) {                              /* éç¼–è¾‘æ€å›æ˜¾å®é™…çŠ¶æ€ */
+    if (!isEditStatus(_display)) {                              /* ·Ç±à¼­Ì¬»ØÏÔÊµ¼Ê×´Ì¬ */
         uint8_t en = 0;
         SnmpGetCommConfig(NULL, NULL, &en);
         DISPLAY_BUFF(0) = en;                    /* 0=v3 1=v1/v2c */
@@ -3217,65 +3224,65 @@ uint8_t SetSnmpSetMenuActive(Display *_display)
 }
 
 
-// ==================== ä¼‘çœ å‚æ•°è®¾ç½® ====================
+// ==================== ĞİÃß²ÎÊıÉèÖÃ ====================
 uint8_t  SetSleepActive(Display *_display)
 {
-	if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(0) ) ) )// ä¼‘çœ ä½¿èƒ½ï¼ˆID69 Byte3, type=1/pos=0ï¼‰
+	if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(0) ) ) )// ĞİÃßÊ¹ÄÜ£¨ID69 Byte3, type=1/pos=0£©
 	{
 		parafat.setPara(SLEEP_EN_MIN, (uint32_t)(DISPLAY_BUFF(0) ? 1u : 0u), 0, 1);
 		DISPLAY_ENTER_FLAG=0;
 	}
-	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(1) ) ) )// æœ€å°ä¿ç•™æ¨¡å—æ•°ï¼ˆID69 Byte2, type=1/pos=1ï¼‰
+	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(1) ) ) )// ×îĞ¡±£ÁôÄ£¿éÊı£¨ID69 Byte2, type=1/pos=1£©
 	{
 		parafat.setPara(SLEEP_EN_MIN, (uint32_t)DISPLAY_BUFF(1), 1, 1);
 		DISPLAY_ENTER_FLAG=0;
 	}
-	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(2) ) ) )// ä¼‘çœ å¸¦è½½ç‡ï¼ˆID67 é«˜16, type=2/pos=0ï¼‰
+	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(2) ) ) )// ĞİÃß´øÔØÂÊ£¨ID67 ¸ß16, type=2/pos=0£©
 	{
 		uint16_t v = VALU16(DISPLAY_BUFF(2));
 		if (v > 1000) v = 1000;
 		parafat.setPara(SLEEP_RATIO, (uint32_t)v, 0, 2);
 		DISPLAY_ENTER_FLAG=0;
 	}
-	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(4) ) ) )// å”¤é†’å¸¦è½½ç‡ï¼ˆID67 ä½16, type=2/pos=1ï¼‰
+	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(4) ) ) )// »½ĞÑ´øÔØÂÊ£¨ID67 µÍ16, type=2/pos=1£©
 	{
 		uint16_t v = VALU16(DISPLAY_BUFF(4));
 		if (v > 1000) v = 1000;
 		parafat.setPara(SLEEP_RATIO, (uint32_t)v, 1, 2);
 		DISPLAY_ENTER_FLAG=0;
 	}
-	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(6) ) ) )// è½®æ¢æ—¶é—´ åˆ†ï¼ˆID68 é«˜16, type=2/pos=0ï¼‰
+	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(6) ) ) )// ÂÖ»»Ê±¼ä ·Ö£¨ID68 ¸ß16, type=2/pos=0£©
 	{
 		parafat.setPara(SLEEP_TIME, (uint32_t)VALU16(DISPLAY_BUFF(6)), 0, 2);
 		DISPLAY_ENTER_FLAG=0;
 	}
-	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(8) ) ) )// æ”¾ç”µå”¤é†’æ—¶é—´ åˆ†ï¼ˆID68 ä½16, type=2/pos=1ï¼‰
+	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(8) ) ) )// ·Åµç»½ĞÑÊ±¼ä ·Ö£¨ID68 µÍ16, type=2/pos=1£©
 	{
 		parafat.setPara(SLEEP_TIME, (uint32_t)VALU16(DISPLAY_BUFF(8)), 1, 2);
 		DISPLAY_ENTER_FLAG=0;
 	}
 	
-	// å‚æ•°å˜æ›´ååŒæ­¥åˆ°CanRuleLnå®ä¾‹
+	// ²ÎÊı±ä¸üºóÍ¬²½µ½CanRuleLnÊµÀı
 	pcanRuleln0->updateSleepParamsFromFlash();
 	pcanRuleln1->updateSleepParamsFromFlash();
 	
 	if(!isEditStatus(_display))
-	{//éç¼–è¾‘çŠ¶æ€æ—¶åˆ·æ–°æ˜¾ç¤ºæ•°æ®ï¼ˆæŒ‰åˆå¹¶ ID çš„ä½åŸŸå–å­—æ®µï¼‰
+	{//·Ç±à¼­×´Ì¬Ê±Ë¢ĞÂÏÔÊ¾Êı¾İ£¨°´ºÏ²¢ ID µÄÎ»ÓòÈ¡×Ö¶Î£©
 		uint32_t val;
 		if (parafat.getPara(SLEEP_EN_MIN, &val) == GET_PARA_OK)
 		{
-			DISPLAY_BUFF(0) = (uint8_t)((val >> 24) & 0xFF);   // Byte3: ä¼‘çœ ä½¿èƒ½
-			DISPLAY_BUFF(1) = (uint8_t)((val >> 16) & 0xFF);   // Byte2: æœ€å°ä¿ç•™æ¨¡å—æ•°
+			DISPLAY_BUFF(0) = (uint8_t)((val >> 24) & 0xFF);   // Byte3: ĞİÃßÊ¹ÄÜ
+			DISPLAY_BUFF(1) = (uint8_t)((val >> 16) & 0xFF);   // Byte2: ×îĞ¡±£ÁôÄ£¿éÊı
 		}
 		if (parafat.getPara(SLEEP_RATIO, &val) == GET_PARA_OK)
 		{
-			VALU16(DISPLAY_BUFF(2)) = (uint16_t)((val >> 16) & 0xFFFF);  // é«˜16: ä¼‘çœ å¸¦è½½ç‡
-			VALU16(DISPLAY_BUFF(4)) = (uint16_t)(val & 0xFFFF);          // ä½16: å”¤é†’å¸¦è½½ç‡
+			VALU16(DISPLAY_BUFF(2)) = (uint16_t)((val >> 16) & 0xFFFF);  // ¸ß16: ĞİÃß´øÔØÂÊ
+			VALU16(DISPLAY_BUFF(4)) = (uint16_t)(val & 0xFFFF);          // µÍ16: »½ĞÑ´øÔØÂÊ
 		}
 		if (parafat.getPara(SLEEP_TIME, &val) == GET_PARA_OK)
 		{
-			VALU16(DISPLAY_BUFF(6)) = (uint16_t)((val >> 16) & 0xFFFF);  // é«˜16: è½®æ¢æ—¶é—´(åˆ†)
-			VALU16(DISPLAY_BUFF(8)) = (uint16_t)(val & 0xFFFF);          // ä½16: æ”¾ç”µå”¤é†’æ—¶é—´(åˆ†)
+			VALU16(DISPLAY_BUFF(6)) = (uint16_t)((val >> 16) & 0xFFFF);  // ¸ß16: ÂÖ»»Ê±¼ä(·Ö)
+			VALU16(DISPLAY_BUFF(8)) = (uint16_t)(val & 0xFFFF);          // µÍ16: ·Åµç»½ĞÑÊ±¼ä(·Ö)
 		}
 	}
 	
@@ -3283,23 +3290,23 @@ uint8_t  SetSleepActive(Display *_display)
 }
 
 
-// ==================== æ•´æµæ¨¡å—é™æµè®¾ç½® ====================
+// ==================== ÕûÁ÷Ä£¿éÏŞÁ÷ÉèÖÃ ====================
 uint8_t  SetModuleLimitActive(Display *_display)
 {
-	if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(0) ) ) )// æ¨¡å—è´Ÿè½½ç‡ï¼ˆID71 Byte1, type=1/pos=2ï¼‰
+	if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(0) ) ) )// Ä£¿é¸ºÔØÂÊ£¨ID71 Byte1, type=1/pos=2£©
 	{
 		uint8_t factor = DISPLAY_BUFF(0);
 		if (factor < 1)   factor = 1;
 		if (factor > 150) factor = 150;
 		parafat.setPara(MODULE_C_FAC_EFF, (uint32_t)factor, 2, 1);
 
-		// ç«‹å³åº”ç”¨åˆ°æ‰€æœ‰æ•´æµæ¨¡å—
+		// Á¢¼´Ó¦ÓÃµ½ËùÓĞÕûÁ÷Ä£¿é
 		pcanRuleln0->applyModuleLoadFactor();
 		//pcanRuleln1->applyModuleLoadFactor();
 
 		DISPLAY_ENTER_FLAG=0;
 	}
-	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(1) ) ) )// æ¨¡å—æ•ˆç‡ï¼ˆID71 Byte0, type=1/pos=3ï¼‰
+	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(1) ) ) )// Ä£¿éĞ§ÂÊ£¨ID71 Byte0, type=1/pos=3£©
 	{
 		uint8_t eff = DISPLAY_BUFF(1);
 		if (eff < 1)   eff = 1;
@@ -3311,7 +3318,7 @@ uint8_t  SetModuleLimitActive(Display *_display)
 
 		DISPLAY_ENTER_FLAG=0;
 	}
-	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(2) ) ) )// Aç›¸é™åŠŸç‡ï¼ˆID70 é«˜16, type=2/pos=0ï¼‰
+	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(2) ) ) )// AÏàÏŞ¹¦ÂÊ£¨ID70 ¸ß16, type=2/pos=0£©
 	{
 		uint16_t val = VALU16(DISPLAY_BUFF(2));
 		if (val < 1) val = 1;
@@ -3322,7 +3329,7 @@ uint8_t  SetModuleLimitActive(Display *_display)
 
 		DISPLAY_ENTER_FLAG = 0;
 	}
-	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(4) ) ) )// Bç›¸é™åŠŸç‡ï¼ˆID70 ä½16, type=2/pos=1ï¼‰
+	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(4) ) ) )// BÏàÏŞ¹¦ÂÊ£¨ID70 µÍ16, type=2/pos=1£©
 	{
 		uint16_t val = VALU16(DISPLAY_BUFF(4));
 		if (val < 1) val = 1;
@@ -3333,7 +3340,7 @@ uint8_t  SetModuleLimitActive(Display *_display)
 
 		DISPLAY_ENTER_FLAG = 0;
 	}
-	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(6) ) ) )// Cç›¸é™åŠŸç‡ï¼ˆID71 é«˜16, type=2/pos=0ï¼‰
+	else if(GetItemLine( _display, ADDR8( DISPLAY_BUFF(6) ) ) )// CÏàÏŞ¹¦ÂÊ£¨ID71 ¸ß16, type=2/pos=0£©
 	{
 		uint16_t val = VALU16(DISPLAY_BUFF(6));
 		if (val < 1) val = 1;
@@ -3346,65 +3353,65 @@ uint8_t  SetModuleLimitActive(Display *_display)
 	}
 
 	if(!isEditStatus(_display))
-	{//éç¼–è¾‘çŠ¶æ€æ—¶åˆ·æ–°æ˜¾ç¤ºæ•°æ®ï¼ˆæŒ‰åˆå¹¶ ID çš„ä½åŸŸå–å­—æ®µï¼‰
+	{//·Ç±à¼­×´Ì¬Ê±Ë¢ĞÂÏÔÊ¾Êı¾İ£¨°´ºÏ²¢ ID µÄÎ»ÓòÈ¡×Ö¶Î£©
 		uint32_t val;
 		if (parafat.getPara(MODULE_C_FAC_EFF, &val) == GET_PARA_OK)
 		{
-			VALU16(DISPLAY_BUFF(6)) = (uint16_t)((val >> 16) & 0xFFFF);  // é«˜16: Cç›¸é™åŠŸç‡
-			DISPLAY_BUFF(0) = (uint8_t)((val >> 8) & 0xFF);              // Byte1: æ¨¡å—è´Ÿè½½ç‡
-			DISPLAY_BUFF(1) = (uint8_t)(val & 0xFF);                     // Byte0: æ¨¡å—æ•ˆç‡
+			VALU16(DISPLAY_BUFF(6)) = (uint16_t)((val >> 16) & 0xFFFF);  // ¸ß16: CÏàÏŞ¹¦ÂÊ
+			DISPLAY_BUFF(0) = (uint8_t)((val >> 8) & 0xFF);              // Byte1: Ä£¿é¸ºÔØÂÊ
+			DISPLAY_BUFF(1) = (uint8_t)(val & 0xFF);                     // Byte0: Ä£¿éĞ§ÂÊ
 		}
 		if (parafat.getPara(MODULE_POWER_AB, &val) == GET_PARA_OK)
 		{
-			VALU16(DISPLAY_BUFF(2)) = (uint16_t)((val >> 16) & 0xFFFF);  // é«˜16: Aç›¸é™åŠŸç‡
-			VALU16(DISPLAY_BUFF(4)) = (uint16_t)(val & 0xFFFF);          // ä½16: Bç›¸é™åŠŸç‡
+			VALU16(DISPLAY_BUFF(2)) = (uint16_t)((val >> 16) & 0xFFFF);  // ¸ß16: AÏàÏŞ¹¦ÂÊ
+			VALU16(DISPLAY_BUFF(4)) = (uint16_t)(val & 0xFFFF);          // µÍ16: BÏàÏŞ¹¦ÂÊ
 		}
 	}
 	
 	return 0;
 }
 
-// ==================== é”™å³°ç”¨ç”µå‚æ•°è®¾ç½® ====================
+// ==================== ´í·åÓÃµç²ÎÊıÉèÖÃ ====================
 uint8_t SetPeakShavingActive(Display *_display)
 {
-    if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0)))) // é”™å³°ä½¿èƒ½
+    if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0)))) // ´í·åÊ¹ÄÜ
     {
         gPeakShaving.SetEnable(DISPLAY_BUFF(0));
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(1)))) // å®‰å…¨æ”¾ç”µSOC
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(1)))) // °²È«·ÅµçSOC
     {
         uint8_t v = DISPLAY_BUFF(1);
         if (v > 100) v = 100;
         gPeakShaving.SetSafeSoc(v);
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(2)))) // å®‰å…¨æ”¾ç”µç”µå‹
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(2)))) // °²È«·ÅµçµçÑ¹
     {
         gPeakShaving.SetSafeVolt(VALU16(DISPLAY_BUFF(2)));
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(4)))) // å°–å³°ç”µä»·
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(4)))) // ¼â·åµç¼Û
     {
         gPeakShaving.SetPrice(0, VALU16(DISPLAY_BUFF(4)));
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(6)))) // é«˜å³°ç”µä»·
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(6)))) // ¸ß·åµç¼Û
     {
         gPeakShaving.SetPrice(1, VALU16(DISPLAY_BUFF(6)));
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(8)))) // å¹³æ®µç”µä»·
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(8)))) // Æ½¶Îµç¼Û
     {
         gPeakShaving.SetPrice(2, VALU16(DISPLAY_BUFF(8)));
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(10)))) // ä½è°·ç”µä»·
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(10)))) // µÍ¹Èµç¼Û
     {
         gPeakShaving.SetPrice(3, VALU16(DISPLAY_BUFF(10)));
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(12)))) // å½“å‰ç¼–è¾‘è¡¨
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(12)))) // µ±Ç°±à¼­±í
     {
         uint8_t v = DISPLAY_BUFF(12);
         if (v > 4) v = 4;
@@ -3413,7 +3420,7 @@ uint8_t SetPeakShavingActive(Display *_display)
     }
 
     if (!isEditStatus(_display))
-    {//éç¼–è¾‘çŠ¶æ€æ—¶åˆ·æ–°æ˜¾ç¤ºæ•°æ®
+    {//·Ç±à¼­×´Ì¬Ê±Ë¢ĞÂÏÔÊ¾Êı¾İ
         DISPLAY_BUFF(0) = gPeakShaving.GetEnable();
         DISPLAY_BUFF(1) = gPeakShaving.GetSafeSoc();
         VALU16(DISPLAY_BUFF(2)) = gPeakShaving.GetSafeVolt();
@@ -3426,17 +3433,17 @@ uint8_t SetPeakShavingActive(Display *_display)
     return 0;
 }
 
-// ==================== é”™å³°æ—¶æ®µè¡¨ç¼–è¾‘ ====================
+// ==================== ´í·åÊ±¶Î±í±à¼­ ====================
 uint8_t SetPeakSlotActive(Display *_display)
 {
-    if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0)))) // ç¼–è¾‘è¡¨
+    if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0)))) // ±à¼­±í
     {
         uint8_t v = DISPLAY_BUFF(0);
         if (v > 4) v = 4;
         gPeakShaving.SetActiveSched(v);
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLineNoEnter(_display, ADDR8(DISPLAY_BUFF(1)))) // å°æ—¶
+    else if (GetItemLineNoEnter(_display, ADDR8(DISPLAY_BUFF(1)))) // Ğ¡Ê±
     {
         uint8_t v = DISPLAY_BUFF(1);
         if (v > 23) v = 23;
@@ -3460,7 +3467,7 @@ uint8_t SetPeakSlotActive(Display *_display)
 			
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(2)))) // æ—¶æ®µ
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(2)))) // Ê±¶Î
     {
         uint8_t v = DISPLAY_BUFF(2);
         if (v > 3) v = 3;
@@ -3483,7 +3490,7 @@ uint8_t SetPeakSlotActive(Display *_display)
 			
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(3)))) // å­çŠ¶æ€ï¼ˆä»…å†™å½“å‰15åˆ†é’Ÿæ®µï¼‰
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(3)))) // ×Ó×´Ì¬£¨½öĞ´µ±Ç°15·ÖÖÓ¶Î£©
     {
         uint8_t sched = gPeakShaving.GetActiveSched();
         uint8_t hour  = gPeakShaving.GetEditHour();
@@ -3493,7 +3500,7 @@ uint8_t SetPeakSlotActive(Display *_display)
         gPeakShaving.SetSlot(sched, hour, q, sub, act);
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(4)))) // åŠ¨ä½œï¼ˆä»…å†™å½“å‰15åˆ†é’Ÿæ®µï¼‰
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(4)))) // ¶¯×÷£¨½öĞ´µ±Ç°15·ÖÖÓ¶Î£©
     {
         uint8_t sched = gPeakShaving.GetActiveSched();
         uint8_t hour  = gPeakShaving.GetEditHour();
@@ -3505,7 +3512,7 @@ uint8_t SetPeakSlotActive(Display *_display)
     }
 
     if (!isEditStatus(_display))
-    {//éç¼–è¾‘çŠ¶æ€æ—¶åˆ·æ–°æ˜¾ç¤ºæ•°æ®
+    {//·Ç±à¼­×´Ì¬Ê±Ë¢ĞÂÏÔÊ¾Êı¾İ
         uint8_t sched = gPeakShaving.GetActiveSched();
         uint8_t hour  = gPeakShaving.GetEditHour();
         uint8_t q     = gPeakShaving.GetEditQuarter();
@@ -3520,17 +3527,17 @@ uint8_t SetPeakSlotActive(Display *_display)
     return 0;
 }
 
-// ==================== é”™å³°æ—¥æœŸæ®µè®¾ç½® ====================
+// ==================== ´í·åÈÕÆÚ¶ÎÉèÖÃ ====================
 uint8_t SetPeakDateActive(Display *_display)
 {
-    if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0)))) // è¡¨
+    if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0)))) // ±í
     {
         uint8_t v = DISPLAY_BUFF(0);
         if (v > 4) v = 4;
         gPeakShaving.SetActiveSched(v);
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(1)))) // èµ·å§‹æœˆ
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(1)))) // ÆğÊ¼ÔÂ
     {
         uint8_t s = gPeakShaving.GetActiveSched();
         uint16_t st, en;
@@ -3540,7 +3547,7 @@ uint8_t SetPeakDateActive(Display *_display)
         gPeakShaving.SetDate(s, (uint16_t)((mo << 8) | da), en);
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(2)))) // èµ·å§‹æ—¥
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(2)))) // ÆğÊ¼ÈÕ
     {
         uint8_t s = gPeakShaving.GetActiveSched();
         uint16_t st, en;
@@ -3550,7 +3557,7 @@ uint8_t SetPeakDateActive(Display *_display)
         gPeakShaving.SetDate(s, (uint16_t)((mo << 8) | da), en);
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(3)))) // ç»“æŸæœˆ
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(3)))) // ½áÊøÔÂ
     {
         uint8_t s = gPeakShaving.GetActiveSched();
         uint16_t st, en;
@@ -3560,7 +3567,7 @@ uint8_t SetPeakDateActive(Display *_display)
         gPeakShaving.SetDate(s, st, (uint16_t)((mo << 8) | da));
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(4)))) // ç»“æŸæ—¥
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(4)))) // ½áÊøÈÕ
     {
         uint8_t s = gPeakShaving.GetActiveSched();
         uint16_t st, en;
@@ -3572,7 +3579,7 @@ uint8_t SetPeakDateActive(Display *_display)
     }
 
     if (!isEditStatus(_display))
-    {//éç¼–è¾‘çŠ¶æ€æ—¶åˆ·æ–°æ˜¾ç¤ºæ•°æ®
+    {//·Ç±à¼­×´Ì¬Ê±Ë¢ĞÂÏÔÊ¾Êı¾İ
         uint8_t s = gPeakShaving.GetActiveSched();
         uint16_t st, en;
         gPeakShaving.GetDate(s, &st, &en);
@@ -3585,10 +3592,10 @@ uint8_t SetPeakDateActive(Display *_display)
     return 0;
 }
 
-/* Uç›˜å¯¼å…¥ BIN æ–‡ä»¶å°±ç»ªæ£€æŸ¥
-   è¯´æ˜ï¼šg_xxx_bin_present åŸå…ˆåªåœ¨ U ç›˜æŒ‚è½½æ—¶æ£€æµ‹ä¸€æ¬¡ã€‚è‹¥æœ¬æ¬¡æ’ç›˜åæ‰ç”¨èœå•å¯¼å‡º BIN
-   æ–‡ä»¶ï¼Œæˆ–æŒ‚è½½æ—¶çš„æ£€æµ‹æœ‰è¯¯ï¼Œè¯¥æ ‡å¿—ä¼šä¸€ç›´æ˜¯ 0ï¼Œåˆ™æŒ‰"å¯¼å…¥"åæ¯«æ— ååº”ï¼ˆé™é»˜å¿½ç•¥ï¼‰ã€‚
-   è¿™é‡Œåœ¨æŒ‰ä¸‹å¯¼å…¥å‰æŒ‰éœ€é‡æŸ¥ä¸€æ¬¡æ–‡ä»¶ï¼Œå¹¶åŒæ­¥æ ‡å¿—ï¼›æ–‡ä»¶ä¸å­˜åœ¨æ—¶ç”±è°ƒç”¨è€…ç»™å‡º"å¤±è´¥"åé¦ˆã€‚ */
+/* UÅÌµ¼Èë BIN ÎÄ¼ş¾ÍĞ÷¼ì²é
+   ËµÃ÷£ºg_xxx_bin_present Ô­ÏÈÖ»ÔÚ U ÅÌ¹ÒÔØÊ±¼ì²âÒ»´Î¡£Èô±¾´Î²åÅÌºó²ÅÓÃ²Ëµ¥µ¼³ö BIN
+   ÎÄ¼ş£¬»ò¹ÒÔØÊ±µÄ¼ì²âÓĞÎó£¬¸Ã±êÖ¾»áÒ»Ö±ÊÇ 0£¬Ôò°´"µ¼Èë"ºóºÁÎŞ·´Ó¦£¨¾²Ä¬ºöÂÔ£©¡£
+   ÕâÀïÔÚ°´ÏÂµ¼ÈëÇ°°´ĞèÖØ²éÒ»´ÎÎÄ¼ş£¬²¢Í¬²½±êÖ¾£»ÎÄ¼ş²»´æÔÚÊ±ÓÉµ÷ÓÃÕß¸ø³ö"Ê§°Ü"·´À¡¡£ */
 static bool importBinReady(const char *path, volatile uint8_t *present)
 {
     FILINFO fno;
@@ -3600,17 +3607,17 @@ static bool importBinReady(const char *path, volatile uint8_t *present)
     return true;
 }
 
-// ==================== é”™å³°æ—¶æ®µè¡¨å¯¼å…¥ï¼ˆUç›˜ peak.binï¼‰ ====================
+// ==================== ´í·åÊ±¶Î±íµ¼Èë£¨UÅÌ peak.bin£© ====================
 uint8_t SetPeakImportActive(Display *_display)
 {
     if (_display == NULL) return 0;
 
-    // Enter ç¡®è®¤ï¼ˆå¯†ç æ§åˆ¶å·²ç”±é¡µé¢çº§ Auth ä¿æŠ¤ï¼‰
-    // MODIFI_PARA å¯¼è‡´ ENTER åˆ†ä¸¤æ­¥ï¼ˆè¿›å…¥/é€€å‡ºç¼–è¾‘æ€ï¼‰ï¼Œæ­¤å¤„åŒæ—¶æ£€æµ‹è¿›å…¥ç¼–è¾‘æ€ç¬é—´
-    // å®ç°å•æ¬¡ ENTER è§¦å‘å¯¼å…¥ï¼›å®Œæˆåï¼ˆOK/FAILï¼‰æŒ‰ENTERè‡ªåŠ¨å¤ä½å†å¯¼å…¥ï¼Œæ— éœ€é€€å‡ºé¡µé¢
+    // Enter È·ÈÏ£¨ÃÜÂë¿ØÖÆÒÑÓÉÒ³Ãæ¼¶ Auth ±£»¤£©
+    // MODIFI_PARA µ¼ÖÂ ENTER ·ÖÁ½²½£¨½øÈë/ÍË³ö±à¼­Ì¬£©£¬´Ë´¦Í¬Ê±¼ì²â½øÈë±à¼­Ì¬Ë²¼ä
+    // ÊµÏÖµ¥´Î ENTER ´¥·¢µ¼Èë£»Íê³Éºó£¨OK/FAIL£©°´ENTER×Ô¶¯¸´Î»ÔÙµ¼Èë£¬ÎŞĞèÍË³öÒ³Ãæ
     if ((IS_EDIT_STATUS && _display->m_coursItem == 3) || DISPLAY_ENTER_FLAG == 1) {
         if (!importBinReady("0:/peak.bin", &g_peak_bin_present)) {
-            g_peak_import_state    = PEAK_IMPORT_FAIL;      // Uç›˜æ—  peak.bin -> å¯è§åé¦ˆ
+            g_peak_import_state    = PEAK_IMPORT_FAIL;      // UÅÌÎŞ peak.bin -> ¿É¼û·´À¡
             g_peak_import_failcode = PEAK_IMPORT_FAIL_NO_FILE;
         } else if (g_peak_import_state == PEAK_IMPORT_READY) {
             PeakFlashImport::Start(IMPORT_TYPE_PEAK);
@@ -3623,11 +3630,11 @@ uint8_t SetPeakImportActive(Display *_display)
         DISPLAY_ENTER_FLAG = 0;
     }
 
-    // æ¯å¸§æ¨è¿›çŠ¶æ€æœºï¼ˆåˆ†æ‰¹çƒ§å†™ï¼Œæ›´æ–°è¿›åº¦ï¼‰
+    // Ã¿Ö¡ÍÆ½ø×´Ì¬»ú£¨·ÖÅúÉÕĞ´£¬¸üĞÂ½ø¶È£©
     PeakFlashImport::Tick();
 
-    // åˆ·æ–°çŠ¶æ€è¡Œã€è¿›åº¦ã€æœ‰æ•ˆè®°å½•æ•°
-    // BUFF(0)=çŠ¶æ€(%l), BUFF(1-2)=è¿›åº¦(%d, uint16_t), BUFF(3-4)=æœ‰æ•ˆæ•°(%d, uint16_t)
+    // Ë¢ĞÂ×´Ì¬ĞĞ¡¢½ø¶È¡¢ÓĞĞ§¼ÇÂ¼Êı
+    // BUFF(0)=×´Ì¬(%l), BUFF(1-2)=½ø¶È(%d, uint16_t), BUFF(3-4)=ÓĞĞ§Êı(%d, uint16_t)
     DISPLAY_BUFF(0) = g_peak_import_state;
     uint16_t pct = (g_peak_import_total > 0)
         ? (uint16_t)((g_peak_import_progress * 100ULL) / g_peak_import_total) : 0;
@@ -3637,53 +3644,53 @@ uint8_t SetPeakImportActive(Display *_display)
     return 0;
 }
 
-// ==================== æ¢å¤é»˜è®¤å€¼ï¼ˆæ“¦é™¤æ‰€æœ‰å‚æ•°åŸŸï¼‰ ====================
-// ä¾›èœå•é¡µæ˜¾ç¤ºï¼š0=å°±ç»ª 1=æ“¦é™¤å®Œæˆ(å¾…é‡å¯) 2=å¤±è´¥
+// ==================== »Ö¸´Ä¬ÈÏÖµ£¨²Á³ıËùÓĞ²ÎÊıÓò£© ====================
+// ¹©²Ëµ¥Ò³ÏÔÊ¾£º0=¾ÍĞ÷ 1=²Á³ıÍê³É(´ıÖØÆô) 2=Ê§°Ü
 volatile uint8_t g_restore_default_state = 0;
 
 uint8_t SetRestoreDefaultActive(Display *_display)
 {
-    extern ParaFat parafatPeak;   // é”™å³°å‚æ•°å®ä¾‹ï¼ˆInitAllFunAndPara.cpp å®šä¹‰ï¼‰
-    extern uint8_t g_auth_level;  // parafatPdu å·²åœ¨æœ¬æ–‡ä»¶ä¸Šæ–¹ extern
+    extern ParaFat parafatPeak;   // ´í·å²ÎÊıÊµÀı£¨InitAllFunAndPara.cpp ¶¨Òå£©
+    extern uint8_t g_auth_level;  // parafatPdu ÒÑÔÚ±¾ÎÄ¼şÉÏ·½ extern
 
-    // äº¤äº’ä¸"è®°å½•æ¸…é™¤"å®Œå…¨ä¸€è‡´ï¼šç¡®è®¤é¡µ"æ˜¯/å¦"åˆ—è¡¨é»˜è®¤"å¦"ï¼Œé€‰"æ˜¯"æŒ‰ Enter æ‰æ‰§è¡Œ
+    // ½»»¥Óë"¼ÇÂ¼Çå³ı"ÍêÈ«Ò»ÖÂ£ºÈ·ÈÏÒ³"ÊÇ/·ñ"ÁĞ±íÄ¬ÈÏ"·ñ"£¬Ñ¡"ÊÇ"°´ Enter ²ÅÖ´ĞĞ
     if (DISPLAY_ENTER_FLAG == 1) {
         if (g_auth_level != AUTH_ADMIN) {
-            // æƒé™ä¸è¶³ï¼šç»™å‡ºå¯è§åé¦ˆï¼ˆåŸå…ˆé™é»˜ return ä¼šè¡¨ç°ä¸º"æŒ‰é”®æ— ååº”"ï¼‰ï¼Œ
-            // å¹¶ä¸”ä¸èƒ½æå‰ return â€”â€” å¦åˆ™è·³è¿‡ä¸‹é¢çš„ DISPLAY_ENTER_FLAG = 0ã€‚
-            g_restore_default_state = 3u;   // 3 = éœ€ç®¡ç†å‘˜æƒé™
+            // È¨ÏŞ²»×ã£º¸ø³ö¿É¼û·´À¡£¨Ô­ÏÈ¾²Ä¬ return »á±íÏÖÎª"°´¼üÎŞ·´Ó¦"£©£¬
+            // ²¢ÇÒ²»ÄÜÌáÇ° return ¡ª¡ª ·ñÔòÌø¹ıÏÂÃæµÄ DISPLAY_ENTER_FLAG = 0¡£
+            g_restore_default_state = 3u;   // 3 = Ğè¹ÜÀíÔ±È¨ÏŞ
             DISPLAY_BUFF(1) = 0;
         } else {
-            // ä¸‰ä¸ªå‚æ•°åŸŸå„å  1 ä¸ª Flash é¡µï¼Œé€ä¸ªæ“¦é™¤ï¼š
-            //   0x08080000 ä¸»å‚æ•° parafat / 0x08081000 é”™å³° parafatPeak / 0x08082000 é…ç”µ parafatPdu
-            // æ“¦é™¤åªæ¸… Flashï¼›RAM ä»æ˜¯æ—§å€¼ï¼Œæ•…å¿…é¡»æ–­ç”µé‡å¯ï¼Œé‡å¯åç”±æ³¨å†Œé»˜è®¤å€¼é‡å»ºã€‚
+            // Èı¸ö²ÎÊıÓò¸÷Õ¼ 1 ¸ö Flash Ò³£¬Öğ¸ö²Á³ı£º
+            //   0x08080000 Ö÷²ÎÊı parafat / 0x08081000 ´í·å parafatPeak / 0x08082000 Åäµç parafatPdu
+            // ²Á³ıÖ»Çå Flash£»RAM ÈÔÊÇ¾ÉÖµ£¬¹Ê±ØĞë¶ÏµçÖØÆô£¬ÖØÆôºóÓÉ×¢²áÄ¬ÈÏÖµÖØ½¨¡£
             int8_t r1 = parafat.ErasePara();
             int8_t r2 = parafatPeak.ErasePara();
             int8_t r3 = parafatPdu.ErasePara();
 
             g_restore_default_state = ((r1 == FLASH_OK) && (r2 == FLASH_OK) && (r3 == FLASH_OK)) ? 1u : 2u;
-            DISPLAY_BUFF(1) = 0;   // å¤ä½"æ˜¯/å¦"ä¸º"å¦"
-            _display->m_EnterStatus = 0;   // æ‰§è¡Œåé€€å‡ºç¼–è¾‘æ€ï¼ˆä¸å‚æ•°å¯¼å…¥ä¸€è‡´ï¼‰
+            DISPLAY_BUFF(1) = 0;   // ¸´Î»"ÊÇ/·ñ"Îª"·ñ"
+            _display->m_EnterStatus = 0;   // Ö´ĞĞºóÍË³ö±à¼­Ì¬£¨Óë²ÎÊıµ¼ÈëÒ»ÖÂ£©
         }
     }
 
-    // å…³é”®ï¼šæœ¬é¡µæ˜¾ç¤ºå†…å®¹åªåœ¨"è¿›å…¥é¡µé¢"æ—¶æ„é€ ä¸€æ¬¡ï¼ˆloadingScreenï¼‰ï¼Œ
-    // å› æ­¤çŠ¶æ€è¡Œå¿…é¡»ç”±æœ¬å‡½æ•°æ¯å¸§åˆ·æ–°ï¼Œå¦åˆ™æ“¦å®Œä»æ˜¾ç¤º"å°±ç»ª"ï¼ˆæœ¬ç¼ºé™·çš„è¡¨ç°ï¼‰ã€‚
+    // ¹Ø¼ü£º±¾Ò³ÏÔÊ¾ÄÚÈİÖ»ÔÚ"½øÈëÒ³Ãæ"Ê±¹¹ÔìÒ»´Î£¨loadingScreen£©£¬
+    // Òò´Ë×´Ì¬ĞĞ±ØĞëÓÉ±¾º¯ÊıÃ¿Ö¡Ë¢ĞÂ£¬·ñÔò²ÁÍêÈÔÏÔÊ¾"¾ÍĞ÷"£¨±¾È±ÏİµÄ±íÏÖ£©¡£
     DISPLAY_BUFF(0) = g_restore_default_state;
 
     DISPLAY_ENTER_FLAG = 0;
     return 0;
 }
 
-// ==================== Parafatå‚æ•°Uç›˜å¯¼å…¥ ====================
+// ==================== Parafat²ÎÊıUÅÌµ¼Èë ====================
 uint8_t SetParafatImportActive(Display *_display)
 {
     if (_display == NULL) return 0;
 
-    // Enter ç¡®è®¤è§¦å‘å¯¼å…¥ï¼ˆä¸ Peak å¯¼å…¥ä¸€è‡´çš„äº¤äº’é€»è¾‘ï¼‰
+    // Enter È·ÈÏ´¥·¢µ¼Èë£¨Óë Peak µ¼ÈëÒ»ÖÂµÄ½»»¥Âß¼­£©
     if ((IS_EDIT_STATUS && _display->m_coursItem == 3) || DISPLAY_ENTER_FLAG == 1) {
         if (!importBinReady("0:/parafat.bin", &g_parafat_bin_present)) {
-            g_pf_import_state    = PEAK_IMPORT_FAIL;         // Uç›˜æ—  parafat.bin -> å¯è§åé¦ˆ
+            g_pf_import_state    = PEAK_IMPORT_FAIL;         // UÅÌÎŞ parafat.bin -> ¿É¼û·´À¡
             g_pf_import_failcode = PEAK_IMPORT_FAIL_NO_FILE;
         } else if (g_pf_import_state == PEAK_IMPORT_READY) {
             PeakFlashImport::Start(IMPORT_TYPE_PARAFAT);
@@ -3697,11 +3704,11 @@ uint8_t SetParafatImportActive(Display *_display)
         DISPLAY_ENTER_FLAG = 0;
     }
 
-    // æ¯å¸§æ¨è¿›çŠ¶æ€æœºï¼ˆåˆ†æ‰¹çƒ§å†™ï¼‰
+    // Ã¿Ö¡ÍÆ½ø×´Ì¬»ú£¨·ÖÅúÉÕĞ´£©
     PeakFlashImport::Tick();
 
-    // åˆ·æ–°æ˜¾ç¤ºï¼šä¸ Peak å®Œå…¨ä¸€è‡´
-    // BUFF(0)=çŠ¶æ€(%l), BUFF(1-2)=è¿›åº¦(%d ç™¾åˆ†æ¯”), BUFF(3-4)=æœ‰æ•ˆæ•°(%d æ¡æ•°)
+    // Ë¢ĞÂÏÔÊ¾£ºÓë Peak ÍêÈ«Ò»ÖÂ
+    // BUFF(0)=×´Ì¬(%l), BUFF(1-2)=½ø¶È(%d °Ù·Ö±È), BUFF(3-4)=ÓĞĞ§Êı(%d ÌõÊı)
     DISPLAY_BUFF(0) = g_pf_import_state;
     uint16_t pct = (g_pf_import_total > 0)
         ? (uint16_t)((g_pf_import_progress * 100ULL) / g_pf_import_total) : 0;
@@ -3711,15 +3718,15 @@ uint8_t SetParafatImportActive(Display *_display)
     return 0;
 }
 
-// ==================== é…ç”µå•å…ƒå‚æ•°Uç›˜å¯¼å…¥ ====================
+// ==================== Åäµçµ¥Ôª²ÎÊıUÅÌµ¼Èë ====================
 uint8_t SetPduImportActive(Display *_display)
 {
     if (_display == NULL) return 0;
 
-    // Enter ç¡®è®¤è§¦å‘å¯¼å…¥ï¼ˆä¸ Parafat / Peak å¯¼å…¥å®Œå…¨ä¸€è‡´çš„äº¤äº’é€»è¾‘ï¼‰
+    // Enter È·ÈÏ´¥·¢µ¼Èë£¨Óë Parafat / Peak µ¼ÈëÍêÈ«Ò»ÖÂµÄ½»»¥Âß¼­£©
     if ((IS_EDIT_STATUS && _display->m_coursItem == 3) || DISPLAY_ENTER_FLAG == 1) {
         if (!importBinReady("0:/pdu.bin", &g_pdu_bin_present)) {
-            g_pdu_import_state    = PEAK_IMPORT_FAIL;        // Uç›˜æ—  pdu.bin -> å¯è§åé¦ˆ
+            g_pdu_import_state    = PEAK_IMPORT_FAIL;        // UÅÌÎŞ pdu.bin -> ¿É¼û·´À¡
             g_pdu_import_failcode = PEAK_IMPORT_FAIL_NO_FILE;
         } else if (g_pdu_import_state == PEAK_IMPORT_READY) {
             PeakFlashImport::Start(IMPORT_TYPE_PDU);
@@ -3732,11 +3739,11 @@ uint8_t SetPduImportActive(Display *_display)
         DISPLAY_ENTER_FLAG = 0;
     }
 
-    // æ¯å¸§æ¨è¿›çŠ¶æ€æœºï¼ˆåˆ†æ‰¹çƒ§å†™ï¼‰
+    // Ã¿Ö¡ÍÆ½ø×´Ì¬»ú£¨·ÖÅúÉÕĞ´£©
     PeakFlashImport::Tick();
 
-    // åˆ·æ–°æ˜¾ç¤ºï¼šä¸ Parafat å¯¼å…¥ä¸€è‡´
-    // BUFF(0)=çŠ¶æ€(%l), BUFF(1-2)=è¿›åº¦(%d ç™¾åˆ†æ¯”), BUFF(3-4)=æœ‰æ•ˆæ•°(%d æ¡æ•°)
+    // Ë¢ĞÂÏÔÊ¾£ºÓë Parafat µ¼ÈëÒ»ÖÂ
+    // BUFF(0)=×´Ì¬(%l), BUFF(1-2)=½ø¶È(%d °Ù·Ö±È), BUFF(3-4)=ÓĞĞ§Êı(%d ÌõÊı)
     DISPLAY_BUFF(0) = g_pdu_import_state;
     uint16_t pct = (g_pdu_import_total > 0)
         ? (uint16_t)((g_pdu_import_progress * 100ULL) / g_pdu_import_total) : 0;
@@ -3746,14 +3753,14 @@ uint8_t SetPduImportActive(Display *_display)
     return 0;
 }
 
-// ==================== Uç›˜å‡çº§ï¼ˆGD32F470.bin + sha256.binï¼‰ ====================
+// ==================== UÅÌÉı¼¶£¨GD32F470.bin + sha256.bin£© ====================
 uint8_t UsbUpgradeActiv(Display *_display)
 {
     if (_display == NULL) return 0;
 
-    // Enter è·¯ç”±ï¼šæ¯æ¬¡ Enter éƒ½æ¶ˆè´¹ genterflagï¼ŒæŒ‰è¡Œå·åŒºåˆ†ï¼Œé¿å…æ ‡å¿—æ³„æ¼åˆ°å…¶å®ƒè¡Œ
-    // è¡Œ0=ç±»å‹é€‰æ‹©(åº”ç”¨/å­—åº“ï¼Œç”±åˆ—è¡¨æ§ä»¶è‡ªèº«å¤„ç†ï¼Œæ— éœ€åŠ¨ä½œ)
-    // è¡Œ3=å‡çº§æŒ‰é’®ï¼šè§¦å‘å‡çº§ï¼ˆBUFF(5)=0 åº”ç”¨ / 1 å­—åº“ï¼‰
+    // Enter Â·ÓÉ£ºÃ¿´Î Enter ¶¼Ïû·Ñ genterflag£¬°´ĞĞºÅÇø·Ö£¬±ÜÃâ±êÖ¾Ğ¹Â©µ½ÆäËüĞĞ
+    // ĞĞ0=ÀàĞÍÑ¡Ôñ(Ó¦ÓÃ/×Ö¿â£¬ÓÉÁĞ±í¿Ø¼ş×ÔÉí´¦Àí£¬ÎŞĞè¶¯×÷)
+    // ĞĞ3=Éı¼¶°´Å¥£º´¥·¢Éı¼¶£¨BUFF(5)=0 Ó¦ÓÃ / 1 ×Ö¿â£©
    // if (DISPLAY_ENTER_FLAG == 1) {
 //      if (_display->m_coursItem == 3) {
 //					 if (DISPLAY_ENTER_FLAG == 1) {
@@ -3763,7 +3770,7 @@ uint8_t UsbUpgradeActiv(Display *_display)
 //                UsbUpgrade::Reset();
 //                UsbUpgrade::Start((uint8_t)DISPLAY_BUFF(5));
 //            }
-//					 DISPLAY_ENTER_FLAG = 0;   // å¿…é¡»æ¶ˆè´¹ï¼Œé˜²æ­¢è¡Œ0çš„ Enter æ³„æ¼åˆ°è¡Œ3
+//					 DISPLAY_ENTER_FLAG = 0;   // ±ØĞëÏû·Ñ£¬·ÀÖ¹ĞĞ0µÄ Enter Ğ¹Â©µ½ĞĞ3
 //        }
 //      }
 	     if( GetItemLine(_display, ADDR8( DISPLAY_BUFF(5)))){
@@ -3784,11 +3791,11 @@ uint8_t UsbUpgradeActiv(Display *_display)
 	
 	
     if (!isEditStatus(_display)){
-				// æ¯å¸§æ¨è¿›çŠ¶æ€æœºï¼ˆåˆ†å—çƒ§å†™ + æ ¡éªŒï¼‰
+				// Ã¿Ö¡ÍÆ½ø×´Ì¬»ú£¨·Ö¿éÉÕĞ´ + Ğ£Ñé£©
 				UsbUpgrade::Tick();
 
-		// åˆ·æ–°æ˜¾ç¤ºï¼šBUFF(0)=çŠ¶æ€(%l), BUFF(1-2)=è¿›åº¦(%d ç™¾åˆ†æ¯”)
-			// BUFF(5) ä¿ç•™ä¸ºç±»å‹é€‰æ‹©ï¼ˆ0=åº”ç”¨ / 1=å­—åº“ï¼‰ï¼Œå­—åº“æ¨¡å¼çŠ¶æ€è¡¨åç§» +11
+		// Ë¢ĞÂÏÔÊ¾£ºBUFF(0)=×´Ì¬(%l), BUFF(1-2)=½ø¶È(%d °Ù·Ö±È)
+			// BUFF(5) ±£ÁôÎªÀàĞÍÑ¡Ôñ£¨0=Ó¦ÓÃ / 1=×Ö¿â£©£¬×Ö¿âÄ£Ê½×´Ì¬±íÆ«ÒÆ +11
 			DISPLAY_BUFF(0) = (uint8_t)UsbUpgrade::GetState() + (DISPLAY_BUFF(5) == 1 ? 11u : 0u);
 				uint16_t pct = UsbUpgrade::GetProgress();
 				*(uint16_t*)ADDR8(DISPLAY_BUFF(1)) = pct;
@@ -3797,34 +3804,34 @@ uint8_t UsbUpgradeActiv(Display *_display)
     return 0;
 }
 
-// ==================== ç»Ÿä¸€ BIN å¯¼å…¥çŠ¶æ€æœºï¼ˆPeak + Parafat å…±ç”¨ï¼‰ ====================
-// Peak å…¨å±€çŠ¶æ€ï¼ˆä¾›æ˜¾ç¤ºä»»åŠ¡è¯»å–ï¼‰
+// ==================== Í³Ò» BIN µ¼Èë×´Ì¬»ú£¨Peak + Parafat ¹²ÓÃ£© ====================
+// Peak È«¾Ö×´Ì¬£¨¹©ÏÔÊ¾ÈÎÎñ¶ÁÈ¡£©
 volatile uint8_t  g_peak_import_state    = PEAK_IMPORT_READY;
 volatile uint8_t  g_peak_import_failcode = 0;
 volatile uint32_t g_peak_import_progress = 0;
 volatile uint32_t g_peak_import_total    = 0;
 volatile uint32_t g_peak_import_valid    = 0;
 
-// Parafat å…¨å±€çŠ¶æ€
+// Parafat È«¾Ö×´Ì¬
 volatile uint8_t  g_pf_import_state    = PEAK_IMPORT_READY;
 volatile uint8_t  g_pf_import_failcode = 0;
 volatile uint32_t g_pf_import_progress = 0;
 volatile uint32_t g_pf_import_total    = 0;
 volatile uint32_t g_pf_import_valid    = 0;
 
-// ---- å†…éƒ¨çŠ¶æ€æœºï¼ˆPeak å’Œ Parafat å…±ç”¨ï¼‰ ----
-static uint32_t s_import_buf[PEAK_IMPORT_MAX_WORDS];  // å…±ç”¨çš„å”¯ä¸€ 4KB ç¼“å†²åŒº
-static uint8_t  s_importType   = 0;   // IMPORT_TYPE_PEAK æˆ– IMPORT_TYPE_PARAFAT
-static uint32_t s_importPage   = 0;   // Flash ç›®æ ‡é¡µåœ°å€
-static uint32_t s_importMagic  = 0;   // BIN é­”æ•°
+// ---- ÄÚ²¿×´Ì¬»ú£¨Peak ºÍ Parafat ¹²ÓÃ£© ----
+static uint32_t s_import_buf[PEAK_IMPORT_MAX_WORDS];  // ¹²ÓÃµÄÎ¨Ò» 4KB »º³åÇø
+static uint8_t  s_importType   = 0;   // IMPORT_TYPE_PEAK »ò IMPORT_TYPE_PARAFAT
+static uint32_t s_importPage   = 0;   // Flash Ä¿±êÒ³µØÖ·
+static uint32_t s_importMagic  = 0;   // BIN Ä§Êı
 static uint8_t  s_phase        = 0;   // 0=idle 1=program 2=reload
-static uint32_t s_scanOff      = 0;   // s_import_buf ä¸­å½“å‰æ‰«æåç§»(å­—èŠ‚)
-static uint32_t s_flashPos     = 0;   // Flash å½“å‰å†™å…¥ä½ç½®(wordåºå·)
-static uint32_t s_validWritten = 0;   // å·²å†™å…¥æœ‰æ•ˆè®°å½•æ•°
-static uint32_t s_totalValid   = 0;   // é¢„æ‰«å¾—åˆ°çš„æ€»æœ‰æ•ˆè®°å½•æ•°
+static uint32_t s_scanOff      = 0;   // s_import_buf ÖĞµ±Ç°É¨ÃèÆ«ÒÆ(×Ö½Ú)
+static uint32_t s_flashPos     = 0;   // Flash µ±Ç°Ğ´ÈëÎ»ÖÃ(wordĞòºÅ)
+static uint32_t s_validWritten = 0;   // ÒÑĞ´ÈëÓĞĞ§¼ÇÂ¼Êı
+static uint32_t s_totalValid   = 0;   // Ô¤É¨µÃµ½µÄ×ÜÓĞĞ§¼ÇÂ¼Êı
 static bool     s_active       = false;
 
-// CRC8 è®¡ç®— (poly=0x07)
+// CRC8 ¼ÆËã (poly=0x07)
 static uint8_t calcCrc8(const uint8_t *data, uint32_t len)
 {
     uint8_t crc = 0u;
@@ -3904,7 +3911,7 @@ void PeakFlashImport::Start(uint8_t type)
     s_active = true;
     s_importType = type;
 
-    // æ ¹æ®ç±»å‹ç¡®å®šå‚æ•°
+    // ¸ù¾İÀàĞÍÈ·¶¨²ÎÊı
     const char *fname;
     uint32_t    magic;
     uint32_t    page;
@@ -3948,24 +3955,24 @@ void PeakFlashImport::Start(uint8_t type)
     s_validWritten = 0;
     s_totalValid  = 0;
 
-    // 1) æ‰“å¼€ Uç›˜ BIN æ–‡ä»¶
+    // 1) ´ò¿ª UÅÌ BIN ÎÄ¼ş
     FIL fp;
     FRESULT res = f_open(&fp, fname, FA_READ);
     if (res != FR_OK) { setImportFail(PEAK_IMPORT_FAIL_NO_FILE); return; }
 
-    // 2) å¤§å°æ ¡éªŒ
+    // 2) ´óĞ¡Ğ£Ñé
     if (f_size(&fp) != 4096) { f_close(&fp); setImportFail(PEAK_IMPORT_FAIL_SIZE); return; }
 
-    // 3) è¯»å–æ•´é¡µåˆ°å…±ç”¨ buffer
+    // 3) ¶ÁÈ¡ÕûÒ³µ½¹²ÓÃ buffer
     UINT br = 0;
     res = f_read(&fp, s_import_buf, 4096, &br);
     f_close(&fp);
     if (res != FR_OK || br != 4096) { setImportFail(PEAK_IMPORT_FAIL_SIZE); return; }
 
-    // 4) é­”æ•°æ ¡éªŒ
+    // 4) Ä§ÊıĞ£Ñé
     if (s_import_buf[0] != magic) { setImportFail(PEAK_IMPORT_FAIL_MAGIC); return; }
 
-    // 5) é¢„æ‰«ï¼šç»Ÿè®¡æœ‰æ•ˆè®°å½•æ•°ï¼ˆç”¨äºè¿›åº¦æ˜¾ç¤ºï¼‰
+    // 5) Ô¤É¨£ºÍ³¼ÆÓĞĞ§¼ÇÂ¼Êı£¨ÓÃÓÚ½ø¶ÈÏÔÊ¾£©
     {
         const uint8_t *raw = (const uint8_t *)s_import_buf;
         for (uint32_t off = 8u; off < 4096u; off += 8u) {
@@ -3978,7 +3985,7 @@ void PeakFlashImport::Start(uint8_t type)
     }
     if (s_totalValid == 0u) { setImportFail(PEAK_IMPORT_FAIL_MAGIC); return; }
 
-    // 6) å¤‡ä»½å½“å‰ Flash é¡µåˆ° Uç›˜ï¼ˆbest-effortï¼‰
+    // 6) ±¸·İµ±Ç° Flash Ò³µ½ UÅÌ£¨best-effort£©
     {
         static uint8_t flashCopy[4096];
         memcpy(flashCopy, (const void *)page, 4096);
@@ -3998,8 +4005,8 @@ void PeakFlashImport::Start(uint8_t type)
         }
     }
 
-    // 7) æ“¦é™¤ Flash é¡µ + å†™ Header
-    uint32_t erase_cnt = s_import_buf[1] + 1u;  // ç´¯åŠ æ“¦é™¤æ¬¡æ•°
+    // 7) ²Á³ı Flash Ò³ + Ğ´ Header
+    uint32_t erase_cnt = s_import_buf[1] + 1u;  // ÀÛ¼Ó²Á³ı´ÎÊı
     fmc_unlock();
     fmc_flag_clear(FMC_FLAG_END | FMC_FLAG_OPERR | FMC_FLAG_WPERR
                    | FMC_FLAG_PGMERR | FMC_FLAG_PGSERR);
@@ -4008,7 +4015,7 @@ void PeakFlashImport::Start(uint8_t type)
         setImportFail(PEAK_IMPORT_FAIL_ERASE);
         return;
     }
-    // å†™ Headerï¼šmagic + erase_cnt
+    // Ğ´ Header£ºmagic + erase_cnt
     if (FMC_READY != fmc_word_program(page + 0u, magic)
      || FMC_READY != fmc_word_program(page + 4u, erase_cnt)) {
         fmc_lock();
@@ -4016,10 +4023,10 @@ void PeakFlashImport::Start(uint8_t type)
         return;
     }
 
-    // 8) è¿›å…¥ Tick é˜¶æ®µï¼šä» record åŒºåŸŸå¼€å§‹æ‰«æ
+    // 8) ½øÈë Tick ½×¶Î£º´Ó record ÇøÓò¿ªÊ¼É¨Ãè
     s_phase    = 1;
     s_scanOff  = 8u;
-    s_flashPos = 2u;  // Header å  2 words
+    s_flashPos = 2u;  // Header Õ¼ 2 words
     setImportProgress();
 }
 
@@ -4030,19 +4037,19 @@ void PeakFlashImport::Tick(void)
     if (s_phase == 1) {
         const uint8_t *raw = (const uint8_t *)s_import_buf;
         uint32_t batch = 0u;
-        // æ¯å¸§æœ€å¤šå¤„ç† 32 æ¡è®°å½•ï¼ˆæ ¡éªŒ+çƒ§å†™ 2 words æ¯æ¡ï¼‰
+        // Ã¿Ö¡×î¶à´¦Àí 32 Ìõ¼ÇÂ¼£¨Ğ£Ñé+ÉÕĞ´ 2 words Ã¿Ìõ£©
         for (; batch < 32u && s_scanOff < 4096u; batch++) {
-            if (raw[s_scanOff] == 0xFFu) break;          // ç©ºè®°å½•â†’åœæ­¢
-            if (raw[s_scanOff + 7u] != 0xFFu) {           // æ— æ•ˆæ ‡è®°â†’è·³è¿‡
+            if (raw[s_scanOff] == 0xFFu) break;          // ¿Õ¼ÇÂ¼¡úÍ£Ö¹
+            if (raw[s_scanOff + 7u] != 0xFFu) {           // ÎŞĞ§±ê¼Ç¡úÌø¹ı
                 s_scanOff += 8u;
                 continue;
             }
             uint8_t crc = calcCrc8(&raw[s_scanOff], 6u);
-            if (crc != raw[s_scanOff + 6u]) {             // CRC ä¸åŒ¹é…â†’è·³è¿‡
+            if (crc != raw[s_scanOff + 6u]) {             // CRC ²»Æ¥Åä¡úÌø¹ı
                 s_scanOff += 8u;
                 continue;
             }
-            // æœ‰æ•ˆè®°å½•ï¼šçƒ§å†™ 2 words
+            // ÓĞĞ§¼ÇÂ¼£ºÉÕĞ´ 2 words
             uint32_t w0 = *(const uint32_t *)(&raw[s_scanOff]);
             uint32_t w1 = *(const uint32_t *)(&raw[s_scanOff + 4u]);
             if (FMC_READY != fmc_word_program(s_importPage + s_flashPos * 4u, w0)
@@ -4057,7 +4064,7 @@ void PeakFlashImport::Tick(void)
             setImportProgress();
         }
 
-        // æ‰«æå®Œæ¯•
+        // É¨ÃèÍê±Ï
         if (s_scanOff >= 4096u || raw[s_scanOff] == 0xFFu) {
             s_phase = 2;
         }
@@ -4067,34 +4074,34 @@ void PeakFlashImport::Tick(void)
     if (s_phase == 2) {
         fmc_lock();
 
-        // é‡è½½å‚æ•°
+        // ÖØÔØ²ÎÊı
         int8_t r;
         if (s_importType == IMPORT_TYPE_PARAFAT) {
             r = parafat.loadParaFromFlash();
             if (r == 0) {
-                /* å‚æ•°é•œåƒå·²æ›´æ–°ï¼šåŒæ­¥é‡è½½ SNMP è¿è¡Œæ—¶ç»“æ„ï¼ˆtrap IP / è´¦æˆ·ä½¿èƒ½ /
-                   v3 å¯†ç  + snmp_init_keys() å¯†é’¥é‡æ´¾ç”Ÿ / å›¢ä½“å­— / v1v2c å¼€å…³ï¼‰ï¼Œ
-                   å¯¼å…¥å³ç”Ÿæ•ˆï¼Œæ— éœ€é‡å¯ã€‚å‡½æ•°å¯é‡å…¥ã€å†…å«åˆæ³•æ€§æ ¡éªŒ
-                   ï¼ˆéæ³•å¯†ç /å›¢ä½“å­—è·³è¿‡å¹¶ä¿ç•™ç°å€¼ï¼‰ï¼Œå®ç°è§ SNMP/SnmpTask.cppã€‚ */
+                /* ²ÎÊı¾µÏñÒÑ¸üĞÂ£ºÍ¬²½ÖØÔØ SNMP ÔËĞĞÊ±½á¹¹£¨trap IP / ÕË»§Ê¹ÄÜ /
+                   v3 ÃÜÂë + snmp_init_keys() ÃÜÔ¿ÖØÅÉÉú / ÍÅÌå×Ö / v1v2c ¿ª¹Ø£©£¬
+                   µ¼Èë¼´ÉúĞ§£¬ÎŞĞèÖØÆô¡£º¯Êı¿ÉÖØÈë¡¢ÄÚº¬ºÏ·¨ĞÔĞ£Ñé
+                   £¨·Ç·¨ÃÜÂë/ÍÅÌå×ÖÌø¹ı²¢±£ÁôÏÖÖµ£©£¬ÊµÏÖ¼û SNMP/SnmpTask.cpp¡£ */
                 SnmpNetLoadFromParam();
-                /* ä¼‘çœ å‚æ•°ï¼ˆSLEEP_RATIO/SLEEP_TIME/SLEEP_EN_MINï¼ŒID 67~69ï¼‰ï¼š
-                   æ¶ˆè´¹æ–¹æ˜¯ CanRuleLn å®ä¾‹çš„è¿è¡Œæ—¶ç¼“å­˜ï¼Œå¯¼å…¥åç«‹å³é‡è½½ï¼Œ
-                   ä¸‹ä¸ªä¼‘çœ  tickï¼ˆâ‰¤20sï¼‰å³æŒ‰æ–°å‚æ•°å†³ç­–ï¼Œæ— éœ€é‡å¯ã€‚
-                   ä»… pcanRuleln0 å‚ä¸ä¼‘çœ ï¼ˆå…‰ä¼ä¾§æœ‰æ„åœç”¨ï¼Œè§ freertos_demo.cppï¼‰ã€‚ */
+                /* ĞİÃß²ÎÊı£¨SLEEP_RATIO/SLEEP_TIME/SLEEP_EN_MIN£¬ID 67~69£©£º
+                   Ïû·Ñ·½ÊÇ CanRuleLn ÊµÀıµÄÔËĞĞÊ±»º´æ£¬µ¼ÈëºóÁ¢¼´ÖØÔØ£¬
+                   ÏÂ¸öĞİÃß tick£¨¡Ü20s£©¼´°´ĞÂ²ÎÊı¾ö²ß£¬ÎŞĞèÖØÆô¡£
+                   ½ö pcanRuleln0 ²ÎÓëĞİÃß£¨¹â·ü²àÓĞÒâÍ£ÓÃ£¬¼û freertos_demo.cpp£©¡£ */
                 pcanRuleln0->updateSleepParamsFromFlash();
             }
         } else if (s_importType == IMPORT_TYPE_PDU) {
             r = parafatPdu.loadParaFromFlash();
             for (uint8_t u = 0; u < PDU_UNIT_COUNT; u++) {
-                gPdu[u].Init(u, &parafatPdu);   // é‡æ–°åŠ è½½ 12 è·¯é…ç”µå•å…ƒå‚æ•°
-                gPdu[u].requestOcSync();        // å¯¼å…¥åè¿‡æµé˜ˆå€¼å¯èƒ½ä¸ç©ºå¼€ä¸ä¸€è‡´ï¼šè¯·æ±‚é‡æ–°åŒæ­¥ 3005H
+                gPdu[u].Init(u, &parafatPdu);   // ÖØĞÂ¼ÓÔØ 12 Â·Åäµçµ¥Ôª²ÎÊı
+                gPdu[u].requestOcSync();        // µ¼Èëºó¹ıÁ÷ãĞÖµ¿ÉÄÜÓë¿Õ¿ª²»Ò»ÖÂ£ºÇëÇóÖØĞÂÍ¬²½ 3005H
             }
         } else {
             r = parafatPeak.loadParaFromFlash();
             gPeakShaving.Init();
         }
 
-        // å†™æ“ä½œæ—¥å¿—
+        // Ğ´²Ù×÷ÈÕÖ¾
         uint32_t ts_min = 0;
         {
             DateTimeStruct dt = {0};
@@ -4108,9 +4115,9 @@ void PeakFlashImport::Tick(void)
                 if (ts_sec >= offset) ts_min = (ts_sec - offset) / 60;
             }
         }
-        /* å‚æ•°å¯¼å…¥å±"æ— å®ä½“å‚æ•°"çš„ç³»ç»Ÿçº§äº‹ä»¶ï¼šèµ°ç‹¬ç«‹å‘½åç©ºé—´ OPLOG_NS_SYSï¼Œ
-           ä¸å†å€Ÿç”¨ä¸»å‚æ•°ç©ºé—´çš„ 78/79/80ï¼ˆ79/80 ä¸ CH3 ä¸‹ç”µå‚æ•°æ’å·ï¼‰ã€‚
-           ID è§ Drivers/BSP/ParaLog/ParaLog.h çš„ SysOpLogIdï¼›åè¡¨ç”± SysOpLog_GetName æä¾›ã€‚ */
+        /* ²ÎÊıµ¼ÈëÊô"ÎŞÊµÌå²ÎÊı"µÄÏµÍ³¼¶ÊÂ¼ş£º×ß¶ÀÁ¢ÃüÃû¿Õ¼ä OPLOG_NS_SYS£¬
+           ²»ÔÙ½èÓÃÖ÷²ÎÊı¿Õ¼äµÄ 78/79/80£¨79/80 Óë CH3 ÏÂµç²ÎÊı×²ºÅ£©¡£
+           ID ¼û Drivers/BSP/ParaLog/ParaLog.h µÄ SysOpLogId£»Ãû±íÓÉ SysOpLog_GetName Ìá¹©¡£ */
         if (s_importType == IMPORT_TYPE_PARAFAT) {
             paraOpLog_Write(SYS_OPLOG_PARAFAT_IMPORT, 0, 1, ts_min, 0, 1, OPLOG_NS_SYS);
         } else if (s_importType == IMPORT_TYPE_PDU) {
@@ -4123,9 +4130,9 @@ void PeakFlashImport::Tick(void)
             setImportFail(PEAK_IMPORT_FAIL_RELOAD);
         } else {
             if (s_importType == IMPORT_TYPE_PARAFAT) {
-                /* parafat å¯¼å…¥æˆåŠŸï¼šSNMP/å¯†ç å·²å³æ—¶ç”Ÿæ•ˆï¼Œä½† RN8209 æ ¡å‡†(121~130)ä¸
-                   æœ¬æœº IP(139~141) ç¼“å­˜åœ¨è®¡é‡èŠ¯ç‰‡/W5500 å¯„å­˜å™¨ï¼Œéœ€é‡å¯æ‰ç”Ÿæ•ˆâ€”â€”
-                   ç”¨ä¸“ç”¨çŠ¶æ€æç¤ºï¼ˆè§ã€Šå‚æ•°å¯¼å…¥ç”Ÿæ•ˆæ€§å®¡æŸ¥æŠ¥å‘Šã€‹Â§5/Â§8.4ï¼‰ã€‚ */
+                /* parafat µ¼Èë³É¹¦£ºSNMP/ÃÜÂëÒÑ¼´Ê±ÉúĞ§£¬µ« RN8209 Ğ£×¼(121~130)Óë
+                   ±¾»ú IP(139~141) »º´æÔÚ¼ÆÁ¿Ğ¾Æ¬/W5500 ¼Ä´æÆ÷£¬ĞèÖØÆô²ÅÉúĞ§¡ª¡ª
+                   ÓÃ×¨ÓÃ×´Ì¬ÌáÊ¾£¨¼û¡¶²ÎÊıµ¼ÈëÉúĞ§ĞÔÉó²é±¨¸æ¡·¡ì5/¡ì8.4£©¡£ */
                 g_pf_import_state    = PEAK_IMPORT_OK_RESTART;
                 g_pf_import_failcode = 0;
             } else if (s_importType == IMPORT_TYPE_PDU) {
@@ -4141,22 +4148,22 @@ void PeakFlashImport::Tick(void)
     }
 }
 
-// ==================== æ—¶é—´è®¾ç½®ï¼ˆRTCè¯»å†™ï¼‰ ====================
-// éç¼–è¾‘æ€ï¼šæ¯å¸§ä»RTCè¯»å–å¹¶åˆ·æ–°æ˜¾ç¤ºï¼ˆå®æ—¶èµ°æ—¶ï¼‰
-// ç¼–è¾‘æ€  ï¼šæš‚åœè¯»å–RTCï¼Œä¿ç•™ç”¨æˆ·æ­£åœ¨ä¿®æ”¹çš„å€¼
-// Enterç¡®è®¤ï¼šæŒ‰å½“å‰è¡Œå†™å›RTCï¼ˆç¬¬0è¡Œ=æ—¥æœŸï¼Œç¬¬1è¡Œ=æ—¶é—´ï¼‰
+// ==================== Ê±¼äÉèÖÃ£¨RTC¶ÁĞ´£© ====================
+// ·Ç±à¼­Ì¬£ºÃ¿Ö¡´ÓRTC¶ÁÈ¡²¢Ë¢ĞÂÏÔÊ¾£¨ÊµÊ±×ßÊ±£©
+// ±à¼­Ì¬  £ºÔİÍ£¶ÁÈ¡RTC£¬±£ÁôÓÃ»§ÕıÔÚĞŞ¸ÄµÄÖµ
+// EnterÈ·ÈÏ£º°´µ±Ç°ĞĞĞ´»ØRTC£¨µÚ0ĞĞ=ÈÕÆÚ£¬µÚ1ĞĞ=Ê±¼ä£©
 uint8_t SetTimeActive(Display *_display)
 {
-    if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0)))) // æ—¥æœŸè¡Œ å¹´-æœˆ-æ—¥
+    if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0)))) // ÈÕÆÚĞĞ Äê-ÔÂ-ÈÕ
     {
         uint8_t yy = DISPLAY_BUFF(0); if (yy > 99) yy = 99;
         uint8_t mo = DISPLAY_BUFF(1); if (mo < 1) mo = 1; if (mo > 12) mo = 12;
         uint8_t da = DISPLAY_BUFF(2); if (da < 1) da = 1; if (da > 31) da = 31;
-        uint8_t wk = rtc_get_week((uint16_t)(2000 + yy), mo, da); // è‡ªåŠ¨è®¡ç®—æ˜ŸæœŸ
+        uint8_t wk = rtc_get_week((uint16_t)(2000 + yy), mo, da); // ×Ô¶¯¼ÆËãĞÇÆÚ
         rtc_set_date(yy, mo, da, wk);
         DISPLAY_ENTER_FLAG = 0;
     }
-    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(3)))) // æ—¶é—´è¡Œ æ—¶:åˆ†:ç§’
+    else if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(3)))) // Ê±¼äĞĞ Ê±:·Ö:Ãë
     {
         uint8_t hh = DISPLAY_BUFF(3); if (hh > 23) hh = 23;
         uint8_t mm = DISPLAY_BUFF(4); if (mm > 59) mm = 59;
@@ -4166,7 +4173,7 @@ uint8_t SetTimeActive(Display *_display)
     }
 
     if (!isEditStatus(_display))
-    {//éç¼–è¾‘æ€ï¼šå®æ—¶è¯»å–RTCåˆ·æ–°æ˜¾ç¤º
+    {//·Ç±à¼­Ì¬£ºÊµÊ±¶ÁÈ¡RTCË¢ĞÂÏÔÊ¾
         uint8_t yy, mo, da, wk, hh, mm, ss, ap;
         rtc_get_date(&yy, &mo, &da, &wk);
         rtc_get_time(&hh, &mm, &ss, &ap);
@@ -4181,33 +4188,33 @@ uint8_t SetTimeActive(Display *_display)
     return 0;
 }
 
-// ==================== äº¤æµé…ç”µæ•°æ®æ˜¾ç¤º ====================
+// ==================== ½»Á÷ÅäµçÊı¾İÏÔÊ¾ ====================
 uint8_t acDistributionActiv(Display *_display)
 {
 	if (gmoduleAC == NULL) return 0;
 
-	// Aç›¸ç”µå‹ + åŠŸç‡ (0.1V, 0.1Wâ†’kWÃ—10)
+	// AÏàµçÑ¹ + ¹¦ÂÊ (0.1V, 0.1W¡úkW¡Á10)
 	VALU16(DISPLAY_BUFF(0)) = gmoduleAC->Vac[0];
 	VALU16(DISPLAY_BUFF(2)) = (uint16_t)gmoduleAC->Pac[0];
 
-	// Bç›¸ç”µå‹ + åŠŸç‡
+	// BÏàµçÑ¹ + ¹¦ÂÊ
 	VALU16(DISPLAY_BUFF(4)) = gmoduleAC->Vac[1];
 	VALU16(DISPLAY_BUFF(6)) = (uint16_t)gmoduleAC->Pac[1];
 
-	// Cç›¸ç”µå‹ + åŠŸç‡
+	// CÏàµçÑ¹ + ¹¦ÂÊ
 	VALU16(DISPLAY_BUFF(8))  = gmoduleAC->Vac[2];
 	VALU16(DISPLAY_BUFF(10)) = (uint16_t)gmoduleAC->Pac[2];
 
-	// A/B/Cç›¸ç”µæµ (0.1A)
+	// A/B/CÏàµçÁ÷ (0.1A)
 	VALU16(DISPLAY_BUFF(12)) = gmoduleAC->Iac[0];
 	VALU16(DISPLAY_BUFF(14)) = gmoduleAC->Iac[1];
 	VALU16(DISPLAY_BUFF(16)) = gmoduleAC->Iac[2];
 
-	// é¢‘ç‡ (0.1Hz)
+	// ÆµÂÊ (0.1Hz)
 	VALU16(DISPLAY_BUFF(18)) = gmoduleAC->fqr;
 
-	// æ€»ç”µèƒ½ (kWhÃ—10, 4å­—èŠ‚ â†’ DISPLAY_BUFF[20])
-	*(uint32_t *)ADDR(DISPLAY_BUFF(20)) = gmoduleAC->totalEnergy;// å•ä½0.1kWh, %F.1ä¼šè‡ªé™¤10
+	// ×ÜµçÄÜ (kWh¡Á10, 4×Ö½Ú ¡ú DISPLAY_BUFF[20])
+	*(uint32_t *)ADDR(DISPLAY_BUFF(20)) = gmoduleAC->totalEnergy;// µ¥Î»0.1kWh, %F.1»á×Ô³ı10
 
 	return 1;
 }

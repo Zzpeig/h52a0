@@ -8,6 +8,20 @@ char LoadPort[10]={0};
 char urlload[50]={0};
 char GETHTTPDATA[150]={0};
 char sha256_rec[65]={0};
+extern u8 SETREST[];// 4G模块重启AT指令(定义在4gNetWork.cpp)
+
+uint16_t parse_port_u16(const char *port)
+{
+    uint16_t value = 0;
+
+    if(port == NULL) return 0;
+    while(*port >= '0' && *port <= '9')
+    {
+        value = value * 10 + (uint16_t)(*port - '0');
+        port++;
+    }
+    return value;
+}
 
 /* 构建MQTT CONNECT包 - 包含认证信息 */
 uint16_t MqttCo::BuildMQTTConnectPacket(uint8_t *buffer, uint8_t *client_id,const char *username, const char *password)
@@ -100,8 +114,8 @@ void MqttCo::Auto_reconnect()
 		poslength=poswrite-posread;
 	}
 	//直接用Uart4G_Rxbuf检测，可能会由于升级过程中带有0,CLOSED导致重连
-//	if(find_substring_cyclic(uartMqttRx.MQTTRxbuf,uartMqttRx.Posread,"0, CLOSED",uartMqttRx.Length)!= NULL  && gpingflag==0)  
-	if(find_substring_cyclic(uartMqttRx.MQTTRxbuf,uartMqttRx.Posread,"0, CLOSED",uartMqttRx.Length)!= NULL )  
+//	if(find_substring_cyclic(uartMqttRx.MQTTRxbuf,uartMqttRx.Posread,CloseFlag,uartMqttRx.Length)!= NULL  && gpingflag==0)  
+	if(find_substring_cyclic(uartMqttRx.MQTTRxbuf,uartMqttRx.Posread,CloseFlag,uartMqttRx.Length)!= NULL )  
 	{
 		
 		gpingflag=0xff;
@@ -112,7 +126,7 @@ void MqttCo::Auto_reconnect()
 		pollCount=0;
 		Printqueue(NULL,closebuf,strlen((char * )closebuf));
 		
-		gMqttCo.AIR780E_EstablishTCPConnection(ServerIP, 1883); 
+		gMqttCo.AIR780E_EstablishTCPConnection(0, ServerIP, 1883); 
 		
 	}
 	
@@ -121,12 +135,19 @@ void MqttCo::Auto_reconnect()
 		PinCount=0;
 		if(PingNum>=3)
 		{
+			u8 restbuf[]="4G心跳超时,重启4G模块";
 			PingNum=0;
-			sprintf((char*)OVERTCP,"AT+CIPCLOSE=%d,1\r\n",0);
-			gNetCo.Net_SET(OVERTCP,strlen((char*)OVERTCP));	//断开MQTT
-			
-			gMqttCo.AIR780E_EstablishTCPConnection(ServerIP, 1883);//重新连接MQTT
-			
+			gNetCo.Queue_Init(&uartQueue);//清空队列
+			Uart4Gtimeout=0;
+			while(UART4G.isSendComplete() == false)
+			{
+				if(Uart4Gtimeout==10) break;
+			}
+			Uart4Gtimeout=(-1);
+			UART4G.send((u8*)SETREST,strlen((char*)SETREST));//重启4G
+			Printqueue(NULL,restbuf,strlen((char*)restbuf));
+			Set_Reset4G;//硬件复位
+			Netinit=0;//重新初始化
 			return ;
 		}
 		gNetCo.Net_SET(Pingreq,sizeof(Pingreq),11);
@@ -140,12 +161,19 @@ void MqttCo::Auto_reconnect()
 
 
 ///* 建立TCP连接 */
-uint8_t MqttCo::AIR780E_EstablishTCPConnection(const char *server_ip, uint16_t server_port)
+uint8_t MqttCo::AIR780E_EstablishTCPConnection(u8 cid, const char *server_ip, uint16_t server_port)
 {
-    u8 command[50];
+    u8 command[100];
     
     // 建立TCP连接
-    sprintf((char*)command, "AT+CIPSTART=%d,TCP,%s,%d\r\n",0, server_ip, server_port);
+    if (g4GModel == MODEL_HZ)
+    {
+        sprintf((char*)command, "AT+CIPSTART=%d,TCP,%s,%d\r\n",cid, server_ip, server_port);
+    }
+    else
+    {
+        sprintf((char*)command, "AT+MIPOPEN=%d,\"TCP\",\"%s\",%d\r\n", cid, server_ip, server_port);
+    }
 
 
 	gNetCo.Net_SET(command,strlen((char*)command),3);		//配置IP
@@ -405,7 +433,7 @@ bool MqttCo::is_mqtt_packet_complete(uint8_t* buffer)
 			return false; 
 		}
 		
-		if(find_substring_cyclic(uartMqttRx.MQTTRxbuf,uartMqttRx.Posread,"0, CLOSED",uartMqttRx.Length)!= NULL )
+		if(find_substring_cyclic(uartMqttRx.MQTTRxbuf,uartMqttRx.Posread,CloseFlag,uartMqttRx.Length)!= NULL )
 		{
 			return false;//断线此处不处理，在断线函数处理
 		}
@@ -504,7 +532,7 @@ uint8_t MqttCo::MqttInit(const char *broker_ip, uint16_t broker_port,uint8_t *cl
   
 
     // 1.建立TCP连接
-    AIR780E_EstablishTCPConnection(broker_ip, broker_port); 
+    AIR780E_EstablishTCPConnection(0, broker_ip, broker_port); 
 		
  
 
@@ -651,7 +679,7 @@ void MqttCo:: JsonDealData(char * topic,int pos ,u8* buffer)
 		{
 			
 			gPollPara.gPollCount=0;  //参数
-			pollCount=gPollPara.Poll_interval-5;	//计时清0
+			pollCount=gPollPara.Poll_interval-10;	//计时清0
 			memset(gPollPara.gPollList, 0, sizeof(gPollPara.gPollList));
 			
 			pyload=find_substring_cyclic((u8*)buffer,(u16)pos, "\"YDT:poll_cmd\":",uartMqttRx.Length);
@@ -868,7 +896,7 @@ void MqttCo:: JsonDealData(char * topic,int pos ,u8* buffer)
 				startbytes=0;
 				endbytes=1023;
 				/***************************************************/
-				sprintf((char*)HTTPCON,"AT+CIPSTART=%d,TCP,%s,%s\r\n",1,LoadIP,LoadPort);
+				//sprintf((char*)HTTPCON,"AT+CIPSTART=%d,TCP,%s,%s\r\n",1,LoadIP,LoadPort);
 				sprintf(GETHTTPDATA, "GET %s HTTP/1.1\r\nHost: %s\r\nRange: bytes=%d-%d\r\n\r\n", urlload, LoadIP,startbytes,endbytes);
 			}
 			
@@ -881,8 +909,13 @@ void MqttCo:: JsonDealData(char * topic,int pos ,u8* buffer)
 				Download_Addr=FONT_STAGE_BASE;   /* 字库：先写暂存区(与U盘同址0x08180000)，校验通过后再搬入运行区 */
 			}
 			
-			Uptry=1;//重发计数，大于1则判断属于升级中
-			gNetCo.Net_SET(HTTPCON,strlen((char*)HTTPCON),3);
+			Uptry=1;
+			
+			HttpNeedRelink=0; // 新一轮升级开始，清除上一次遗留的HTTP重连请求
+			
+			HttpRelinking=0; // 新一轮升级开始，清除等待重连成功状态
+			LastUpProcess=0xFF; // 新一轮升级开始，清除进度上报记录
+			gMqttCo.AIR780E_EstablishTCPConnection(1, LoadIP, parse_port_u16(LoadPort));
 			
 			gNetCo.Net_SET((u8*)GETHTTPDATA,strlen(GETHTTPDATA),12,1);
 		}

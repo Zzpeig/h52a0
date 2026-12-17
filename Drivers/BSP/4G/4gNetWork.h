@@ -10,23 +10,22 @@
 
 
 #include "./BSP/BACKUP_SRAM/backupsram.h"
-/* 2026-09-29 P1 è§£è€¦ï¼šåˆ é™¤ BSPâ†’User åå‘åŒ…å«ï¼ˆInitAllFunAndPara.hï¼‰ã€‚
-   æœ¬å¤´æ–‡ä»¶ä¸å«ä»»ä½• User å±‚ç¬¦å·ï¼›TCP å‚æ•°ç» Net4G_SetTcpParamsReload() æ³¨å…¥åˆ·æ–°ã€‚ */
+#include  "InitAllFunAndPara.h"
 
 
 #define  UPGRADE_FLAG 0
-#define  FILE_LENTH   3   //å ç”¨ä½ç½® 3
+#define  FILE_LENTH   3   //Õ¼ÓÃÎ»ÖÃ 3
 
 #define  UPGRADE_FLAG_0 0x5A5A5A5A
 #define  UPGRADE_FLAG_1 0xA5A5A5A5
 #define  UPGRADE_FLAG_2 0x12345678
 
 #define MQTT_MAX_PACKET_SIZE 128
-#define MAX_RETRY 3		//é”™è¯¯3æ¬¡åˆ™é‡å¯
-#define RESP_TIMEOUT 10 //ç­‰å¾…10s
+#define MAX_RETRY 3		//´íÎó3´ÎÔòÖØÆô
+#define RESP_TIMEOUT 15 //µÈ´ı15s
 #define FLASH_BACKUP_START 0x8100000
 
-//4G å¤ä½å¼•è„š
+//4G ¸´Î»Òı½Å
 #define Reset4G_PORT    GPIOD
 #define Reset4G_PIN     GPIO_PIN_13
 #define Set_Reset4G     { gpio_bit_set(Reset4G_PORT, Reset4G_PIN); }
@@ -38,58 +37,58 @@
                             (((uint32_t)(x) & 0x0000ff00) << 8) | \
                             (((uint32_t)(x) & 0x000000ff) << 24))
 							
-// å®šä¹‰é˜Ÿåˆ—ç¼“å†²åŒºå¤§å°ï¼Œå¯ä»¥æ ¹æ®å®é™…éœ€æ±‚è°ƒæ•´
-#define UART0_TX_SIZE (1028)   //åæœŸæ”¹å°
-#define USART_TX_SIZE	(1028)		 //å‘é€é˜Ÿåˆ—æ•°ç»„æœ€å¤§2Kå­—èŠ‚
-#define MAX_QUEUE_SIZE  25    // é˜Ÿåˆ—æœ€å¤§ç¼“å­˜å¸§æ•°ï¼ˆå¦‚16å¸§ï¼‰ é˜Ÿåˆ—å¤ªå°‘å®¹æ˜“è¢«è¦†ç›–æœªå‘å‡ºå»çš„é˜Ÿåˆ—
+// ¶¨Òå¶ÓÁĞ»º³åÇø´óĞ¡£¬¿ÉÒÔ¸ù¾İÊµ¼ÊĞèÇóµ÷Õû
+#define UART0_TX_SIZE (1028)   //ºóÆÚ¸ÄĞ¡
+#define USART_TX_SIZE	(1028)		 //·¢ËÍ¶ÓÁĞÊı×é×î´ó2K×Ö½Ú
+#define MAX_QUEUE_SIZE  25    // ¶ÓÁĞ×î´ó»º´æÖ¡Êı£¨Èç16Ö¡£© ¶ÓÁĞÌ«ÉÙÈİÒ×±»¸²¸ÇÎ´·¢³öÈ¥µÄ¶ÓÁĞ
 
 
-#define UART4G_TX_SIZE (8*1024)  //å‘é€ç¼“å­˜æ•°ç»„ç¼“å­˜å¤§å°			//!!!!!!!!!!!!!!!!!!!!!!éœ€è¦åŒæ­¥ä¿®æ”¹#define TRANSMIT_MAX_SIZE 8*1024 å’Œ #defineJSON_BUF_SIZE 8*1024å¦åˆ™çŸ­æ¿æ•ˆåº”!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+#define UART4G_TX_SIZE (8*1024)  //·¢ËÍ»º´æÊı×é»º´æ´óĞ¡			//!!!!!!!!!!!!!!!!!!!!!!ĞèÒªÍ¬²½ĞŞ¸Ä#define TRANSMIT_MAX_SIZE 8*1024 ºÍ #defineJSON_BUF_SIZE 8*1024·ñÔò¶Ì°åĞ§Ó¦!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 
-#define USART_REC_SIZE				(6*1024)		 /* å®šä¹‰æœ€å¤§æ¥æ”¶å­—èŠ‚æ•° 6K */   //è®¾ç½®å‡çº§HTTPæ•°æ®ä¸€å¸§2k
+#define USART_REC_SIZE				(6*1024)		 /* ¶¨Òå×î´ó½ÓÊÕ×Ö½ÚÊı 6K */   
 #define MQTT_REC_SIZE				(6*1024)
-#define HTTP_REC_SIZE				(2*1024)
+#define HTTP_REC_SIZE				(2*1024)		//ÉèÖÃÉı¼¶HTTPÊı¾İÒ»Ö¡2k
 #define TCP_REC_SIZE				(100)
 
 #define MAX_POLL_ITEMS 50
 #define MAX_SUDD_CMD 60
-#define JSON_BUF_SIZE (8*1024)  //å‘é€ç¼“å­˜æ•°ç»„ç¼“å­˜å¤§å°
+#define JSON_BUF_SIZE (8*1024)  //·¢ËÍ»º´æÊı×é»º´æ´óĞ¡
 
 
-// 4Gä¸²å£å‘é€bufç»“æ„ä½“
+// 4G´®¿Ú·¢ËÍbuf½á¹¹Ìå
 typedef struct {
-    uint8_t buffer[USART_TX_SIZE];  // æ•°æ®ç¼“å†²åŒº
-	uint8_t type;				//ATæŒ‡ä»¤ç±»å‹
-	uint16_t len;               // å®é™…æ•°æ®é•¿åº¦ï¼ˆé¿å…å‘é€å†—ä½™æ•°æ®ï¼‰
+    uint8_t buffer[USART_TX_SIZE];  // Êı¾İ»º³åÇø
+	uint8_t type;				//ATÖ¸ÁîÀàĞÍ
+	uint16_t len;               // Êµ¼ÊÊı¾İ³¤¶È£¨±ÜÃâ·¢ËÍÈßÓàÊı¾İ£©
 } Uart4GQueueBuf;
 
 
-// ä¸²å£0å‘é€bufç»“æ„ä½“
+// ´®¿Ú0·¢ËÍbuf½á¹¹Ìå
 typedef struct {
-    uint8_t buffer[UART0_TX_SIZE];  // æ•°æ®ç¼“å†²åŒº
-	uint8_t type;				//ATæŒ‡ä»¤ç±»å‹
-	uint16_t len;               // å®é™…æ•°æ®é•¿åº¦ï¼ˆé¿å…å‘é€å†—ä½™æ•°æ®ï¼‰
+    uint8_t buffer[UART0_TX_SIZE];  // Êı¾İ»º³åÇø
+	uint8_t type;				//ATÖ¸ÁîÀàĞÍ
+	uint16_t len;               // Êµ¼ÊÊı¾İ³¤¶È£¨±ÜÃâ·¢ËÍÈßÓàÊı¾İ£©
 } UartQueueBuf;
 
 
-// ä¸²å£0å‘é€é˜Ÿåˆ—ç»“æ„ä½“
+// ´®¿Ú0·¢ËÍ¶ÓÁĞ½á¹¹Ìå
 typedef struct {
 	UartQueueBuf elem[MAX_QUEUE_SIZE];
-    uint16_t head;                    // é˜Ÿåˆ—å¤´æŒ‡é’ˆ
-    uint16_t tail;                    // é˜Ÿåˆ—å°¾æŒ‡é’ˆ
-	uint16_t  count;                 // å½“å‰é˜Ÿåˆ—å…ƒç´ ä¸ªæ•°ï¼ˆå¿«é€Ÿåˆ¤æ–­ç©ºæ»¡ï¼‰
+    uint16_t head;                    // ¶ÓÁĞÍ·Ö¸Õë
+    uint16_t tail;                    // ¶ÓÁĞÎ²Ö¸Õë
+	uint16_t  count;                 // µ±Ç°¶ÓÁĞÔªËØ¸öÊı£¨¿ìËÙÅĞ¶Ï¿ÕÂú£©
 } Uart0Queue;
 
-// ä¸²å£4Gå‘é€é˜Ÿåˆ—ç»“æ„ä½“
+// ´®¿Ú4G·¢ËÍ¶ÓÁĞ½á¹¹Ìå
 typedef struct {
 	Uart4GQueueBuf elem[MAX_QUEUE_SIZE];
-    uint16_t head;                    // é˜Ÿåˆ—å¤´æŒ‡é’ˆ
-    uint16_t tail;                    // é˜Ÿåˆ—å°¾æŒ‡é’ˆ
-	uint16_t  count;                 // å½“å‰é˜Ÿåˆ—å…ƒç´ ä¸ªæ•°ï¼ˆå¿«é€Ÿåˆ¤æ–­ç©ºæ»¡ï¼‰
+    uint16_t head;                    // ¶ÓÁĞÍ·Ö¸Õë
+    uint16_t tail;                    // ¶ÓÁĞÎ²Ö¸Õë
+	uint16_t  count;                 // µ±Ç°¶ÓÁĞÔªËØ¸öÊı£¨¿ìËÙÅĞ¶Ï¿ÕÂú£©
 } Uart4GQueue;
 
-// å‘é€é˜Ÿåˆ—ç®¡ç†ç»“æ„ä½“   ç›®çš„ï¼šä¸åŒç»“æ„ä½“ æ•°ç»„å¤§å°ä¸åŒ
+// ·¢ËÍ¶ÓÁĞ¹ÜÀí½á¹¹Ìå   Ä¿µÄ£º²»Í¬½á¹¹Ìå Êı×é´óĞ¡²»Í¬
 typedef struct 
 {
 	Uart0Queue uart0que;
@@ -107,21 +106,21 @@ typedef struct  PollList
 	u8 gid;
 	u8 ver;
 	u8 rtn;
-	char data[10];//è®¾ç½®çš„å‚æ•°
+	char data[10];//ÉèÖÃµÄ²ÎÊı
 	
 }PollList;
 
 
 typedef struct 
 {
-	u8 gPollCount;		//è½®è¯¢æŒ‡ä»¤ä¸ªæ•°
-	u8 gSuddCount;		//çªå‘æŒ‡ä»¤ä¸ªæ•°ï¼ˆå¤šæŒ‡ä»¤ä¸»é¢˜ï¼‰
-	u16 Poll_interval;	//è½®è¯¢æ—¶é—´é—´éš”
-	PollList gPollList[MAX_POLL_ITEMS];	//è½®è¯¢è¡¨
-	PollList gSuddenCmd[MAX_SUDD_CMD];//çªå‘è¡¨
+	u8 gPollCount;		//ÂÖÑ¯Ö¸Áî¸öÊı
+	u8 gSuddCount;		//Í»·¢Ö¸Áî¸öÊı£¨¶àÖ¸ÁîÖ÷Ìâ£©
+	u16 Poll_interval;	//ÂÖÑ¯Ê±¼ä¼ä¸ô
+	PollList gPollList[MAX_POLL_ITEMS];	//ÂÖÑ¯±í
+	PollList gSuddenCmd[MAX_SUDD_CMD];//Í»·¢±í
 }PollPara;
 
-//4Gä¸²å£MQTTæ¥æ”¶æ•°ç»„
+//4G´®¿ÚMQTT½ÓÊÕÊı×é
 typedef struct 
 {
 	u8 MQTTRxbuf[MQTT_REC_SIZE];
@@ -153,14 +152,15 @@ class NetCo
 		
 			u8 Net_RestFlag;	
 			char IMEINUM[15];	
+			char ICCIDNUM[21];
 			bool Net_SET(u8 Buf[],int len,u8 type=0,u8 id=0);
 			void AT_Deal();
-			void Heartbeat_Deal();//å¿ƒè·³åŒ…å¤„ç†
+			void Heartbeat_Deal();//ĞÄÌø°ü´¦Àí
 			void NetInit() ;  
 			void Queue_Init(UartQueue *queue) ;
 			void DealwithRecdata();
-			void CloseCheck(u8 * buf,u16 pos,u16 poslen);//æ–­çº¿æ£€æµ‹
-			void ResetNet();//é‡å¯
+			void CloseCheck(u8 * buf,u16 pos,u16 poslen);//¶ÏÏß¼ì²â
+			void ResetNet();//ÖØÆô
 			void CheckRSSI();
 			void CustomTcpLinkCtrl();
 			void custom_tcpdealwithdata();
@@ -186,11 +186,11 @@ class MqttCo
 		u8 ATOFlag;			
 		u8 mqtt_packet_id;	
 		u8 mqtt_subs_count;	
-		char Mqtt_Topic[1024];//mqttæ¥æ”¶å›æ¥çš„ä¸»é¢˜
+		char Mqtt_Topic[1024];//mqtt½ÓÊÕ»ØÀ´µÄÖ÷Ìâ
 		MqttCo():OverFlag(0),ATOFlag(0),mqtt_packet_id(1){}
 			
 		u8 MQTT_HandleSuback(uint8_t* rec_data, uint16_t len) ;
-		uint8_t AIR780E_EstablishTCPConnection(const char *server_ip, uint16_t server_port);
+		uint8_t AIR780E_EstablishTCPConnection(u8 cid, const char *server_ip, uint16_t server_port);
 		uint8_t MqttInit(const char *broker_ip, uint16_t broker_port, uint8_t *client_id, const char *username, const char *password) ;
 		uint8_t AIR780E_SendTCPData(const uint8_t *data, uint16_t length);
 		uint8_t MQTT_Publish(const char *topic, const char *payload);
@@ -208,8 +208,8 @@ class MqttCo
    u8 * ydt136Callback(MQTTCallBack _callbackfun);			
 			
 			PollPara gPollPara;
-			char json_temp[JSON_BUF_SIZE];//å«cid,gid,data  è¦>=json_bufæ•°æ®é•¿åº¦
-			u8 json_buf[JSON_BUF_SIZE];  //dataæ•°æ®æ®µ
+			char json_temp[JSON_BUF_SIZE];//º¬cid,gid,data  Òª>=json_bufÊı¾İ³¤¶È
+			u8 json_buf[JSON_BUF_SIZE];  //dataÊı¾İ¶Î
 			MQTTCallBack callbackfun;
 		
 };
@@ -224,25 +224,24 @@ typedef struct {
 
 
 
-/*å…è®¸ç”¨æˆ·ç¼–å†™æ—¶æ·»åŠ æ­¤æ–‡ä»¶å¤´ä¿¡æ¯â€¦*/
+
  typedef struct image_header
  {
    uint32_t ih_magic; /* Image Header Magic Number */
-   uint32_t ih_hcrc;  /* Image Header CRC Checksum æ–‡ä»¶å¤´æ ¡éªŒ */
+   uint32_t ih_hcrc;  /* Image Header CRC Checksum ???????§µ?? */
    uint32_t ih_time;  /* Image Creation Timestamp */
-   uint32_t ih_size;  /* Image Data Size å›ºä»¶å¤§å°*/
-   uint32_t ih_load;  /* Data Load Address åŠ è½½åœ°å€ */
-   uint32_t ih_ep;   /* Entry Point Address å…¥å£åœ°å€ */
-   uint32_t ih_dcrc;  /* Image Data CRC Checksum æ•°æ®CRC */
+   uint32_t ih_size;  /* Image Data Size ???????§³ */
+   uint32_t ih_load;  /* Data Load Address ????·Ú????????§³ */
+   uint32_t ih_ep;   /* Entry Point Address ???????????????§³ */
+   uint32_t ih_dcrc;  /* Image Data CRC Checksum ???????CRC */
    uint8_t ih_os;   /* Operating System */
    uint8_t ih_arch;  /* CPU architecture */
    uint8_t ih_type;  /* Image Type */
    uint8_t ih_comp;  /* Compression Type */
    uint8_t ih_name[IH_NMLEN]; /* Image Name */
-   uint32_t ih_ocrc;  /* Old Image Data CRC Checksum æ—§ç‰ˆæœ¬é•œåƒCRC */
+   uint32_t ih_ocrc;  /* Old Image Data CRC Checksum ????·Ú???????CRC */
  } image_header_t; 
-
- /*å…è®¸ç”¨æˆ·ç¼–å†™æ—¶æ·»åŠ æ­¤æ–‡ä»¶å¤´ä¿¡æ¯ï¼Œç”¨æˆ·åªéœ€è¦ä¿®æ”¹ä¸Šé¢æ³¨é‡Šæ‰çš„å‚æ•°*/
+  /*ÔÊĞíÓÃ»§±àĞ´Ê±Ìí¼Ó´ËÎÄ¼şÍ·ĞÅÏ¢£¬ÓÃ»§Ö»ĞèÒªĞŞ¸ÄÉÏÃæ×¢ÊÍµôµÄ²ÎÊı*/
  u8* find_substring_cyclic(uint8_t *buf, u16 posread, const char* substr, u16 length);
 void process_uart4G_queue(Uart4GQueue *queue);
  void process_uart_queue(Uart0Queue *queue);
@@ -250,7 +249,8 @@ void process_uart4G_queue(Uart4GQueue *queue);
 u8* checkstr(u8* buf, uint32_t buf_size, uint32_t start_pos, uint32_t search_len, const char* substring);
  
 void ringBufferCopy(uint8_t* dest, const uint8_t* src, uint32_t len);
-u8* parse_u16(u8* ptr, u16 * value,u8 * startbuf);  
+u8* parse_u16(u8* ptr, u16 * value,u8 * startbuf);
+uint16_t parse_port_u16(const char *port);  
 u8* parse_u8(u8* ptr, uint8_t* value,u8 * startbuf) ;
  
  //void SoftReset(void);
@@ -262,6 +262,7 @@ extern HttpCo gHttpCo;
 extern MqttCo gMqttCo;
 extern MQTTSubscription mqtt_subscriptions[MQTT_MAX_PACKET_SIZE];
 extern u8 OVERSEND[];
+extern const char CloseFlag[];
 extern u8 OVERTCP[];
 extern u8 ATOSEND[];
 extern u8 HTTPCON[];
@@ -275,7 +276,16 @@ extern char urlload[50];
 extern u32 startbytes;
 extern u32 endbytes;
 extern volatile s8 Uart4Gtimeout;
+extern u8 TCPNetstatus; // TCP·şÎñÆ÷Á¬½Ó×´Ì¬£º0Î´Á¬½Ó£¬1ÒÑÁ¬½Ó
+extern u8 MQTTNetstatus; // MQTT·şÎñÆ÷Á¬½Ó×´Ì¬£º0Î´Á¬½Ó£¬1ÒÑÁ¬½Ó
+extern u8 HTTPNetstatus; // HTTP·şÎñÆ÷Á¬½Ó×´Ì¬£º0Î´Á¬½Ó£¬1ÒÑÁ¬½Ó
 extern u8 Uptry;
+extern u8 AtType; // µ±Ç°³ö¶Ó·¢ËÍµÄATÖ¡ÀàĞÍ£¬ÓÃÓÚÇø·ÖÁ¬½ÓÖ¡ºÍÊı¾İÖ¡³¬Ê±
+extern u8 HttpNeedRelink; // HTTPÉı¼¶¶ÏÏßÖØÁ¬ÇëÇó£º¶ÏÏßºóÖÃ1£¬ÓÉHttpUpDeal´¦Àí
+extern u8 HttpRelinking; // HTTPÉı¼¶ÖØÁ¬ÖĞ£ºÁ¬½ÓÖ¸ÁîÒÑ·¢³ö£¬µÈ´ıÁ¬½Ó³É¹¦ºó²¹·¢GET
+extern u8 HttpResumeAfterReset; // 4GÄ£¿éÖØÆôºó»Ö¸´HTTPÉı¼¶±êÖ¾£º1±íÊ¾µÈ´ı³õÊ¼»¯Íê³ÉºóÖØÁ¬HTTP²¢Ğø´«
+extern u8 Netinit; // 4GÄ£¿é³õÊ¼»¯Íê³É±êÖ¾£º0Î´³õÊ¼»¯£¬1ÒÑ³õÊ¼»¯
+extern u8 LastUpProcess; // HTTPÉı¼¶½ø¶ÈÉÏ±¨¼ÇÂ¼£º0xFF±íÊ¾ÉĞÎ´ÉÏ±¨
 extern char sha256_rec[65];
 extern u8 Upflag;
 extern volatile s8 ResetCount;
@@ -310,12 +320,15 @@ extern u32 Binlen;
 //extern uart0 UART0;
 extern u16 tcpport;
 extern u8 tcpenable;
+#define MODEL_HZ  0
+#define MODEL_ZY  1
+extern u8 g4GModel;   // 0=HZ, 1=ZY
 extern char tcpconfig[4];
-/* P1 ä¾èµ–æ³¨å…¥ï¼šæ³¨å†Œ TCP å‚æ•°é‡è½½é’©å­ï¼ˆUser å±‚å®ç°ï¼Œå†…éƒ¨ getPara ç›´è¯»å‚æ•°é•œåƒï¼‰ã€‚
-   4G å±‚åœ¨æ¯æ¬¡å‘èµ·/é‡è¿ TCP å‰è°ƒç”¨ â†’ U ç›˜å¯¼å…¥ NET_TCP_ENABLE/IP/PORT å³ç”Ÿæ•ˆï¼Œæ— éœ€é‡å¯ã€‚ */
+/* P1 ÒÀÀµ×¢Èë£º×¢²á TCP ²ÎÊıÖØÔØ¹³×Ó£¨User ²ãÊµÏÖ£¬ÄÚ²¿ getPara Ö±¶Á²ÎÊı¾µÏñ£©¡£
+   4G ²ãÔÚÃ¿´Î·¢Æğ/ÖØÁ¬ TCP Ç°µ÷ÓÃ ¡ú U ÅÌµ¼Èë NET_TCP_ENABLE/IP/PORT ¼´ÉúĞ§£¬ÎŞĞèÖØÆô¡£ */
 void Net4G_SetTcpParamsReload(void (*fn)(void));
-/* P2 ä¾èµ–åè½¬ï¼ˆ2026-09-30ï¼‰ï¼šæ³¨å†Œ TCP æ•°æ®åˆ†å‘é’©å­ï¼ˆUser å±‚å®ç°ï¼Œå†…éƒ¨è°ƒ Common_Data_Process(&ch_4G,...)ï¼‰ã€‚
-   4G å±‚æ”¶åˆ° TCP æ•°æ®åè°ƒç”¨ â†’ ä¼ è¾“å±‚ä¸ç›´æ¥è°ƒç”¨ User å±‚åè®®åˆ†å‘å‡½æ•°ï¼Œé—­åˆæœ€åä¸€æ¡ BSPâ†’User åå‘ä¾èµ–ã€‚ */
+/* P2 ÒÀÀµ·´×ª£¨2026-09-30£©£º×¢²á TCP Êı¾İ·Ö·¢¹³×Ó£¨User ²ãÊµÏÖ£¬ÄÚ²¿µ÷ Common_Data_Process(&ch_4G,...)£©¡£
+   4G ²ãÊÕµ½ TCP Êı¾İºóµ÷ÓÃ ¡ú ´«Êä²ã²»Ö±½Óµ÷ÓÃ User ²ãĞ­Òé·Ö·¢º¯Êı£¬±ÕºÏ×îºóÒ»Ìõ BSP¡úUser ·´ÏòÒÀÀµ¡£ */
 void Net4G_SetTcpDataDispatch(uint8_t* (*fn)(uint8_t*, uint16_t, uint16_t*));
 extern uint8_t send4G1363[4096+18];
 #endif

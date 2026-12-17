@@ -1,5 +1,6 @@
 #include "4gNetWork.h"
 #include <string.h>
+extern u8 SETREST[];// 4G模块重启AT指令(定义在4gNetWork.cpp)
 #include "./BSP/UPGRADE_CODE/UpgradeCode.h"   /* FONT_STAGE_BASE/FontStageMoveToRun/FontRunPtrRefresh */
 u32 Binlen=0;
 char sha256_result[65]; // 存储结果
@@ -218,40 +219,111 @@ void HttpCo:: HttpUpDeal()
 		char pyloadCheck[100]={0};
 		sprintf(TopCheck, "/sys/a1xZleLqoYT/%s/thing/event/property/post",Device_Code);	//输入设备唯一码char TopCheck[100]={0};
 		
-		if(ResetCount==(-1) && AtSet_Flag==1)	
+		// HTTP未连接：升级中只允许处理断线重连，不进入HTTP数据解析
+		// ZY型号HTTP数据帧(cid=1)发送失败：收到+MIPSEND: 1,0则重启4G，从当前断点续传
+		if(g4GModel == MODEL_ZY)
 		{
-			if(Uptry>3) //升级失败重发次数三次则认为失败
+			u8 *pSendErr=NULL;
+			if(poswrite<posread) poslength=USART_REC_SIZE-posread+poswrite;
+			else poslength=poswrite-posread;
+			pSendErr=find_substring_cyclic(Uart4G_Rxbuf,posread,"+MIPSEND: 1,0",poslength);
+			if(pSendErr != NULL)
+			{
+				posread=poswrite;
+				poslength=0;
+				HttpResumeAfterReset=1;// 重启后从当前断点续传
+				HttpNeedRelink=0;
+				HttpRelinking=0;
+				gNetCo.Queue_Init(&uartQueue);//清空队列
+				Uart4Gtimeout=0;
+				while(UART4G.isSendComplete() == false)
 				{
-					
-					
-					Uptry=0;
-					//MQTT发送升级失败
-					gMqttCo.MQTT_Publish(TopCheck,"{\"id\":\"1\",\"version\":\"1.0\",\"params\":{\"YDT:process\":103},\"sys\":{\"ack\":1}}");
+					if(Uart4Gtimeout==10) break;
+				}
+				Uart4Gtimeout=(-1);
+				UART4G.send((u8*)SETREST,strlen((char*)SETREST));//重启4G
+				Set_Reset4G;//硬件复位
+				Netinit=0;//重新初始化
+				return ;
+			}
+		}
+		// 4G模块重启后，等待初始化和MQTT恢复完成，再重连HTTP并续传当前分片
+		if(HttpResumeAfterReset == 1 && Netinit==1 && gpingflag==0 && AtSet_Flag==0 && uartQueue.uart4Gque.count==0)
+		{
+			HttpResumeAfterReset=0;
+			HttpNeedRelink=1;
+		}
 
-					
+		if(HTTPNetstatus == 0)
+		{
+			// 有重连请求：清请求、置重连中，然后发送HTTP连接AT指令
+			if(HttpNeedRelink == 1)
+			{
+				HttpNeedRelink=0;
+
+				if(Uptry>3)
+				{
+					Uptry=0;
+					HttpRelinking=0;
+					gMqttCo.MQTT_Publish(TopCheck,"{\"id\":\"1\",\"version\":\"1.0\",\"params\":{\"YDT:process\":103},\"sys\":{\"ack\":1}}");
 					FlFound=0;
 					flashunlockflag=0;
-					fmc_lock();//上锁flash
+					fmc_lock();
 					AtSet_Flag=0;
-					
+					ResetCount=-1;
 					uartHttpRx.Posread=uartHttpRx.Poswrite;
 					uartHttpRx.Length=0;
 					return ;
 				}
-				
-				
+
+				// 标记正在等待HTTP连接成功，避免重复发起连接
+				HttpRelinking=1;
 				Uptry++;
-				AtSet_Flag=0;  
-				//理论上来讲10s的超时，无数据HTTP会自动踢掉
-				sprintf((char*)HTTPCON,"AT+CIPSTART=%d,TCP,%s,%s\r\n",1,LoadIP,LoadPort);
-				sprintf(GETHTTPDATA, "GET %s HTTP/1.1\r\nHost: %s\r\nRange: bytes=%d-%d\r\n\r\n", urlload, LoadIP,startbytes,endbytes);
-				if(find_substring_cyclic(uartHttpRx.HTTPRxbuf,uartHttpRx.Posread, "1, CLOSED",uartHttpRx.Length)!=NULL)
-				{
-					gNetCo.Net_SET(HTTPCON,strlen((char*)HTTPCON),3);
-				}
-				gNetCo.Net_SET((u8*)GETHTTPDATA,strlen(GETHTTPDATA),12,1);
+				retry=MAX_RETRY;
+				AtSet_Flag=0;
+				ResetCount=-1;
+				uartHttpRx.Posread=uartHttpRx.Poswrite;
+				uartHttpRx.Length=0;
+				gMqttCo.AIR780E_EstablishTCPConnection(1, LoadIP, parse_port_u16(LoadPort));
+			}
+			return ;
+		}
+
+		// HTTP连接已恢复：补发从当前断点开始的GET请求
+		if(HttpRelinking == 1)
+		{
+			HttpRelinking=0;
+			AtSet_Flag=0;
+			ResetCount=-1;
+			sprintf(GETHTTPDATA, "GET %s HTTP/1.1\r\nHost: %s\r\nRange: bytes=%d-%d\r\n\r\n", urlload, LoadIP,startbytes,endbytes);
+			gNetCo.Net_SET((u8*)GETHTTPDATA,strlen(GETHTTPDATA),12,1);
+			return ;
+		}
+
+		// 只处理HTTP数据帧(type=12)超时；type=3连接帧超时由AT_Deal重发
+		if(ResetCount==(-1) && AtSet_Flag==1 && AtType==12)
+		{
+			if(Uptry>3)
+			{
+				Uptry=0;
+				HttpNeedRelink=0;
+				HttpRelinking=0;
+				gMqttCo.MQTT_Publish(TopCheck,"{\"id\":\"1\",\"version\":\"1.0\",\"params\":{\"YDT:process\":103},\"sys\":{\"ack\":1}}");
+				FlFound=0;
+				flashunlockflag=0;
+				fmc_lock();
+				AtSet_Flag=0;
+				uartHttpRx.Posread=uartHttpRx.Poswrite;
+				uartHttpRx.Length=0;
 				return ;
-		}			 
+			}
+
+			Uptry++;
+			AtSet_Flag=0;
+			sprintf(GETHTTPDATA, "GET %s HTTP/1.1\r\nHost: %s\r\nRange: bytes=%d-%d\r\n\r\n", urlload, LoadIP,startbytes,endbytes);
+			gNetCo.Net_SET((u8*)GETHTTPDATA,strlen(GETHTTPDATA),12,1);
+			return ;
+		}
 		else if(uartHttpRx.Length>0 )
 		{
 			u16 reclentmp=0;
@@ -367,8 +439,13 @@ void HttpCo:: HttpUpDeal()
 													}
 													
 													sprintf(TopCheck, "/sys/a1xZleLqoYT/%s/thing/event/property/post",Device_Code);	//输入设备唯一码
-													sprintf(pyloadCheck, "{\"id\":\"1\",\"version\":\"1.0\",\"params\":{\"YDT:process\":%d},\"sys\":{\"ack\":1}}",upprocess);	//输入设备唯一码
-													gMqttCo.MQTT_Publish(TopCheck,pyloadCheck);
+													// 同一进度不重复上报
+													if(upprocess != LastUpProcess)
+													{
+														sprintf(pyloadCheck, "{\"id\":\"1\",\"version\":\"1.0\",\"params\":{\"YDT:process\":%d},\"sys\":{\"ack\":1}}",upprocess);	//输入设备唯一码
+														gMqttCo.MQTT_Publish(TopCheck,pyloadCheck);
+														LastUpProcess=upprocess;
+													}
 												}
 												
 												
@@ -380,12 +457,11 @@ void HttpCo:: HttpUpDeal()
 											AtSet_Flag=0;
 											Uptry++;
 											//理论上来讲10s的超时，无数据HTTP会自动踢掉
-											sprintf((char*)HTTPCON,"AT+CIPSTART=%d,TCP,%s,%s\r\n",1, LoadIP,LoadPort);
 											sprintf(GETHTTPDATA, "GET %s HTTP/1.1\r\nHost: %s\r\nRange: bytes=%d-%d\r\n\r\n", urlload, LoadIP,startbytes,endbytes);
 											
-											if(find_substring_cyclic(uartHttpRx.HTTPRxbuf,uartHttpRx.Posread, "1, CLOSED",uartHttpRx.Length)!=NULL)
+											if(find_substring_cyclic(uartHttpRx.HTTPRxbuf,uartHttpRx.Posread, CloseFlag,uartHttpRx.Length)!=NULL)
 											{
-												gNetCo.Net_SET(HTTPCON,strlen((char*)HTTPCON),3);
+												gMqttCo.AIR780E_EstablishTCPConnection(1, LoadIP, parse_port_u16(LoadPort));
 											}
 											gNetCo.Net_SET((u8*)GETHTTPDATA,strlen(GETHTTPDATA),12,1);
 											return ;
