@@ -3223,6 +3223,25 @@ uint8_t SetSnmpSetMenuActive(Display *_display)
     return 0;
 }
 
+/* ==================== 蜂鸣器设置 ====================
+   0=否(禁止告警蜂鸣) 1=是(允许告警蜂鸣)。确认即写 BUZZER_ENABLE(180) 并同步运行标志。 */
+uint8_t SetBuzzerActive(Display *_display)
+{
+    if (GetItemLine(_display, ADDR8(DISPLAY_BUFF(0))))          /* 告警蜂鸣确认 */
+    {
+        uint8_t want = (DISPLAY_BUFF(0) != 0) ? 1u : 0u;
+        parafat.setPara(BUZZER_ENABLE, (uint32_t)want, 0, 1);
+        gBuzzerEnable = want;
+        DISPLAY_ENTER_FLAG = 0;
+    }
+
+    if (!isEditStatus(_display)) {                              /* 非编辑态回显实际状态 */
+        DISPLAY_BUFF(0) = gBuzzerEnable ? 1 : 0;
+    }
+
+    return 0;
+}
+
 
 // ==================== 休眠参数设置 ====================
 uint8_t  SetSleepActive(Display *_display)

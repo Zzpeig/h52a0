@@ -59,6 +59,9 @@ uint8_t       gDryContactLevel[5] = {0};
  
 extern GPIO io_port;
 uint16_t ShowScreenDelay = SHOW_DELAY;
+
+// 蜂鸣器使能：默认允许告警蜂鸣，掉电由BUZZER_ENABLE恢复
+volatile uint8_t gBuzzerEnable = 1;
  
  
  // 交流电压默认值
@@ -344,6 +347,11 @@ void LoadAlarmParaFromFlash(void) {
         if (parafat.getPara(DRY_CONTACT_LVL0 + i, &tmpdata) == GET_PARA_OK) {
             gDryContactLevel[i] = (uint8_t)(tmpdata & 0xFF);
         }
+    }
+
+    // 11. 加载蜂鸣器使能（读不到时保持默认允许）
+    if (parafat.getPara(BUZZER_ENABLE, &tmpdata) == GET_PARA_OK) {
+        gBuzzerEnable = (tmpdata & 0xFF) ? 1 : 0;
     }
 }
 
@@ -1154,8 +1162,8 @@ extern "C" void AlarmShowLed(void)
 	// 2. 红灯控制：有报警 → 闪烁，无报警 → 常灭
 	FlashLed(RED_LED, false, hasAlarm);
 
-	// 3. 蜂鸣器：报警存在 且 报警已启用 → 响
-	bool buzzerOn = hasAlarm && gAlarmManager.alarmIsTrigger;
+	// 3. 蜂鸣器：报警存在 且 报警已启用 且 用户允许蜂鸣 → 响
+	bool buzzerOn = hasAlarm && gAlarmManager.alarmIsTrigger && (gBuzzerEnable != 0);
 	Buzzing(buzzerOn);
 
 	// 4. 屏幕显示计数递减

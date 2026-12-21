@@ -117,6 +117,14 @@ uint8_t itemParamSetMenu(Display *_display)
 ///////////////////////////////////////////////系统配置主菜单（与参数设置同级）////////////////////////////////////////////////
 // 时钟 / 权限 / 网络 / 记录 / 维护 / 升级 —— 这些子页本身仍在 isParamSettingPage()
 // 列表内，因此"进入具体设置页需管理员权限"的规则完全不变。
+// 蜂鸣器设置页下拉项：0=否(禁止告警蜂鸣) 1=是(允许告警蜂鸣)
+const uint8_t *buzzerEnableInner[] = {
+    (const uint8_t *)"否",
+    (const uint8_t *)"是",
+    NULL
+};
+void *buzzerEnableList[] = { buzzerEnableInner };
+
 uint8_t itemSysCfgMenu(Display *_display)
 {
     pSysCfgMenu = DISPLAY_ITEM_BUFF;
@@ -125,6 +133,7 @@ uint8_t itemSysCfgMenu(Display *_display)
     DISPLAY_ITEM(NULL,        (uint8_t *)"本机网络设置",  NULL,(uint8_t *)(&pNetSetMenu),            NEXT_SCREEN);
     DISPLAY_ITEM(NULL,        (uint8_t *)"SNMP设置",      NULL,(uint8_t *)(&pSnmpSetMenu),           NEXT_SCREEN);   /* SNMP：协议版本 + 账户子菜单 */
     DISPLAY_ITEM(NULL,        (uint8_t *)"4G参数设置",    NULL,(uint8_t *)(&p4GParamSetMenu),       NEXT_SCREEN);
+    DISPLAY_ITEM(NULL,        (uint8_t *)"蜂鸣器设置",    NULL,(uint8_t *)(&pBuzzerMenu),            NEXT_SCREEN);
     DISPLAY_ITEM(NULL,        (uint8_t *)"记录清除",      NULL,(uint8_t *)(&pRecordClearMenu),       NEXT_SCREEN);
     DISPLAY_ITEM(NULL,        (uint8_t *)"恢复出厂设置",  NULL,(uint8_t *)(&pRestoreDefaultMenu),    NEXT_SCREEN);
     extern volatile uint8_t g_usb_mounted;
@@ -133,6 +142,25 @@ uint8_t itemSysCfgMenu(Display *_display)
     } else {
         DISPLAY_ITEM(NULL,    (uint8_t *)"U盘操作(需U盘)", NULL, NULL, NONE_DO);
     }
+    DISPLAY_ITEM_END(NULL);
+    return 0;
+}
+
+///////////////////////////////////////////////////蜂鸣器设置子页////////////////////////////////////////////////
+// 菜单位置：系统配置 → 蜂鸣器设置。选择"是"允许告警蜂鸣，"否"禁止。
+uint8_t itemBuzzerMenu(Display *_display)
+{
+    memset(ADDR8(DISPLAY_BUFF(0)), 0, 20);
+
+    uint32_t val = 0;
+    if (parafat.getPara(BUZZER_ENABLE, &val) == GET_PARA_OK) {
+        DISPLAY_BUFF(0) = (val & 0xFF) ? 1 : 0;
+    } else {
+        DISPLAY_BUFF(0) = gBuzzerEnable ? 1 : 0;   // 未存过则用当前运行值（默认允许）
+    }
+
+    pBuzzerMenu = DISPLAY_ITEM_BUFF;
+    DISPLAY_ITEM(pBuzzerMenu, (uint8_t *)"告警蜂鸣     %l", (void *)buzzerEnableList, ADDR8(DISPLAY_BUFF(0)), MODIFI_PARA);
     DISPLAY_ITEM_END(NULL);
     return 0;
 }

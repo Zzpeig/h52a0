@@ -265,7 +265,10 @@
 //   用途：审计"是否仍为默认团体字 public/private"（2026-09-28 起不再作为开启闸门）。
 #define SNMP_COMM_CHANGED 179 // 默认 0x00000000（都未改）
 
-#define PARA_END  (SNMP_COMM_CHANGED+1) //参数最大边界(=180)
+// 蜂鸣器使能（1字节: 0=禁止告警蜂鸣 1=允许告警蜂鸣，默认1）
+#define BUZZER_ENABLE    180
+
+#define PARA_END  (BUZZER_ENABLE+1) //参数最大边界(=181)
 
 // 4 字节 IP 打包（小端序与 u8 ip[4]={a,b,c,d} 的内存布局一致，可直接 *(uint32_t*)ip 存取）
 #define IP4(a,b,c,d) ((uint32_t)(a) | ((uint32_t)(b)<<8) | ((uint32_t)(c)<<16) | ((uint32_t)(d)<<24))

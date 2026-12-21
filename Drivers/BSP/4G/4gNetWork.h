@@ -152,7 +152,7 @@ class NetCo
 		
 			u8 Net_RestFlag;	
 			char IMEINUM[15];	
-			char ICCIDNUM[21];
+			char ICCIDNUM[31];	//ICCID长度不固定(按\r\n结束)，预留30字符+结束符
 			bool Net_SET(u8 Buf[],int len,u8 type=0,u8 id=0);
 			void AT_Deal();
 			void Heartbeat_Deal();//心跳包处理
@@ -282,7 +282,8 @@ extern u8 HTTPNetstatus; // HTTP服务器连接状态：0未连接，1已连接
 extern u8 Uptry;
 extern u8 AtType; // 当前出队发送的AT帧类型，用于区分连接帧和数据帧超时
 extern u8 HttpNeedRelink; // HTTP升级断线重连请求：断线后置1，由HttpUpDeal处理
-extern u8 HttpRelinking; // HTTP升级重连中：连接指令已发出，等待连接成功后补发GET
+extern u8 HttpRelinking; // HTTP升级重连中：连接指令已发出，等待连接成功后补发GET
+
 extern u8 HttpResumeAfterReset; // 4G模块重启后恢复HTTP升级标志：1表示等待初始化完成后重连HTTP并续传
 extern u8 Netinit; // 4G模块初始化完成标志：0未初始化，1已初始化
 extern u8 LastUpProcess; // HTTP升级进度上报记录：0xFF表示尚未上报

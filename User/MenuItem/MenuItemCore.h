@@ -106,6 +106,7 @@ void    snmpCommPageLoad(void);                   /* 进入页面：明文回显
 const char *snmpCommHintText(uint8_t done, uint8_t sameErr, uint8_t failErr, uint8_t blankErr);
 extern Item *pSysCfgMenu;         // 系统配置主菜单（与"参数设置"同级）
 extern Item *pLogMenu;            // 历史记录主菜单（与"参数设置"同级）
+extern Item *pBuzzerMenu;         // 蜂鸣器设置子页（系统配置下）
 
 // 新增设置页的渲染函数（定义于 MenuItem.cpp）
 uint8_t itemNetSetMenu(Display *_display);
@@ -115,6 +116,7 @@ uint8_t itemSnmpCommMenu(Display *_display);  // SNMP v1/v2c 帐户设置页（N
 uint8_t itemSnmpSetMenu(Display *_display);   // SNMP 设置主页（协议版本 + 子菜单入口）
 uint8_t itemSysCfgMenu(Display *_display);   // 系统配置主菜单
 uint8_t itemLogMenu(Display *_display);      // 历史记录主菜单
+uint8_t itemBuzzerMenu(Display *_display);   // 蜂鸣器设置子页
 
 // SNMP 账户配置读写接口（定义于 SNMP/SnmpTask.cpp，C 链接）
 // 菜单层不直接引用 _snmp_params 结构，统一走这两个函数。

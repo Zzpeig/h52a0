@@ -244,6 +244,7 @@ uint8_t SetSnmpAcctActive(Display *_display);
 uint8_t SetSnmpPwdActive(Display *_display);      // N15：SNMP 账户密码页（12 字符输入 + 两遍确认）
 uint8_t SetSnmpCommActive(Display *_display);     // N16：SNMP v1/v2c 帐户设置页（团体字，明文单次输入）
 uint8_t SetSnmpSetMenuActive(Display *_display);  // SNMP 设置主页（协议版本切换）
+uint8_t SetBuzzerActive(Display *_display);       // 蜂鸣器设置（告警蜂鸣使能）
 
 
 #ifdef __cplusplus

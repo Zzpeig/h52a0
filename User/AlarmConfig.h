@@ -12,6 +12,9 @@
 
 extern uint16_t ShowScreenDelay;
 
+// 蜂鸣器使能开关：0=禁止告警蜂鸣，1=允许告警蜂鸣（默认1，掉电保存于BUZZER_ENABLE）
+extern volatile uint8_t gBuzzerEnable;
+
 /* 环境湿度（0.01%RH）。本工程无湿度传感器，该值为系统占位常量，
    被 AlarmConfig.cpp 的湿度上限/下限判据引用；SNMP psEnvhum 亦读此值，
    保证"告警判据"与"NMS 显示"同源（修复前 SNMP 侧硬编码 9000，与本值不一致）。 */

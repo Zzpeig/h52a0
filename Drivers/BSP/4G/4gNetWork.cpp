@@ -743,29 +743,44 @@ u16 findICCID(u8* buf, u16 pos, u16 len)
     u8 *p;
     u16 idx;
     u16 i;
-    int count = 0;
+    u16 start = 0;
+    int valid = 0;
 
     if (buf == NULL || len < 5) return 0;
 
     p = find_substring_cyclic(buf, pos, "CCID:", len);
     if (p == NULL) return 0;
 
+    // find_substring_cyclic返回的是子串末字符的下一位置(即冒号之后)，无需再跳过"CCID:"5字符
+    // 直接从p开始跳过空格等分隔符，定位ICCID首个字母/数字
     idx = (u16)(p - buf);
     for (i = 0; i < len; i++)
     {
-        if (buf[idx] >= 0x30 && buf[idx] <= 0x39)
+        u8 c = buf[idx];
+        bool isAlnum = ((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'));
+        if (isAlnum)
         {
-            count++;
-            if (count >= 19)
-            {
-                int start = (int)idx - (count - 1);
-                if (start < 0) start += USART_REC_SIZE;
-                return (u16)start;
-            }
+            start = idx;
+            break;
         }
-        else
+        idx++;
+        if (idx >= USART_REC_SIZE) idx = 0;
+    }
+    if (i >= len) return 0;   // 冒号后没找到ICCID起始
+
+    // 从ICCID起始一直收集到连续0x0D,0x0A结束，不再固定19位
+    for (; i < len; i++)
+    {
+        u8 c = buf[idx];
+        u16 nextIdx = idx + 1;
+        if (nextIdx >= USART_REC_SIZE) nextIdx = 0;
+        if (c == 0x0D && buf[nextIdx] == 0x0A)   // 连续\r\n作为结束
         {
-            count = 0;
+            return (valid > 0) ? start : 0;
+        }
+        if ((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))
+        {
+            valid++;
         }
         idx++;
         if (idx >= USART_REC_SIZE) idx = 0;
@@ -1092,10 +1107,6 @@ void NetCo:: AT_Deal()
 								TcpconnectTime=0;//连接成功，重置计时
 								ConnStatus_Common();
 							}
-							// else if(find_substring_cyclic(Uart4G_Rxbuf,posread,"ERROR",poslength)!= NULL)
-							// {
-
-							// }
 						}
 						
 					}
@@ -1167,9 +1178,14 @@ void NetCo:: AT_Deal()
 							{
 								u8 n=0;
 								memset(ICCIDNUM,0,sizeof(ICCIDNUM));
-								while(n<(sizeof(ICCIDNUM)-1) && Uart4G_Rxbuf[startpos+n]>=0x30 && Uart4G_Rxbuf[startpos+n]<=0x39)
+								// ICCID允许字母数字混合，拷贝时同样放行字母
+								while(n<(sizeof(ICCIDNUM)-1))
 								{
-									ICCIDNUM[n]=(char)Uart4G_Rxbuf[startpos+n];
+									u16 ridx = (startpos + n) % USART_REC_SIZE;  //环形缓冲回绕
+									u8 c = Uart4G_Rxbuf[ridx];
+									bool isAlnum = ((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'));
+									if(!isAlnum) break;
+									ICCIDNUM[n]=(char)c;
 									n++;
 								}
 								ICCIDNUM[n]=0;
@@ -1246,10 +1262,11 @@ bool NetCo::Net_SET(u8 Buf[],int len,u8 type,u8 id)
 
 void NetCo::NetInit()
 {
-	u8 ATCIPSP[30]="AT+CIPSPRT=2\r\n";
+	u8 ATCIPSP[30]="AT+CIPSPRT=0\r\n";
 	u8 ATCIPSTATUS[20]="AT+CIPSTATUS\r\n";
 	if(Netinit==0)
 	{
+		Set_Reset4G;
 		Queue_Init(&uartQueue);// 4G发送队列统一在初始化时清空，各复位分支无需重复调用
 		retry=MAX_RETRY;// 初始化时恢复重发次数，各复位分支无需重复设置
 		ResetCount=-1;// 初始化时清除重发计时，初始为-1表示空闲，各复位分支无需重复设置
@@ -1777,7 +1794,7 @@ void NetCo::CustomTcpLinkCtrl ()
 		return ;
 	}
 
-	if(find_substring_cyclic(uartTcpRx.TCPRxbuf,uartTcpRx.Posread, "2, CLOSED",uartTcpRx.Length)!=NULL)//断线重连机制
+	if(find_substring_cyclic(uartTcpRx.TCPRxbuf,uartTcpRx.Posread, "CLOSED",uartTcpRx.Length)!=NULL)//断线重连机制：HZ/ZY统一写入CLOSED
 	{
 		connectflag=0;
 		uartTcpRx.Posread=0;
@@ -1792,7 +1809,14 @@ void NetCo::CustomTcpLinkCtrl ()
 		TcpconnectTime+=60;
 		connectflag=1;//置位已连接
 		u8 TCPCON[50]="";
-		sprintf((char*)TCPCON,"AT+CIPSTART=%d,TCP,%d.%d.%d.%d,%d\r\n",2, tcpconfig[0],tcpconfig[1],tcpconfig[2],tcpconfig[3],tcpport);
+		if(g4GModel == MODEL_HZ)
+		{
+			sprintf((char*)TCPCON,"AT+CIPSTART=%d,TCP,%d.%d.%d.%d,%d\r\n",2, tcpconfig[0],tcpconfig[1],tcpconfig[2],tcpconfig[3],tcpport);
+		}
+		else
+		{
+			sprintf((char*)TCPCON,"AT+MIPOPEN=%d,\"TCP\",\"%d.%d.%d.%d\",%d\r\n",2, tcpconfig[0],tcpconfig[1],tcpconfig[2],tcpconfig[3],tcpport);
+		}
 		gNetCo.Net_SET(TCPCON,strlen((char*)TCPCON),3);
 		
 	}
@@ -1800,7 +1824,14 @@ void NetCo::CustomTcpLinkCtrl ()
 	if(tcpenable==0 && connectflag==0x01)
 	{
 		connectflag=0;//置位已断开
-		sprintf((char*)OVERTCP,"AT+CIPCLOSE=%d,1\r\n",2);
+		if(g4GModel == MODEL_HZ)
+		{
+			sprintf((char*)OVERTCP,"AT+CIPCLOSE=%d,1\r\n",2);
+		}
+		else
+		{
+			sprintf((char*)OVERTCP,"AT+MIPCLOSE=%d\r\n",2);
+		}
 		gNetCo.Net_SET(OVERTCP,strlen((char*)OVERTCP));	//断开TCP
 		TCPNetstatus=0;
 	}
@@ -1852,7 +1883,7 @@ void Net4GTask()
 			{
 				memset(ptrtopic,0,sizeof(ptrtopic));
 				sprintf(ptrtopic, "/sys/a1xZleLqoYT/%s/thing/event/property/post",Device_Code);
-				sprintf(DeviceInfoPayload, "{\"params\":{\"imei\":\"%.15s\",\"iccid\":\"%.20s\"}}", gNetCo.IMEINUM, gNetCo.ICCIDNUM);
+				sprintf(DeviceInfoPayload, "{\"params\":{\"imei\":\"%.15s\",\"iccid\":\"%.30s\"}}", gNetCo.IMEINUM, gNetCo.ICCIDNUM);
 				if(gMqttCo.MQTT_Publish(ptrtopic,DeviceInfoPayload) == 0)
 				{
 					gDeviceInfoReportFlag = 1;

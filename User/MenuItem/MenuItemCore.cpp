@@ -74,6 +74,7 @@ Item *pSnmpCommMenu = NULL;          // SNMP v1/v2c 帐户设置页（N16）
 Item *pSnmpSetMenu = NULL;           // SNMP 设置主页（协议版本 + 子菜单入口）
 Item *pSysCfgMenu = NULL;            // 系统配置主菜单（与"参数设置"同级）
 Item *pLogMenu = NULL;               // 历史记录主菜单（与"参数设置"同级）
+Item *pBuzzerMenu = NULL;            // 蜂鸣器设置子页（系统配置下）
 Item *pUsbUpgradeMenu = NULL;         // U盘升级子菜单
 Item *pUsbOpMenu = NULL;              // U盘操作父菜单
 Item *pUsbImportUpgradeMenu = NULL;   // U盘导入/升级子菜单
@@ -702,6 +703,7 @@ ScreenMessageStruct screenMessageArray[] =
     &pSnmpPwdMenu,                   itemSnmpPwdMenu,        SetSnmpPwdActive,     //SNMP账户密码(N15)
     &pSnmpCommMenu,                  itemSnmpCommMenu,       SetSnmpCommActive,    //SNMP v1/v2c帐户(N16)
     &pSnmpSetMenu,                   itemSnmpSetMenu,        SetSnmpSetMenuActive, //SNMP设置主页(协议版本)
+    &pBuzzerMenu,                    itemBuzzerMenu,         SetBuzzerActive,      //蜂鸣器设置(告警蜂鸣使能)
     &pUsbUpgradeMenu,                itemUsbUpgradeMenu,     UsbUpgradeActiv,     //U盘升级
     &pUsbOpMenu,                     itemUsbOpMenu,          NULL,                //U盘操作父菜单
     &pUsbImportUpgradeMenu,          itemUsbImportUpgradeMenu, NULL,              //U盘导入/升级子菜单
@@ -784,6 +786,7 @@ bool isParamSettingPage(Item **curScreen)
             curScreen == &pSnmpPwdMenu ||
             curScreen == &pSnmpCommMenu ||
             curScreen == &pSnmpSetMenu ||
+            curScreen == &pBuzzerMenu ||
 
             // 记录清除（管理员权限）
             curScreen == &pRecordClearMenu ||
