@@ -1044,10 +1044,8 @@ void NetCo:: AT_Deal()
 							{
 								HTTPNetstatus=0;
 								ConnStatus_Common();
-								
-								gMqttCo.AIR780E_EstablishTCPConnection(1, LoadIP, parse_port_u16(LoadPort));
-								
-								
+								// 交由HttpUpDeal统一计数(Uptry++)、超限判失败并停止重连，避免此处紧循环
+								HttpNeedRelink=1;
 							}
 							else if(find_substring_cyclic(Uart4G_Rxbuf,posread, "1, CONNECT OK",poslength)!= NULL)
 							{
@@ -1089,6 +1087,7 @@ void NetCo:: AT_Deal()
 						}
 						else if(g4GModel == MODEL_ZY)
 						{
+
 							if(find_substring_cyclic(Uart4G_Rxbuf,posread,"+MIPOPEN: 0,0",poslength)!= NULL)
 							{
 								MQTTNetstatus=1;
@@ -1106,6 +1105,47 @@ void NetCo:: AT_Deal()
 								TCPNetstatus=1;
 								TcpconnectTime=0;//连接成功，重置计时
 								ConnStatus_Common();
+							}
+							else if(find_substring_cyclic(Uart4G_Rxbuf,posread,"+MIPOPEN",poslength)!= NULL)  //连接失败(result非0)
+							{
+								// TCP(cid=2)失败：置位断开，60秒后由TcpconnectTime触发重连
+								if(find_substring_cyclic(Uart4G_Rxbuf,posread,"+MIPOPEN: 2,",poslength)!= NULL)
+								{
+									connectflag=0;
+									ConnStatus_Common();
+								}
+								// HTTP(cid=1)失败：交由HttpUpDeal统一计数(Uptry++)、超限判失败并停止重连，不重启
+								else if(find_substring_cyclic(Uart4G_Rxbuf,posread,"+MIPOPEN: 1,",poslength)!= NULL)
+								{
+									HTTPNetstatus=0;
+									ConnStatus_Common();
+									HttpNeedRelink=1;
+								}
+								else  // MQTT(cid=0)失败：重启4G模块
+								{
+									u8 linkFailBuf[]="MIPOPEN连接失败,重启4G模块";
+									gNetCo.Queue_Init(&uartQueue);//清空队列
+									Uart4Gtimeout=0;
+									while(UART4G.isSendComplete() == false)
+									{
+										if(Uart4Gtimeout==10) break;
+									}
+									Uart4Gtimeout=(-1);
+									UART4G.send((u8*)SETREST,strlen((char*)SETREST));//重启4G
+									Printqueue(NULL,linkFailBuf,strlen((char*)linkFailBuf));
+									if(Uptry>=1)                    // 正在升级中
+									{
+										HttpResumeAfterReset=1;     // 打标记：重启后要续传升级
+										HttpNeedRelink=0;
+										HttpRelinking=0;
+									}
+									else
+									{
+										HttpResumeAfterReset=0;     // 非升级：重启后不需要续传
+									}
+									Set_Reset4G;//硬件复位
+									Netinit=0;//重新初始化
+								}
 							}
 						}
 						
@@ -1272,6 +1312,7 @@ void NetCo::NetInit()
 		ResetCount=-1;// 初始化时清除重发计时，初始为-1表示空闲，各复位分支无需重复设置
 		gDeviceInfoReportFlag=0;// 初始化时清除设备信息上报标志，各复位分支无需重复设置
 		TCPNetstatus=0;
+		connectflag=0;// TCP连接标志统一在初始化时置断开，各复位分支无需重复设置
 		MQTTNetstatus=0;
 		HTTPNetstatus=0;
 		PinCount=0;
@@ -1824,16 +1865,20 @@ void NetCo::CustomTcpLinkCtrl ()
 	if(tcpenable==0 && connectflag==0x01)
 	{
 		connectflag=0;//置位已断开
-		if(g4GModel == MODEL_HZ)
+		if(TCPNetstatus==1)
 		{
-			sprintf((char*)OVERTCP,"AT+CIPCLOSE=%d,1\r\n",2);
+			if(g4GModel == MODEL_HZ)
+			{
+				sprintf((char*)OVERTCP,"AT+CIPCLOSE=%d,1\r\n",2);
+			}
+			else
+			{
+				sprintf((char*)OVERTCP,"AT+MIPCLOSE=%d\r\n",2);
+			}
+			gNetCo.Net_SET(OVERTCP,strlen((char*)OVERTCP));	//断开TCP
+			TCPNetstatus=0;
 		}
-		else
-		{
-			sprintf((char*)OVERTCP,"AT+MIPCLOSE=%d\r\n",2);
-		}
-		gNetCo.Net_SET(OVERTCP,strlen((char*)OVERTCP));	//断开TCP
-		TCPNetstatus=0;
+		
 	}
 }
 
