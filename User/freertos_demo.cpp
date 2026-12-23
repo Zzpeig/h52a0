@@ -1011,7 +1011,7 @@ void RS485_4G_Task(void *pvParameters)
 			 Net4GTask();
 			
 			
-			 vTaskDelay(100);
+			 vTaskDelay(50);
 		}
 }
 

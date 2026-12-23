@@ -1779,9 +1779,9 @@ void NetCo::ResetNet()
 		
 			write_to_backup_sram(FILE_LENTH,(uint32_t *)&packNum,1);//写入升级标
 
-		Set_Reset4G; //硬件复位
+		//Set_Reset4G; //硬件复位4G模块   此处复位容易造成串口发完但网络层tcp数据还未发送,INIT处有复位4G
 		
-		SoftReset(); //后续使用：升级完后可直接重启
+		SoftReset(); //重启
 		
 	}
 	
