@@ -106,7 +106,7 @@ typedef struct  PollList
 	u8 gid;
 	u8 ver;
 	u8 rtn;
-	char data[10];//设置的参数
+	char data[20];//设置的参数
 	
 }PollList;
 

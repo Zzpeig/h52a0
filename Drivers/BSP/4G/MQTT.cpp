@@ -913,7 +913,8 @@ void MqttCo:: JsonDealData(char * topic,int pos ,u8* buffer)
 			
 			HttpNeedRelink=0; // 新一轮升级开始，清除上一次遗留的HTTP重连请求
 			
-			HttpRelinking=0; // 新一轮升级开始，清除等待重连成功状态
+			HttpRelinking=0; // 新一轮升级开始，清除等待重连成功状态
+
 			LastUpProcess=0xFF; // 新一轮升级开始，清除进度上报记录
 			gMqttCo.AIR780E_EstablishTCPConnection(1, LoadIP, parse_port_u16(LoadPort));
 			
@@ -971,6 +972,22 @@ void MqttCo:: JsonDealData(char * topic,int pos ,u8* buffer)
 						pyload = parse_u8(pyload, &item->gid,buffer);
 						if (!pyload) break;
 						found |= 4;
+					}
+					else if(find_substring_cyclic(buffer,pyload-buffer, "\"data\":", 7)!=NULL && (found&0x10)==0)
+					{
+						pyload = find_substring_cyclic(buffer,pyload-buffer, "\"data\":", 7);
+						if (!pyload) break;
+						pyload = skip_whitespace(pyload);
+						if (pyload < buffer + MQTT_REC_SIZE && *pyload == '\"') pyload++;
+						uint8_t data_len = 0;
+						while (pyload < buffer + MQTT_REC_SIZE &&
+						       *pyload != '\"' && *pyload != ',' && *pyload != '}' &&
+						       data_len < (sizeof(item->data) - 1))
+						{
+							item->data[data_len++] = *pyload++;
+						}
+						item->data[data_len] = '\0';
+						found |= 0x10;
 					}
 					else if(find_substring_cyclic(buffer,pyload-buffer, "\"version\":", 10)!=NULL  && (found&8)==0)
 					{
@@ -1080,6 +1097,22 @@ void MqttCo:: JsonDealData(char * topic,int pos ,u8* buffer)
 						if (!pyload) break;
 						found |= 4;
 					}
+					else if(find_substring_cyclic(buffer,pyload-buffer, "\"data\":", 7)!=NULL && (found&0x10)==0)
+					{
+						pyload = find_substring_cyclic(buffer,pyload-buffer, "\"data\":", 7);
+						if (!pyload) break;
+						pyload = skip_whitespace(pyload);
+						if (pyload < buffer + MQTT_REC_SIZE && *pyload == '"') pyload++;
+						uint8_t data_len = 0;
+						while (pyload < buffer + MQTT_REC_SIZE &&
+						       *pyload != '"' && *pyload != ',' && *pyload != '}' &&
+						       data_len < (sizeof(item->data) - 1))
+						{
+							item->data[data_len++] = *pyload++;
+						}
+						item->data[data_len] = '\0';
+						found |= 0x10;
+					}
 					else if(find_substring_cyclic(buffer,pyload-buffer, "\"version\":", 10)!=NULL  && (found&8)==0)
 					{
 						pyload = find_substring_cyclic(buffer,pyload-buffer, "\"version\":", 10);
@@ -1088,6 +1121,7 @@ void MqttCo:: JsonDealData(char * topic,int pos ,u8* buffer)
 						found |= 8;
 						
 					}	
+					
 					else
 					{
 						pyload++;	//都找不到一直跳过直至“}”

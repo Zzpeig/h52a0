@@ -581,7 +581,10 @@ bool CYDT1363::GetCommandType(uint8_t * Type,bool Isoffset)
 			      return false;
 		 }
 	 }else if(GetInputType()==MQTT_INPUT){
-		    *Type = m_databuf[0+offset/2] ;
+	  	if( AsciitoHex(Type,&m_databuf[0+offset])==0){
+			      SetInvalidCode(6);
+			      return false;
+		 }
 	 }
 		 
 		 return true;
@@ -606,9 +609,11 @@ bool CYDT1363::GetCommandData(void * Data,bool IsData, bool Isoffset)
         }
         else if (GetInputType() == MQTT_INPUT)
         {
-            // 按 4 字节拷贝 → 最安全，不报警告
-            memcpy(&tmpdat, (uint8_t *)&m_databuf[1 + offset/2], 4);
-					
+            if (AsciitoHex32L((uint32_t *)Data, (uint8_t *)&m_databuf[2 + offset]) == 0)
+            {
+                SetInvalidCode(6);
+                return false;
+            }
         }
     }
     else
