@@ -1,0 +1,17 @@
+..\..\output\snmp_encode.o: ..\..\SNMP\src\core\snmp_encode.c
+..\..\output\snmp_encode.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+..\..\output\snmp_encode.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+..\..\output\snmp_encode.o: ..\..\SNMP\inc\./mib/mib.h
+..\..\output\snmp_encode.o: ..\..\SNMP\inc\./asn1/asn.1.h
+..\..\output\snmp_encode.o: ..\..\SNMP\inc\./core/snmp.h
+..\..\output\snmp_encode.o: ..\..\SNMP\inc\./core/snmp_types.h
+..\..\output\snmp_encode.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+..\..\output\snmp_encode.o: ..\..\SNMP\inc\./core/../crypto/md5/md5.h
+..\..\output\snmp_encode.o: ..\..\SNMP\inc\./core/../crypto/des/des.h
+..\..\output\snmp_encode.o: ..\..\SNMP\inc\./core/../crypto/aes/snmp_aes.h
+..\..\output\snmp_encode.o: ..\..\SNMP\inc\./core/../crypto/des/snmp_des.h
+..\..\output\snmp_encode.o: ..\..\SNMP\inc\./core/../crypto/sha1/snmp_sha1.h
+..\..\output\snmp_encode.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+..\..\output\snmp_encode.o: ..\..\SNMP\inc\./core/../crypto/sha1/sha256.h
+..\..\output\snmp_encode.o: ..\..\SNMP\inc\./core/../crypto/hmac/hmac_md5.h
+..\..\output\snmp_encode.o: ..\..\SNMP\inc\./core/snmp_crypto.h

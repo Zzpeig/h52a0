@@ -1,0 +1,89 @@
+<html>
+<body>
+<pre>
+<h1>礦ision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: μVision V5.14.0.0
+Copyright (C) 2015 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: zhong peigen, zpg, LIC=D0D7S-LEW1N-DYLV3-ASX7I-7SG4M-FFY9M
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Standard  Version: 5.14.0.0
+Toolchain Path:  C:\Keil_v5\ARM\ARMCC\Bin
+C Compiler:      Armcc.exe V5.05 update 1 (build 106)
+Assembler:       Armasm.exe V5.05 update 1 (build 106)
+Linker/Locator:  ArmLink.exe V5.05 update 1 (build 106)
+Library Manager: ArmAr.exe V5.05 update 1 (build 106)
+Hex Converter:   FromElf.exe V5.05 update 1 (build 106)
+CPU DLL:         SARMCM3.DLL V5.14.0.0
+Dialog DLL:      DCM.DLL V1.13.1.0
+Target DLL:      Segger\JL2CM3.dll V2.99.13.0
+Dialog DLL:      TCM.DLL V1.14.4.0
+ 
+<h2>Project:</h2>
+Z:\4G模组-H52A0\h52a0\Projects\MDK-ARM\GD32F470.uvprojx
+Project File Date:  12/15/2026
+
+<h2>Output:</h2>
+Build target 'FreeRTOS'
+compiling MenuItem.cpp...
+..\..\Drivers\./SYSTEM/uart/uart.h(81): warning:  #940-D: missing return statement at end of non-void function "UARTBase::getReceivedLength"
+      virtual uint16_t getReceivedLength(){};
+..\..\Drivers\./SYSTEM/uart/uart.h(82): warning:  #940-D: missing return statement at end of non-void function "UARTBase::getReceivedData"
+      virtual   uint16_t getReceivedData(uint8_t* buffer, uint32_t bufferSize){};
+..\..\Drivers\./SYSTEM/uart/uart.h(95): warning:  #1300-D: ~UART inherits implicit virtual
+      ~UART();
+..\..\Drivers\./BSP/BACKUP_SRAM/backupsram.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\..\Drivers\./BSP/bitmap.h(118): warning:  #1-D: last line of file ends without a newline
+  #endif // BITMAP_H
+..\..\Drivers\./BSP/alarmType.h(608): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\..\User\cydt1363.h(139): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\..\User\PowerDownManager.h(269): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\..\User\AlarmConfig.h(154): warning:  #1-D: last line of file ends without a newline
+  #endif // ALARM_CONFIG_H
+..\..\User\MenuItem\MenuItem.cpp(42): warning:  #177-D: variable "getFlag" was declared but never referenced
+    void *getFlag =NULL;
+..\..\User\MenuItem\MenuItem.cpp(372): warning:  #550-D: variable "gRuleIndexCount" was set but never used
+  static uint8_t  gRuleIndexCount = 0;
+..\..\User\MenuItem\MenuItem.cpp: 11 warnings, 0 errors
+compiling 4gNetWork.cpp...
+..\..\Drivers\./SYSTEM/uart/uart.h(81): warning:  #940-D: missing return statement at end of non-void function "UARTBase::getReceivedLength"
+      virtual uint16_t getReceivedLength(){};
+..\..\Drivers\./SYSTEM/uart/uart.h(82): warning:  #940-D: missing return statement at end of non-void function "UARTBase::getReceivedData"
+      virtual   uint16_t getReceivedData(uint8_t* buffer, uint32_t bufferSize){};
+..\..\Drivers\./SYSTEM/uart/uart.h(95): warning:  #1300-D: ~UART inherits implicit virtual
+      ~UART();
+..\..\Drivers\./BSP/BACKUP_SRAM/backupsram.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\..\Drivers\./BSP/bitmap.h(118): warning:  #1-D: last line of file ends without a newline
+  #endif // BITMAP_H
+..\..\Drivers\./BSP/alarmType.h(608): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\..\User\cydt1363.h(139): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\..\Drivers\BSP\4G\4gNetWork.cpp(698): warning:  #186-D: pointless comparison of unsigned integer with zero
+      if (buf == NULL || pos < 0 || len < 0) {
+..\..\Drivers\BSP\4G\4gNetWork.cpp(698): warning:  #186-D: pointless comparison of unsigned integer with zero
+      if (buf == NULL || pos < 0 || len < 0) {
+..\..\Drivers\BSP\4G\4gNetWork.cpp(699): warning:  #68-D: integer conversion resulted in a change of sign
+          return -1;
+..\..\Drivers\BSP\4G\4gNetWork.cpp(844): warning:  #177-D: variable "configbuf" was declared but never referenced
+                u8 configbuf[]="配置成功";
+..\..\Drivers\BSP\4G\4gNetWork.cpp: 11 warnings, 0 errors
+linking...
+Program Size: Code=240864 RO-data=17984 RW-data=13836 ZI-data=248692  
+After Build - User command #1: C:\Keil_v5\\ARM\ARMCC\bin\fromelf.exe --bin --output=Bin\GD32F470.bin ..\..\Output\GD32F470.axf
+"..\..\Output\GD32F470.axf" - 0 Error(s), 22 Warning(s).
+
+<h2>Collection of Component include folders:</h2>
+  Z:\4G模组-H52A0\h52a0\Projects\MDK-ARM\RTE
+  C:\Users\zhong.pei.gen\AppData\Local\Arm\Packs\GigaDevice\GD32F4xx_DFP\3.0.0
+
+<h2>Collection of Component Files used:</h2>
+</pre>
+</body>
+</html>
