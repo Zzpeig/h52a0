@@ -872,6 +872,7 @@ void MqttCo:: JsonDealData(char * topic,int pos ,u8* buffer)
 				u16 lentmp=0;
 				lentmp=pyload-buffer;
 				pyload=find_substring_cyclic(buffer,lentmp, "/public/",uartMqttRx.Length);
+				memset(urlload, 0, sizeof(urlload)); // 每次升级先清零，避免短路径残留上一次的路径尾巴
 				urlload[0]='/';
 				urlload[1]='p';
 				urlload[2]='u';
@@ -892,7 +893,7 @@ void MqttCo:: JsonDealData(char * topic,int pos ,u8* buffer)
 				}
 				
 				
-				//urlload[i] = '\0'; // 添加字符串结束符
+				urlload[i] = '\0'; // 添加字符串结束符
 				startbytes=0;
 				endbytes=1023;
 				/***************************************************/

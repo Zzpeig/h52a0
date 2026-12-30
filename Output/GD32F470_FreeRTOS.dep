@@ -254,7 +254,7 @@ I (..\..\Drivers\./SYSTEM/can/can.h)(0x6AC98238)
 I (..\..\User\FunCallBacK.h)(0x6AC98238)
 I (..\..\Drivers\./SYSTEM/uart/uart.h)(0x6AC98238)
 I (..\..\User\allpara.h)(0x6B238D36)
-I (..\..\Drivers\./BSP/4G/4gNetWork.h)(0x6B2A3D71)
+I (..\..\Drivers\./BSP/4G/4gNetWork.h)(0x6B337A7F)
 I (..\..\Drivers\./SYSTEM/delay/delay.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/NET/Types.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/BACKUP_SRAM/backupsram.h)(0x6AC98238)
@@ -414,7 +414,7 @@ I (..\..\Drivers\./SYSTEM/uart/uart.h)(0x6AC98238)
 I (..\..\User\allpara.h)(0x6B238D36)
 I (..\..\Middlewares\FreeRTOS\include\event_groups.h)(0x6AC98238)
 I (..\..\Middlewares\FreeRTOS\include\timers.h)(0x6AC98238)
-I (..\..\Drivers\./BSP/4G/4gNetWork.h)(0x6B2A3D71)
+I (..\..\Drivers\./BSP/4G/4gNetWork.h)(0x6B337A7F)
 I (..\..\Drivers\./SYSTEM/delay/delay.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/NET/Types.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/BACKUP_SRAM/backupsram.h)(0x6AC98238)
@@ -550,7 +550,7 @@ I (C:\Keil_v5\ARM\ARMCC\include\cstring)(0x5475F300)
 I (C:\Keil_v5\ARM\ARMCC\include\rw\_traits.h)(0x4EB1AAE4)
 I (C:\Keil_v5\ARM\ARMCC\include\cstdio)(0x5475F300)
 I (C:\Keil_v5\ARM\ARMCC\include\rw\_error.h)(0x4EB1AAE6)
-I (..\..\Drivers\./BSP/4G/4gNetWork.h)(0x6B2A3D71)
+I (..\..\Drivers\./BSP/4G/4gNetWork.h)(0x6B337A7F)
 I (..\..\Drivers\./BSP/BACKUP_SRAM/backupsram.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/ParaLog/ParaLog.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/RunMon/RunMon.h)(0x6AC98238)
@@ -647,7 +647,7 @@ I (..\..\User\MenuItem\MenuItem.h)(0x6AC98238)
 I (..\..\Drivers\CMSIS\../BSP/KEY/key.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/CANRULELN/canruleln.h)(0x6AC98238)
 I (..\..\Drivers\./SYSTEM/can/can.h)(0x6AC98238)
-I (..\..\Drivers\./BSP/4G/4gNetWork.h)(0x6B2A3D71)
+I (..\..\Drivers\./BSP/4G/4gNetWork.h)(0x6B337A7F)
 I (..\..\Drivers\./SYSTEM/uart/uart.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/BACKUP_SRAM/backupsram.h)(0x6AC98238)
 I (..\..\User\InitAllFunAndPara.h)(0x6AC98238)
@@ -1174,7 +1174,7 @@ I (..\..\Drivers\./BSP/CANRULELN/canruleln.h)(0x6AC98238)
 I (..\..\Drivers\./SYSTEM/can/can.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/LED/led.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/KEY/key.h)(0x6AC98238)
-I (..\..\Drivers\./BSP/4G/4gNetWork.h)(0x6B2A3D71)
+I (..\..\Drivers\./BSP/4G/4gNetWork.h)(0x6B337A7F)
 I (..\..\Drivers\./BSP/BACKUP_SRAM/backupsram.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/NET/network.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/NET/w5500.h)(0x6AC98238)
@@ -1906,7 +1906,7 @@ I (C:\Keil_v5\ARM\ARMCC\include\cstring)(0x5475F300)
 I (C:\Keil_v5\ARM\ARMCC\include\rw\_traits.h)(0x4EB1AAE4)
 I (C:\Keil_v5\ARM\ARMCC\include\cstdio)(0x5475F300)
 I (C:\Keil_v5\ARM\ARMCC\include\rw\_error.h)(0x4EB1AAE6)
-I (..\..\Drivers\./BSP/4G/4gNetWork.h)(0x6B2A3D71)
+I (..\..\Drivers\./BSP/4G/4gNetWork.h)(0x6B337A7F)
 I (..\..\Drivers\./SYSTEM/uart/uart.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/NET/Types.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/BACKUP_SRAM/backupsram.h)(0x6AC98238)
@@ -4316,8 +4316,8 @@ I (..\..\Drivers\GD32F4xx_standard_peripheral\Include\gd32f4xx_exmc.h)(0x6AC9823
 I (..\..\Drivers\GD32F4xx_standard_peripheral\Include\gd32f4xx_ipa.h)(0x6AC98238)
 I (..\..\Drivers\GD32F4xx_standard_peripheral\Include\gd32f4xx_tli.h)(0x6AC98238)
 I (C:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5475F300)
-F (..\..\Drivers\BSP\4G\4gNetWork.cpp)(0x6B2B6F1A)(--cpp -c --cpu Cortex-M4.fp -g -O1 --apcs=interwork --split_sections -I..\..\Drivers\CMSIS -I..\..\Drivers\CMSIS\GD\GD32F4xx\Include -I..\..\Drivers\GD32F4xx_standard_peripheral\Include -I..\..\Drivers -I..\..\User -I..\..\Middlewares\MALLOC -I..\..\Middlewares\FreeRTOS\include -I..\..\Middlewares\FreeRTOS\portable\RVDS\ARM_CM4F -I..\..\SNMP\inc -I..\..\Drivers\BSP\NET -I..\..\SNMP -I..\..\Drivers\GD32F4xx_usb_library\driver\Include -I..\..\Drivers\GD32F4xx_usb_library\host\core\Include -I..\..\Drivers\GD32F4xx_usb_library\host\class\msc\Include -I..\..\Drivers\GD32F4xx_usb_library\ustd\common -I..\..\Drivers\GD32F4xx_usb_library\ustd\class\msc -I..\..\Drivers\fat_fs\inc -I..\..\Drivers\SYSTEM\RTC --no_exceptions-I Z:\4G模组-H52A0\h52a0\Projects\MDK-ARM\RTE-I C:\Users\zhong.pei.gen\AppData\Local\Arm\Packs\GigaDevice\GD32F4xx_DFP\3.0.0-I C:\Keil_v5\ARM\CMSIS\Include-I C:\Users\zhong.pei.gen\AppData\Local\Arm\Packs\GigaDevice\GD32F4xx_DFP\3.0.0\Device\F4XX\Include-D__UVISION_VERSION="514" -DGD32F470 -DGD32F470 -D__STDC_LIMIT_MACROS -DUSE_USB_FS-o ..\..\output\4gnetwork.o --omf_browse ..\..\output\4gnetwork.crf --depend ..\..\output\4gnetwork.d)
-I (..\..\Drivers\./BSP/4G/4gNetWork.h)(0x6B2A3D71)
+F (..\..\Drivers\BSP\4G\4gNetWork.cpp)(0x6B345A2C)(--cpp -c --cpu Cortex-M4.fp -g -O1 --apcs=interwork --split_sections -I..\..\Drivers\CMSIS -I..\..\Drivers\CMSIS\GD\GD32F4xx\Include -I..\..\Drivers\GD32F4xx_standard_peripheral\Include -I..\..\Drivers -I..\..\User -I..\..\Middlewares\MALLOC -I..\..\Middlewares\FreeRTOS\include -I..\..\Middlewares\FreeRTOS\portable\RVDS\ARM_CM4F -I..\..\SNMP\inc -I..\..\Drivers\BSP\NET -I..\..\SNMP -I..\..\Drivers\GD32F4xx_usb_library\driver\Include -I..\..\Drivers\GD32F4xx_usb_library\host\core\Include -I..\..\Drivers\GD32F4xx_usb_library\host\class\msc\Include -I..\..\Drivers\GD32F4xx_usb_library\ustd\common -I..\..\Drivers\GD32F4xx_usb_library\ustd\class\msc -I..\..\Drivers\fat_fs\inc -I..\..\Drivers\SYSTEM\RTC --no_exceptions-I Z:\4G模组-H52A0\h52a0\Projects\MDK-ARM\RTE-I C:\Users\zhong.pei.gen\AppData\Local\Arm\Packs\GigaDevice\GD32F4xx_DFP\3.0.0-I C:\Keil_v5\ARM\CMSIS\Include-I C:\Users\zhong.pei.gen\AppData\Local\Arm\Packs\GigaDevice\GD32F4xx_DFP\3.0.0\Device\F4XX\Include-D__UVISION_VERSION="514" -DGD32F470 -DGD32F470 -D__STDC_LIMIT_MACROS -DUSE_USB_FS-o ..\..\output\4gnetwork.o --omf_browse ..\..\output\4gnetwork.crf --depend ..\..\output\4gnetwork.d)
+I (..\..\Drivers\./BSP/4G/4gNetWork.h)(0x6B337A7F)
 I (..\..\Drivers\./SYSTEM/sys/sys.h)(0x6AC98238)
 I (..\..\Drivers\CMSIS\GD\GD32F4xx\Include\gd32f4xx.h)(0x65825845)
 I (..\..\Drivers\CMSIS\core_cm4.h)(0x64E316F5)
@@ -4390,8 +4390,8 @@ I (..\..\Middlewares\FreeRTOS\include\event_groups.h)(0x6AC98238)
 I (..\..\Middlewares\FreeRTOS\include\timers.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/UPGRADE_CODE/UpgradeCode.h)(0x6AC98238)
 I (..\..\User\cydt1363.h)(0x6AC98238)
-F (..\..\Drivers\BSP\4G\MQTT.cpp)(0x6B2B2062)(--cpp -c --cpu Cortex-M4.fp -g -O1 --apcs=interwork --split_sections -I..\..\Drivers\CMSIS -I..\..\Drivers\CMSIS\GD\GD32F4xx\Include -I..\..\Drivers\GD32F4xx_standard_peripheral\Include -I..\..\Drivers -I..\..\User -I..\..\Middlewares\MALLOC -I..\..\Middlewares\FreeRTOS\include -I..\..\Middlewares\FreeRTOS\portable\RVDS\ARM_CM4F -I..\..\SNMP\inc -I..\..\Drivers\BSP\NET -I..\..\SNMP -I..\..\Drivers\GD32F4xx_usb_library\driver\Include -I..\..\Drivers\GD32F4xx_usb_library\host\core\Include -I..\..\Drivers\GD32F4xx_usb_library\host\class\msc\Include -I..\..\Drivers\GD32F4xx_usb_library\ustd\common -I..\..\Drivers\GD32F4xx_usb_library\ustd\class\msc -I..\..\Drivers\fat_fs\inc -I..\..\Drivers\SYSTEM\RTC --no_exceptions-I Z:\4G模组-H52A0\h52a0\Projects\MDK-ARM\RTE-I C:\Users\zhong.pei.gen\AppData\Local\Arm\Packs\GigaDevice\GD32F4xx_DFP\3.0.0-I C:\Keil_v5\ARM\CMSIS\Include-I C:\Users\zhong.pei.gen\AppData\Local\Arm\Packs\GigaDevice\GD32F4xx_DFP\3.0.0\Device\F4XX\Include-D__UVISION_VERSION="514" -DGD32F470 -DGD32F470 -D__STDC_LIMIT_MACROS -DUSE_USB_FS-o ..\..\output\mqtt.o --omf_browse ..\..\output\mqtt.crf --depend ..\..\output\mqtt.d)
-I (..\..\Drivers\BSP\4G\4GNetWork.h)(0x6B2A3D71)
+F (..\..\Drivers\BSP\4G\MQTT.cpp)(0x6B345EF1)(--cpp -c --cpu Cortex-M4.fp -g -O1 --apcs=interwork --split_sections -I..\..\Drivers\CMSIS -I..\..\Drivers\CMSIS\GD\GD32F4xx\Include -I..\..\Drivers\GD32F4xx_standard_peripheral\Include -I..\..\Drivers -I..\..\User -I..\..\Middlewares\MALLOC -I..\..\Middlewares\FreeRTOS\include -I..\..\Middlewares\FreeRTOS\portable\RVDS\ARM_CM4F -I..\..\SNMP\inc -I..\..\Drivers\BSP\NET -I..\..\SNMP -I..\..\Drivers\GD32F4xx_usb_library\driver\Include -I..\..\Drivers\GD32F4xx_usb_library\host\core\Include -I..\..\Drivers\GD32F4xx_usb_library\host\class\msc\Include -I..\..\Drivers\GD32F4xx_usb_library\ustd\common -I..\..\Drivers\GD32F4xx_usb_library\ustd\class\msc -I..\..\Drivers\fat_fs\inc -I..\..\Drivers\SYSTEM\RTC --no_exceptions-I Z:\4G模组-H52A0\h52a0\Projects\MDK-ARM\RTE-I C:\Users\zhong.pei.gen\AppData\Local\Arm\Packs\GigaDevice\GD32F4xx_DFP\3.0.0-I C:\Keil_v5\ARM\CMSIS\Include-I C:\Users\zhong.pei.gen\AppData\Local\Arm\Packs\GigaDevice\GD32F4xx_DFP\3.0.0\Device\F4XX\Include-D__UVISION_VERSION="514" -DGD32F470 -DGD32F470 -D__STDC_LIMIT_MACROS -DUSE_USB_FS-o ..\..\output\mqtt.o --omf_browse ..\..\output\mqtt.crf --depend ..\..\output\mqtt.d)
+I (..\..\Drivers\BSP\4G\4GNetWork.h)(0x6B337A7F)
 I (..\..\Drivers\./SYSTEM/sys/sys.h)(0x6AC98238)
 I (..\..\Drivers\CMSIS\GD\GD32F4xx\Include\gd32f4xx.h)(0x65825845)
 I (..\..\Drivers\CMSIS\core_cm4.h)(0x64E316F5)
@@ -4464,8 +4464,8 @@ I (..\..\Middlewares\FreeRTOS\include\event_groups.h)(0x6AC98238)
 I (..\..\Middlewares\FreeRTOS\include\timers.h)(0x6AC98238)
 I (..\..\Drivers\./BSP/UPGRADE_CODE/UpgradeCode.h)(0x6AC98238)
 I (..\..\User\cydt1363.h)(0x6AC98238)
-F (..\..\Drivers\BSP\4G\HttpUpdate.cpp)(0x6B235118)(--cpp -c --cpu Cortex-M4.fp -g -O1 --apcs=interwork --split_sections -I..\..\Drivers\CMSIS -I..\..\Drivers\CMSIS\GD\GD32F4xx\Include -I..\..\Drivers\GD32F4xx_standard_peripheral\Include -I..\..\Drivers -I..\..\User -I..\..\Middlewares\MALLOC -I..\..\Middlewares\FreeRTOS\include -I..\..\Middlewares\FreeRTOS\portable\RVDS\ARM_CM4F -I..\..\SNMP\inc -I..\..\Drivers\BSP\NET -I..\..\SNMP -I..\..\Drivers\GD32F4xx_usb_library\driver\Include -I..\..\Drivers\GD32F4xx_usb_library\host\core\Include -I..\..\Drivers\GD32F4xx_usb_library\host\class\msc\Include -I..\..\Drivers\GD32F4xx_usb_library\ustd\common -I..\..\Drivers\GD32F4xx_usb_library\ustd\class\msc -I..\..\Drivers\fat_fs\inc -I..\..\Drivers\SYSTEM\RTC --no_exceptions-I Z:\4G模组-H52A0\h52a0\Projects\MDK-ARM\RTE-I C:\Users\zhong.pei.gen\AppData\Local\Arm\Packs\GigaDevice\GD32F4xx_DFP\3.0.0-I C:\Keil_v5\ARM\CMSIS\Include-I C:\Users\zhong.pei.gen\AppData\Local\Arm\Packs\GigaDevice\GD32F4xx_DFP\3.0.0\Device\F4XX\Include-D__UVISION_VERSION="514" -DGD32F470 -DGD32F470 -D__STDC_LIMIT_MACROS -DUSE_USB_FS-o ..\..\output\httpupdate.o --omf_browse ..\..\output\httpupdate.crf --depend ..\..\output\httpupdate.d)
-I (..\..\Drivers\BSP\4G\4gNetWork.h)(0x6B2A3D71)
+F (..\..\Drivers\BSP\4G\HttpUpdate.cpp)(0x6B337A7B)(--cpp -c --cpu Cortex-M4.fp -g -O1 --apcs=interwork --split_sections -I..\..\Drivers\CMSIS -I..\..\Drivers\CMSIS\GD\GD32F4xx\Include -I..\..\Drivers\GD32F4xx_standard_peripheral\Include -I..\..\Drivers -I..\..\User -I..\..\Middlewares\MALLOC -I..\..\Middlewares\FreeRTOS\include -I..\..\Middlewares\FreeRTOS\portable\RVDS\ARM_CM4F -I..\..\SNMP\inc -I..\..\Drivers\BSP\NET -I..\..\SNMP -I..\..\Drivers\GD32F4xx_usb_library\driver\Include -I..\..\Drivers\GD32F4xx_usb_library\host\core\Include -I..\..\Drivers\GD32F4xx_usb_library\host\class\msc\Include -I..\..\Drivers\GD32F4xx_usb_library\ustd\common -I..\..\Drivers\GD32F4xx_usb_library\ustd\class\msc -I..\..\Drivers\fat_fs\inc -I..\..\Drivers\SYSTEM\RTC --no_exceptions-I Z:\4G模组-H52A0\h52a0\Projects\MDK-ARM\RTE-I C:\Users\zhong.pei.gen\AppData\Local\Arm\Packs\GigaDevice\GD32F4xx_DFP\3.0.0-I C:\Keil_v5\ARM\CMSIS\Include-I C:\Users\zhong.pei.gen\AppData\Local\Arm\Packs\GigaDevice\GD32F4xx_DFP\3.0.0\Device\F4XX\Include-D__UVISION_VERSION="514" -DGD32F470 -DGD32F470 -D__STDC_LIMIT_MACROS -DUSE_USB_FS-o ..\..\output\httpupdate.o --omf_browse ..\..\output\httpupdate.crf --depend ..\..\output\httpupdate.d)
+I (..\..\Drivers\BSP\4G\4gNetWork.h)(0x6B337A7F)
 I (..\..\Drivers\./SYSTEM/sys/sys.h)(0x6AC98238)
 I (..\..\Drivers\CMSIS\GD\GD32F4xx\Include\gd32f4xx.h)(0x65825845)
 I (..\..\Drivers\CMSIS\core_cm4.h)(0x64E316F5)

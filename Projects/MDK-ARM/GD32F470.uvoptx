@@ -257,6 +257,16 @@
           <WinNumber>1</WinNumber>
           <ItemText>uartTcpRx,0x0A</ItemText>
         </Ww>
+        <Ww>
+          <count>22</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>urlload</ItemText>
+        </Ww>
+        <Ww>
+          <count>23</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>GETHTTPDATA</ItemText>
+        </Ww>
       </WatchWindow1>
       <WatchWindow2>
         <Ww>

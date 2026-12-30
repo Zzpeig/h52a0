@@ -48,7 +48,7 @@
 
 #define USART_REC_SIZE				(6*1024)		 /* 定义最大接收字节数 6K */   
 #define MQTT_REC_SIZE				(6*1024)
-#define HTTP_REC_SIZE				(2*1024)		//设置升级HTTP数据一帧2k
+#define HTTP_REC_SIZE				(2*1024)		//HTTP数据最大接收一帧2k
 #define TCP_REC_SIZE				(100)
 
 #define MAX_POLL_ITEMS 50

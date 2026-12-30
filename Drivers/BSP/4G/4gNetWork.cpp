@@ -108,6 +108,7 @@ UartQueue uartQueue;
 u32 startbytes=0;
 u32 endbytes=1023;
 u8 Uptry=0;
+static volatile u16 s_upIdleCnt=300; // 升级中type=12发送看门狗(秒)：连续5分钟无type=12发出则判升级失败
 u8 HttpNeedRelink=0; // HTTP升级断线重连请求：0不需要重连，1需要重连
 u8 HttpRelinking=0; // HTTP升级重连过程：0空闲，1已发出连接指令并等待连接成功
 
@@ -421,6 +422,7 @@ void process_uart4G_queue(Uart4GQueue *queue)
 		if(AtSet_Flag==0)
 		{
 			AtType=queue->elem[queue->head].type;
+			if(AtType==12) s_upIdleCnt=300; // 有type=12的HTTP数据发出，重置5分钟倒计时
 			if(AtType==11)
 			{
 				s_atSendLen = queue->elem[queue->head].len;
@@ -1114,10 +1116,11 @@ void NetCo:: AT_Deal()
 									connectflag=0;
 									ConnStatus_Common();
 								}
-								// HTTP(cid=1)失败：交由HttpUpDeal统一计数(Uptry++)、超限判失败并停止重连，不重启
+								// HTTP(cid=1)失败：丢弃该连接残留的MIPSEND/GET帧，交由HttpUpDeal统一计数(Uptry++)、超限判失败并停止重连，不重启
 								else if(find_substring_cyclic(Uart4G_Rxbuf,posread,"+MIPOPEN: 1,",poslength)!= NULL)
 								{
 									HTTPNetstatus=0;
+									memset(&uartQueue.uart4Gque, 0, sizeof(uartQueue.uart4Gque));
 									ConnStatus_Common();
 									HttpNeedRelink=1;
 								}
@@ -1147,11 +1150,38 @@ void NetCo:: AT_Deal()
 									Netinit=0;//重新初始化
 								}
 							}
+							else if(find_substring_cyclic(Uart4G_Rxbuf,posread,"+CME ERROR:",poslength)!= NULL)  //连接失败(result非0)
+							{
+								// 此处按升级中的HTTP(cid=1)连接失败处理，清残留队列并触发统一重连
+								if(Uptry>=1 )
+								{
+									HTTPNetstatus=0;
+									memset(&uartQueue.uart4Gque, 0, sizeof(uartQueue.uart4Gque));
+									ConnStatus_Common();
+									HttpNeedRelink=1;
+								}
+								else
+								{
+									// 非升级场景按连接状态区分：MQTT未连接立即重发；TCP未连接置断开，交由60s周期重连
+									if(MQTTNetstatus==0)
+									{
+										ResetCount=-1; // MQTT未连接，重发当前失败的AT连接指令
+									}
+									else if(tcpenable==1 && TCPNetstatus==0)
+									{
+										TCPNetstatus=0;
+										connectflag=0; // TCP未连接，交给CustomTcpLinkCtrl按60s计时重连
+										ConnStatus_Common(); // 清错误响应与AT状态，防止超时机制再次触发重发
+									}
+									else
+									{
+										ConnStatus_Common();
+									}
+								}
+							}
 						}
 						
 					}
-					
-					
 					else if(AtType==4)
 					{
 						if(find_substring_cyclic(Uart4G_Rxbuf,posread,"STATE: IP INITIAL",poslength)!= NULL)
@@ -1306,7 +1336,7 @@ void NetCo::NetInit()
 	u8 ATCIPSTATUS[20]="AT+CIPSTATUS\r\n";
 	if(Netinit==0)
 	{
-		Set_Reset4G;
+		
 		Queue_Init(&uartQueue);// 4G发送队列统一在初始化时清空，各复位分支无需重复调用
 		retry=MAX_RETRY;// 初始化时恢复重发次数，各复位分支无需重复设置
 		ResetCount=-1;// 初始化时清除重发计时，初始为-1表示空闲，各复位分支无需重复设置
@@ -1326,7 +1356,11 @@ void NetCo::NetInit()
 		rcu_periph_clock_enable(RCU_GPIOD);
 		gpio_mode_set(Reset4G_PORT, GPIO_MODE_OUTPUT, GPIO_PUPD_NONE, Reset4G_PIN);
 		gpio_output_options_set(Reset4G_PORT, GPIO_OTYPE_PP, GPIO_OSPEED_50MHZ, Reset4G_PIN);
-		Clr_Reset4G;   // 默认输出低电平，高电平是断电
+		Clr_Reset4G;      // 先明确低电平（通电）
+		Set_Reset4G;      // 拉高断电/复位
+		vTaskDelay(pdMS_TO_TICKS(500));   // 保持足够脉宽，具体按 ML307C 硬件复位/掉电要求
+		Clr_Reset4G;      // 拉低恢复
+		vTaskDelay(pdMS_TO_TICKS(5000));  // 等模块开机到 AT 就绪，再发指令
 
 		gMqttCo.gPollPara.Poll_interval = 600;
 		int count = sizeof(poll_table) / sizeof(poll_table[0]);
@@ -1780,7 +1814,8 @@ void NetCo::ResetNet()
 			write_to_backup_sram(FILE_LENTH,(uint32_t *)&packNum,1);//写入升级标
 
 		//Set_Reset4G; //硬件复位4G模块   此处复位容易造成串口发完但网络层tcp数据还未发送,INIT处有复位4G
-		
+
+		vTaskDelay(pdMS_TO_TICKS(2000)); // 等待进度100的QoS0报文由4G模块真正发到服务器后再重启
 		SoftReset(); //重启
 		
 	}
@@ -2041,6 +2076,25 @@ extern "C" void ReSetCnt4G(void)
 		{
 			TcpconnectTime--;
 		}
+
+		// 升级中连续5分钟未发出type=12数据，认为升级失败并清零Uptry
+		if(Uptry>=1)
+		{
+			if(s_upIdleCnt>0)
+			{
+				s_upIdleCnt--;
+			}
+			else
+			{
+				Uptry=0;
+				s_upIdleCnt=300;
+			}
+		}
+		else
+		{
+			s_upIdleCnt=300;
+		}
+		
 }
 
 

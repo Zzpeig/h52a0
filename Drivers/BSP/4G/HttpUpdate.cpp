@@ -277,6 +277,10 @@ void HttpCo:: HttpUpDeal()
 				}
 
 				// 标记正在等待HTTP连接成功，避免重复发起连接
+				// 重新发起TCP连接前清空4G发送队列，丢弃该连接残留的旧MIPOPEN/MIPSEND/GET帧，
+				// 否则新连接指令会排在旧数据帧之后，未建链先发MIPSEND触发+CME ERROR: 552
+				memset(&uartQueue.uart4Gque, 0, sizeof(uartQueue.uart4Gque));
+
 				HttpRelinking=1;
 				Uptry++;
 				retry=MAX_RETRY;

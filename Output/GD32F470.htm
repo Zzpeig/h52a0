@@ -3,7 +3,7 @@
 <title>Static Call Graph - [..\..\Output\GD32F470.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image ..\..\Output\GD32F470.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5050106: Last Updated: Wed Dec 23 14:52:23 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5050106: Last Updated: Wed Dec 30 09:32:54 2026
 <BR><P>
 <H3>Maximum Stack Usage =       1792 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -1766,12 +1766,12 @@ Global Symbols
 <P><STRONG><a name="[250]"></a>_printf_fp_dec_real</STRONG> (Thumb, 620 bytes, Stack size 104 bytes, _printf_fp_dec.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 320<LI>Call Chain = _printf_fp_dec_real &rArr; _fp_digits &rArr; _btod_etento &rArr; _btod_emul &rArr; _e2e
 </UL>
-<BR>[Calls]<UL><LI><a href="#[24a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_fp_digits
-<LI><a href="#[22d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_post_padding
+<BR>[Calls]<UL><LI><a href="#[22d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_post_padding
 <LI><a href="#[22c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_pre_padding
 <LI><a href="#[251]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_fpclassify
 <LI><a href="#[252]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_fp_infnan
 <LI><a href="#[211]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__rt_locale
+<LI><a href="#[24a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_fp_digits
 </UL>
 <BR>[Called By]<UL><LI><a href="#[1fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_fp_dec
 </UL>
@@ -2076,8 +2076,8 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[269]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_e2e
 <LI><a href="#[268]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__btod_div_common
 </UL>
-<BR>[Called By]<UL><LI><a href="#[24a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_fp_digits
-<LI><a href="#[24b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_btod_etento
+<BR>[Called By]<UL><LI><a href="#[24b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_btod_etento
+<LI><a href="#[24a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_fp_digits
 </UL>
 
 <P><STRONG><a name="[24e]"></a>_btod_emul</STRONG> (Thumb, 40 bytes, Stack size 24 bytes, btod.o(CL$$btod_emul))
@@ -2086,8 +2086,8 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[26a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__btod_mult_common
 <LI><a href="#[269]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_e2e
 </UL>
-<BR>[Called By]<UL><LI><a href="#[24a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_fp_digits
-<LI><a href="#[24b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_btod_etento
+<BR>[Called By]<UL><LI><a href="#[24b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_btod_etento
+<LI><a href="#[24a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_fp_digits
 </UL>
 
 <P><STRONG><a name="[26a]"></a>__btod_mult_common</STRONG> (Thumb, 580 bytes, Stack size 16 bytes, btod.o(CL$$btod_mult_common))
@@ -2777,7 +2777,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_gd32f450_470.o(RESET)
 </UL>
-<P><STRONG><a name="[34e]"></a>ReSetCnt4G</STRONG> (Thumb, 114 bytes, Stack size 0 bytes, 4gnetwork.o(i.ReSetCnt4G))
+<P><STRONG><a name="[34e]"></a>ReSetCnt4G</STRONG> (Thumb, 140 bytes, Stack size 0 bytes, 4gnetwork.o(i.ReSetCnt4G))
 <BR><BR>[Called By]<UL><LI><a href="#[14e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIMER6_IRQHandler
 </UL>
 
@@ -5325,7 +5325,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> menuitemcore.o(.data)
 </UL>
-<P><STRONG><a name="[439]"></a>process_uart4G_queue(Uart4GQueue*)</STRONG> (Thumb, 258 bytes, Stack size 40 bytes, 4gnetwork.o(i._Z20process_uart4G_queueP11Uart4GQueue))
+<P><STRONG><a name="[439]"></a>process_uart4G_queue(Uart4GQueue*)</STRONG> (Thumb, 268 bytes, Stack size 40 bytes, 4gnetwork.o(i._Z20process_uart4G_queueP11Uart4GQueue))
 <BR><BR>[Stack]<UL><LI>Max Depth = 80<LI>Call Chain = process_uart4G_queue(Uart4GQueue*) &rArr; Printqueue(unsigned char*, unsigned char*, int) &rArr; uart0queue_enqueue(Uart0Queue*, unsigned char*, unsigned short, unsigned char)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[392]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART&lang;(unsigned)2048&rang;::send(const unsigned char*, unsigned)
@@ -8664,7 +8664,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[3bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Net4GTask()
 </UL>
 
-<P><STRONG><a name="[483]"></a>NetCo::AT_Deal()</STRONG> (Thumb, 2846 bytes, Stack size 200 bytes, 4gnetwork.o(i._ZN5NetCo7AT_DealEv))
+<P><STRONG><a name="[483]"></a>NetCo::AT_Deal()</STRONG> (Thumb, 2724 bytes, Stack size 200 bytes, 4gnetwork.o(i._ZN5NetCo7AT_DealEv))
 <BR><BR>[Stack]<UL><LI>Max Depth = 496 + Unknown Stack Size
 <LI>Call Chain = NetCo::AT_Deal() &rArr; MqttCo::AIR780E_EstablishTCPConnection(unsigned char, const char*, unsigned short) &rArr; NetCo::Net_SET(unsigned char*, int, unsigned char, unsigned char) &rArr;  NetCo::Net_SET(unsigned char*, int, unsigned char, unsigned char) (Cycle)
 </UL>
@@ -8699,11 +8699,12 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[3bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Net4GTask()
 </UL>
 
-<P><STRONG><a name="[482]"></a>NetCo::NetInit()</STRONG> (Thumb, 610 bytes, Stack size 80 bytes, 4gnetwork.o(i._ZN5NetCo7NetInitEv))
+<P><STRONG><a name="[482]"></a>NetCo::NetInit()</STRONG> (Thumb, 632 bytes, Stack size 80 bytes, 4gnetwork.o(i._ZN5NetCo7NetInitEv))
 <BR><BR>[Stack]<UL><LI>Max Depth = 376 + Unknown Stack Size
 <LI>Call Chain = NetCo::NetInit() &rArr; MqttCo::AIR780E_EstablishTCPConnection(unsigned char, const char*, unsigned short) &rArr; NetCo::Net_SET(unsigned char*, int, unsigned char, unsigned char) &rArr;  NetCo::Net_SET(unsigned char*, int, unsigned char, unsigned char) (Cycle)
 </UL>
-<BR>[Calls]<UL><LI><a href="#[360]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NetCo::Net_SET(unsigned char*, int, unsigned char, unsigned char)
+<BR>[Calls]<UL><LI><a href="#[2a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vTaskDelay
+<LI><a href="#[360]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NetCo::Net_SET(unsigned char*, int, unsigned char, unsigned char)
 <LI><a href="#[47f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NetCo::Queue_Init(UartQueue*)
 <LI><a href="#[3c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
 <LI><a href="#[3c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_output_options_set
@@ -8744,10 +8745,12 @@ Global Symbols
 <LI><a href="#[564]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MqttCo::JsonDealData(char*, int, unsigned char*)
 </UL>
 
-<P><STRONG><a name="[489]"></a>NetCo::ResetNet()</STRONG> (Thumb, 110 bytes, Stack size 24 bytes, 4gnetwork.o(i._ZN5NetCo8ResetNetEv))
-<BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = NetCo::ResetNet() &rArr; write_to_backup_sram
+<P><STRONG><a name="[489]"></a>NetCo::ResetNet()</STRONG> (Thumb, 118 bytes, Stack size 24 bytes, 4gnetwork.o(i._ZN5NetCo8ResetNetEv))
+<BR><BR>[Stack]<UL><LI>Max Depth = 224 + Unknown Stack Size
+<LI>Call Chain = NetCo::ResetNet() &rArr; vTaskDelay &rArr; xTaskResumeAll &rArr; xTaskIncrementTick &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[3a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;write_to_backup_sram
+<LI><a href="#[2a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vTaskDelay
 <LI><a href="#[3d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SoftReset()
 <LI><a href="#[43a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART&lang;(unsigned)2048&rang;::isSendComplete() const
 </UL>
@@ -8812,7 +8815,7 @@ Global Symbols
 
 <P><STRONG><a name="[7f0]"></a>Bitmap::Bitmap__sub_object(unsigned char*, unsigned)</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, bitmap.o(i._ZN6BitmapC1EPhj), UNUSED)
 
-<P><STRONG><a name="[488]"></a>HttpCo::HttpUpDeal()</STRONG> (Thumb, 1810 bytes, Stack size 256 bytes, httpupdate.o(i._ZN6HttpCo10HttpUpDealEv))
+<P><STRONG><a name="[488]"></a>HttpCo::HttpUpDeal()</STRONG> (Thumb, 1822 bytes, Stack size 256 bytes, httpupdate.o(i._ZN6HttpCo10HttpUpDealEv))
 <BR><BR>[Stack]<UL><LI>Max Depth = 552 + Unknown Stack Size
 <LI>Call Chain = HttpCo::HttpUpDeal() &rArr; MqttCo::AIR780E_EstablishTCPConnection(unsigned char, const char*, unsigned short) &rArr; NetCo::Net_SET(unsigned char*, int, unsigned char, unsigned char) &rArr;  NetCo::Net_SET(unsigned char*, int, unsigned char, unsigned char) (Cycle)
 </UL>
@@ -8845,7 +8848,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[3bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Net4GTask()
 </UL>
 
-<P><STRONG><a name="[564]"></a>MqttCo::JsonDealData(char*, int, unsigned char*)</STRONG> (Thumb, 2946 bytes, Stack size 560 bytes, mqtt.o(i._ZN6MqttCo12JsonDealDataEPciPh))
+<P><STRONG><a name="[564]"></a>MqttCo::JsonDealData(char*, int, unsigned char*)</STRONG> (Thumb, 2962 bytes, Stack size 560 bytes, mqtt.o(i._ZN6MqttCo12JsonDealDataEPciPh))
 <BR><BR>[Stack]<UL><LI>Max Depth = 856 + Unknown Stack Size
 <LI>Call Chain = MqttCo::JsonDealData(char*, int, unsigned char*) &rArr; MqttCo::AIR780E_EstablishTCPConnection(unsigned char, const char*, unsigned short) &rArr; NetCo::Net_SET(unsigned char*, int, unsigned char, unsigned char) &rArr;  NetCo::Net_SET(unsigned char*, int, unsigned char, unsigned char) (Cycle)
 </UL>
@@ -13803,10 +13806,10 @@ Global Symbols
 <P><STRONG><a name="[6fb]"></a>usbh_cfgdesc_get</STRONG> (Thumb, 92 bytes, Stack size 32 bytes, usbh_enum.o(i.usbh_cfgdesc_get))
 <BR><BR>[Stack]<UL><LI>Max Depth = 104<LI>Call Chain = usbh_cfgdesc_get &rArr; usbh_ctl_handler &rArr; usbh_status_out_transc &rArr; usbh_data_send &rArr; usbh_request_submit &rArr; usb_pipe_xfer
 </UL>
-<BR>[Calls]<UL><LI><a href="#[6ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usbh_cfgset_parse
-<LI><a href="#[6fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usbh_cfgdesc_parse
+<BR>[Calls]<UL><LI><a href="#[6fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usbh_cfgdesc_parse
 <LI><a href="#[6fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usbh_ctl_handler
 <LI><a href="#[6fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usbh_ctlstate_config
+<LI><a href="#[6ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usbh_cfgset_parse
 </UL>
 <BR>[Called By]<UL><LI><a href="#[706]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usbh_enum_task
 </UL>
@@ -14544,6 +14547,8 @@ Global Symbols
 <LI><a href="#[58f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Rn8209d::calibDcOffset(unsigned char)
 <LI><a href="#[58c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Rn8209d::waitForInput(float*)
 <LI><a href="#[57b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ParaFat::reFormatFlash(unsigned*, unsigned short)
+<LI><a href="#[489]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NetCo::ResetNet()
+<LI><a href="#[482]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NetCo::NetInit()
 <LI><a href="#[483]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NetCo::AT_Deal()
 </UL>
 
@@ -18057,8 +18062,8 @@ Local Symbols
 <P><STRONG><a name="[6fe]"></a>usbh_cfgdesc_parse</STRONG> (Thumb, 64 bytes, Stack size 16 bytes, usbh_enum.o(i.usbh_cfgdesc_parse))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = usbh_cfgdesc_parse
 </UL>
-<BR>[Called By]<UL><LI><a href="#[6ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usbh_cfgset_parse
-<LI><a href="#[6fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usbh_cfgdesc_get
+<BR>[Called By]<UL><LI><a href="#[6fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usbh_cfgdesc_get
+<LI><a href="#[6ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usbh_cfgset_parse
 </UL>
 
 <P><STRONG><a name="[6ff]"></a>usbh_cfgset_parse</STRONG> (Thumb, 192 bytes, Stack size 48 bytes, usbh_enum.o(i.usbh_cfgset_parse))

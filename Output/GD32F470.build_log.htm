@@ -50,7 +50,7 @@ compiling MenuItem.cpp...
 ..\..\User\MenuItem\MenuItem.cpp(372): warning:  #550-D: variable "gRuleIndexCount" was set but never used
   static uint8_t  gRuleIndexCount = 0;
 ..\..\User\MenuItem\MenuItem.cpp: 11 warnings, 0 errors
-compiling 4gNetWork.cpp...
+compiling MQTT.cpp...
 ..\..\Drivers\./SYSTEM/uart/uart.h(81): warning:  #940-D: missing return statement at end of non-void function "UARTBase::getReceivedLength"
       virtual uint16_t getReceivedLength(){};
 ..\..\Drivers\./SYSTEM/uart/uart.h(82): warning:  #940-D: missing return statement at end of non-void function "UARTBase::getReceivedData"
@@ -65,19 +65,15 @@ compiling 4gNetWork.cpp...
   #endif
 ..\..\User\cydt1363.h(139): warning:  #1-D: last line of file ends without a newline
   #endif
-..\..\Drivers\BSP\4G\4gNetWork.cpp(698): warning:  #186-D: pointless comparison of unsigned integer with zero
-      if (buf == NULL || pos < 0 || len < 0) {
-..\..\Drivers\BSP\4G\4gNetWork.cpp(698): warning:  #186-D: pointless comparison of unsigned integer with zero
-      if (buf == NULL || pos < 0 || len < 0) {
-..\..\Drivers\BSP\4G\4gNetWork.cpp(699): warning:  #68-D: integer conversion resulted in a change of sign
-          return -1;
-..\..\Drivers\BSP\4G\4gNetWork.cpp(844): warning:  #177-D: variable "configbuf" was declared but never referenced
-                u8 configbuf[]="配置成功";
-..\..\Drivers\BSP\4G\4gNetWork.cpp: 11 warnings, 0 errors
+..\..\Drivers\BSP\4G\MQTT.cpp(1196): warning:  #940-D: missing return statement at end of non-void function "MqttCo::ydt136Callback"
+  }
+..\..\Drivers\BSP\4G\MQTT.cpp(1283): warning:  #177-D: variable "pbuf" was declared but never referenced
+        uint8_t *pbuf=NULL;
+..\..\Drivers\BSP\4G\MQTT.cpp: 9 warnings, 0 errors
 linking...
-Program Size: Code=240864 RO-data=17984 RW-data=13836 ZI-data=248692  
+Program Size: Code=240824 RO-data=17984 RW-data=13836 ZI-data=248692  
 After Build - User command #1: C:\Keil_v5\\ARM\ARMCC\bin\fromelf.exe --bin --output=Bin\GD32F470.bin ..\..\Output\GD32F470.axf
-"..\..\Output\GD32F470.axf" - 0 Error(s), 22 Warning(s).
+"..\..\Output\GD32F470.axf" - 0 Error(s), 20 Warning(s).
 
 <h2>Collection of Component include folders:</h2>
   Z:\4G模组-H52A0\h52a0\Projects\MDK-ARM\RTE
