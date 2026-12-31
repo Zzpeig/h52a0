@@ -675,7 +675,20 @@ void MqttCo:: JsonDealData(char * topic,int pos ,u8* buffer)
 	{
 		potacheck=find_substring_cyclic((u8*)buffer,(u16)pos, "\"YDT:h52c0_ota\":",uartMqttRx.Length);
 		pfontcheck=find_substring_cyclic((u8*)buffer,(u16)pos, "\"YDT:h52c0_font\":",uartMqttRx.Length);
-		if(find_substring_cyclic((u8*)buffer,(u16)pos, "\"YDT:poll_cmd\"",uartMqttRx.Length)!=NULL)
+		if(find_substring_cyclic((u8*)buffer,(u16)pos, "\"sys_reboot\":",uartMqttRx.Length)!=NULL) //服务器下发重启4G指令
+		{
+			Uptry=0; //结束升级
+			HttpNeedRelink=0;
+			HttpRelinking=0;
+			HttpResumeAfterReset=0; //清除残留的升级续传标志，避免影响下一次升级
+			FlFound=0; //清除残留进度，避免下次升级从旧进度继续
+			flashunlockflag=0;
+			fmc_lock(); //升级被打断时若Flash仍解锁，重新上锁
+			LastUpProcess=0xFF; //清除进度上报记录
+			Netinit=0;//重新初始化，由NetInit统一清空队列并硬件复位4G
+			return ;
+		}
+		else if(find_substring_cyclic((u8*)buffer,(u16)pos, "\"YDT:poll_cmd\"",uartMqttRx.Length)!=NULL)
 		{
 			
 			gPollPara.gPollCount=0;  //参数
